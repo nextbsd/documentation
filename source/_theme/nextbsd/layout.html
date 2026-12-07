@@ -1,0 +1,137 @@
+{%- set site = theme_site_root -%}
+{%- set docs_home = pathto(master_doc) -%}
+<!DOCTYPE html>
+<html lang="en" data-content_root="{{ content_root }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ title|striptags|e }} &mdash; NextBSD {{ version }} Documentation</title>
+<link rel="icon" type="image/svg+xml" href="{{ site }}assets/favicon.svg?v=2">
+{#- The website's own stylesheet first, then the docs additions. #}
+<link rel="stylesheet" href="{{ site }}assets/style.css">
+{%- for css in css_files %}
+{{ css_tag(css) }}
+{%- endfor %}
+{%- block scripts %}
+{%- for js in script_files %}
+{{ js_tag(js) }}
+{%- endfor %}
+{%- endblock %}
+{%- block extrahead %}{% endblock %}
+</head>
+<body class="docs page-wide">
+
+{#- The same nav as every page of www.nextbsd.org. #}
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="{{ site }}index.html">
+      <svg class="nav-brand-mark" viewBox="60 60 280 320"
+           xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NextBSD cube">
+        <defs>
+          <linearGradient id="navcube-top" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#9a9aa6"/>
+            <stop offset="100%" stop-color="#5c5c66"/>
+          </linearGradient>
+          <linearGradient id="navcube-left" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#4a4a54"/>
+            <stop offset="100%" stop-color="#2a2a32"/>
+          </linearGradient>
+          <linearGradient id="navcube-right" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#70707c"/>
+            <stop offset="100%" stop-color="#44444e"/>
+          </linearGradient>
+        </defs>
+        <polygon points="200,60 340,140 200,220 60,140"   fill="url(#navcube-top)"/>
+        <polygon points="60,140 200,220 200,380 60,300"   fill="url(#navcube-left)"/>
+        <polygon points="340,140 200,220 200,380 340,300" fill="url(#navcube-right)"/>
+      </svg>
+      NextBSD
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu"
+            aria-expanded="false" aria-controls="nav-links">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="{{ site }}about.html" data-nav="about">About</a>
+      <a href="{{ site }}history.html" data-nav="history">History</a>
+      <a href="{{ site }}team.html" data-nav="team">Team</a>
+      <a href="{{ docs_home }}" class="active" data-nav="documentation">Documentation</a>
+      <a href="https://github.com/orgs/nextbsd/discussions">Discussions</a>
+      <a href="https://github.com/nextbsd/nextbsd">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap doc-grid">
+  <aside class="doc-side">
+    <details class="doc-side-fold" open>
+      <summary>Contents</summary>
+      <div class="doc-version">
+        <a class="doc-version-home" href="{{ docs_home }}">Documentation</a>
+        {%- if versions|length > 1 %}
+        <select class="doc-version-pick" aria-label="Release"
+                onchange="location.href='{{ site }}documentation/' + this.value + '/'">
+          {%- for v in versions %}
+          <option value="{{ v }}"{% if v == version %} selected{% endif %}>{{ v }}</option>
+          {%- endfor %}
+        </select>
+        {%- else %}
+        <span class="doc-version-badge" title="These pages describe NextBSD {{ version }}">{{ version }}</span>
+        {%- endif %}
+      </div>
+      <form class="doc-search" action="{{ pathto('search') }}" method="get" role="search">
+        <input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation">
+      </form>
+      <a class="doc-pdf" href="{{ pathto('NextBSD-' ~ version ~ '.pdf', 1) }}">Download as PDF</a>
+      <div class="doc-tree">
+        {{ toctree(maxdepth=1, collapse=True, includehidden=True, titles_only=True) }}
+      </div>
+    </details>
+  </aside>
+
+  <main class="doc-main">
+    <p class="kicker doc-crumbs">
+      <a href="{{ site }}index.html">NextBSD</a>
+      <span>/</span> <a href="{{ docs_home }}">Documentation</a>
+      <span>/</span> {{ version }}
+    </p>
+    <article class="doc-body">
+      {% block body %}{% endblock %}
+    </article>
+    {%- if prev or next %}
+    <div class="doc-pager">
+      {%- if prev %}<a class="doc-prev" href="{{ prev.link|e }}"><small>Previous</small>{{ prev.title }}</a>{% else %}<span></span>{% endif %}
+      {%- if next %}<a class="doc-next" href="{{ next.link|e }}"><small>Next</small>{{ next.title }}</a>{% endif %}
+    </div>
+    {%- endif %}
+  </main>
+
+  <aside class="doc-toc" aria-label="On this page">
+    {%- if toc is defined and pagename != master_doc and toc.count('<li>') > 1 %}
+    <p class="doc-toc-title">On this page</p>
+    {{ toc }}
+    {%- endif %}
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="colophon">
+      <span>&copy; 2026 The NextBSD Project</span>
+      <span>Documentation for NextBSD {{ version }} &middot; <a href="{{ site }}index.html">nextbsd.org</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ site }}assets/site.js"></script>
+<script>
+// On narrow screens the contents list starts folded above the page.
+(function () {
+  var fold = document.querySelector('.doc-side-fold');
+  if (fold && window.innerWidth <= 900) fold.removeAttribute('open');
+})();
+</script>
+</body>
+</html>
