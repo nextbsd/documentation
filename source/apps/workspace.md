@@ -102,6 +102,14 @@ The **View** menu shows a folder three ways.
 - Double-click a file, or choose **File → Open** `⌘O`, to open it in its application. `⌘↓` opens too, and so does `Return` in the NeXT and Windows styles. When no application is saved for that kind of file, Workspace asks which one to use.
 - **File → Open With…** lists the applications with their icons; those that open this kind of file come first. Check **Always open … files with this application** to remember the choice. **Other…** finds an application that isn't listed.
 
+::::{only} html
+![Open With: the applications for Notes.txt, with Other…, the box to always use the chosen one, and Cancel and Open](../images/open-with-dark.png)
+::::
+
+::::{only} latex
+![Open With: the applications for Notes.txt, with Other…, the box to always use the chosen one, and Cancel and Open](../images/open-with-light.png)
+::::
+
 **Return opens or renames, by style**
 
 The window style in **Preferences → Desktop** decides what `Return` does, as each system does it:
@@ -126,6 +134,14 @@ The same keys work for the files and disks on the desktop.
 - **Duplicate** `⌘D` makes a copy next to the original, called “notes copy.txt”, then “notes copy 2.txt”.
 - A copy or move that takes more than a moment shows the Processes window: what is happening, a progress bar, the item being handled, and a Stop button. **Edit → Cancel Work** `⌘.` stops it from the keyboard. Stopping keeps the items already finished, and leaves the item in progress as it was.
 
+::::{only} html
+![The Processes window while a large file is copied: the file being copied, how much of it is done, and the Stop button](../images/copy-progress-dark.png)
+::::
+
+::::{only} latex
+![The Processes window while a large file is copied: the file being copied, how much of it is done, and the Stop button](../images/copy-progress-light.png)
+::::
+
 **When the name is taken**
 
 When an item with the same name is already there, Workspace shows both, with their sizes and dates, and asks what to do.
@@ -142,6 +158,14 @@ When an item with the same name is already there, Workspace shows both, with the
 * - **Stop**
   - Ends the copy or move.
 :::
+
+::::{only} html
+![The question when the name is taken: the existing Notes.txt and the one being copied, with their sizes and dates, and Stop, Skip, Replace and Keep Both](../images/copy-conflict-dark.png)
+::::
+
+::::{only} latex
+![The question when the name is taken: the existing Notes.txt and the one being copied, with their sizes and dates, and Stop, Skip, Replace and Keep Both](../images/copy-conflict-light.png)
+::::
 
 :::{tip}
 Check **Apply to all** to answer once for the rest.

@@ -179,6 +179,14 @@ Styles are kept for you, not in the document: they are there in every document y
 - **Plain Text Encoding**: the encoding plain text is read and saved in when nothing else says. **Append BOM** starts UTF-8 files with a byte-order mark.
 - **Save Options**: with **Don't delete backup file**, saving keeps the last saved version beside the file, with `~` after its name. With **Delete backup file** (at first), saving removes such a file. **Save files writable** makes a file you save writable by you, even if it was read-only.
 
+::::{only} html
+![TextEdit's Preferences: the new document format, fonts, window size, plain text encoding and save options](../images/textedit-preferences-dark.png)
+::::
+
+::::{only} latex
+![TextEdit's Preferences: the new document format, fonts, window size, plain text encoding and save options](../images/textedit-preferences-light.png)
+::::
+
 Click **Set Default** to keep your changes. **Revert** puts back what was there before you changed it.
 
 ## If something doesn't work

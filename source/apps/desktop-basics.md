@@ -64,6 +64,14 @@ Log Out, Restart and Shut Down ask first. They are at the end of Workspace's men
 Every app's Help menu starts with **Search**: type a few words to find a help topic, or one of the app's own menu commands. `⌘?` opens it.
 :::
 
+::::{only} html
+![The Help menu with a few letters typed in Search: matching help topics and menu commands](../images/help-search-dark.png)
+::::
+
+::::{only} latex
+![The Help menu with a few letters typed in Search: matching help topics and menu commands](../images/help-search-light.png)
+::::
+
 ## The Dock
 
 The Dock holds the apps you keep there, the apps that are open, your minimized windows, and the status extras.

@@ -51,6 +51,14 @@ Night Shift makes the colours of every display warmer, which may be easier on yo
 - **Scheduled** turns it on between the times you type in **From** and **to**, on a 24-hour clock: 22:00 to 07:00 at first.
 - **Colour temperature** sets how warm it is, from **Less Warm** to **More Warm**.
 
+::::{only} html
+![Night Shift set to Scheduled, from 22:00 to 07:00, with the colour temperature slider](../images/displays-night-shift-dark.png)
+::::
+
+::::{only} latex
+![Night Shift set to Scheduled, from 22:00 to 07:00, with the colour temperature slider](../images/displays-night-shift-light.png)
+::::
+
 ## If something doesn't work
 
 - **The screen went blank after a change**: wait. The old settings come back in 15 seconds.

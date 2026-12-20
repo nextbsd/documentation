@@ -23,6 +23,14 @@ Adding and removing a printer needs an administrator. Click the lock at the bott
 - Click **+**. Printers looks for printers nearby and lists them. Choose one, or type a printer's **Address**, such as printer.local, 192.168.1.20 or an ipp:// address. Change its **Name** if you like, give a **Location** if you want one, and click **Add**.
 - To remove a printer, select it and click **−**. Documents waiting for it are cancelled.
 
+::::{only} html
+![Add Printer: the list of printers nearby, and the address, name and location of the one to add](../images/printers-add-dark.png)
+::::
+
+::::{only} latex
+![Add Printer: the list of printers nearby, and the address, name and location of the one to add](../images/printers-add-light.png)
+::::
+
 The first printer you add becomes the default printer.
 
 :::{note}

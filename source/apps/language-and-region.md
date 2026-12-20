@@ -20,6 +20,14 @@ Language & Region sets the languages apps use and how dates, times, numbers and 
 - To **remove** one, select it and click **−**. One language always stays.
 - To **change the order**, drag a language up or down.
 
+::::{only} html
+![Adding a language: the list of languages, each with its name in that language, and the search field](../images/language-add-dark.png)
+::::
+
+::::{only} latex
+![Adding a language: the list of languages, each with its name in that language, and the search field](../images/language-add-light.png)
+::::
+
 Your languages are your own, so no password is needed.
 
 ## Region and formats

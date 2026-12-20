@@ -358,3 +358,51 @@ heading: Keyboard shortcuts
 after: Show every window
 picture: window-overview
 alt: The window overview: every open window side by side, smaller, with one selected
+
+page: workspace
+heading: Working with files
+after: **File → Open With…** lists the applications
+picture: open-with
+alt: Open With: the applications for Notes.txt, with Other…, the box to always use the chosen one, and Cancel and Open
+
+page: workspace
+heading: Copying and moving
+after: The new one gets a number.
+picture: copy-conflict
+alt: The question when the name is taken: the existing Notes.txt and the one being copied, with their sizes and dates, and Stop, Skip, Replace and Keep Both
+
+page: workspace
+heading: Copying and moving
+after: shows the Processes window
+picture: copy-progress
+alt: The Processes window while a large file is copied: the file being copied, how much of it is done, and the Stop button
+
+page: textedit
+heading: Preferences
+after: **New Document Format**
+picture: textedit-preferences
+alt: TextEdit's Preferences: the new document format, fonts, window size, plain text encoding and save options
+
+page: printers
+heading: Adding and removing a printer
+after: Click **+**. Printers looks for printers nearby
+picture: printers-add
+alt: Add Printer: the list of printers nearby, and the address, name and location of the one to add
+
+page: displays
+heading: Night Shift
+after: **Scheduled** turns it on between
+picture: displays-night-shift
+alt: Night Shift set to Scheduled, from 22:00 to 07:00, with the colour temperature slider
+
+page: language-and-region
+heading: Choosing your languages
+after: To **add** a language, click
+picture: language-add
+alt: Adding a language: the list of languages, each with its name in that language, and the search field
+
+page: desktop-basics
+heading: Getting started
+after: Every app's Help menu starts with
+picture: help-search
+alt: The Help menu with a few letters typed in Search: matching help topics and menu commands
