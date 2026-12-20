@@ -49,6 +49,22 @@ Select the WLAN service. **Network Name** shows the network you're on, and below
 ![The menu of the Dock's WLAN item: Disconnect from Home, the networks nearby with Home ticked, Scan Again and Open Network Settings](../images/wlan-dock-light.png)
 ::::
 
+::::{only} html
+![Join a WLAN Network: the network name, its security and the password](../images/wlan-join-dark.png)
+::::
+
+::::{only} latex
+![Join a WLAN Network: the network name, its security and the password](../images/wlan-join-light.png)
+::::
+
+::::{only} html
+![Join a WLAN Network with WPA/WPA2 Enterprise chosen: the authentication, the user name and password, the server name and the CA certificate](../images/wlan-enterprise-dark.png)
+::::
+
+::::{only} latex
+![Join a WLAN Network with WPA/WPA2 Enterprise chosen: the authentication, the user name and password, the server name and the CA certificate](../images/wlan-enterprise-light.png)
+::::
+
 :::{important}
 Choosing **Don't check the server** lets anyone who uses the network's name collect your password. Use it only if you must.
 :::

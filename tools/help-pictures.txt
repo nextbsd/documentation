@@ -490,3 +490,15 @@ heading: Recording
 after: Along the bottom are the sources
 picture: video-recording
 alt: The recording window: the sources Screen, Selection, Camera and Sound only, the microphone and the record button
+
+page: network
+heading: Joining a WLAN network
+after: **Join Other Network…** joins
+picture: wlan-join
+alt: Join a WLAN Network: the network name, its security and the password
+
+page: network
+heading: Joining a WLAN network
+after: For an **Enterprise** network
+picture: wlan-enterprise
+alt: Join a WLAN Network with WPA/WPA2 Enterprise chosen: the authentication, the user name and password, the server name and the CA certificate
