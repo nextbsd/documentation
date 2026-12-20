@@ -90,6 +90,14 @@ pkg config ABI      # the package ABI, NextBSD:27:amd64 or NextBSD:27:aarch64
 Wired networks set themselves up. For WLAN, use the menu or Dock extra, **Network** in
 the settings apps, or `sudo wlan` on the Server.
 
+::::{only} html
+![The WLAN menu in the Dock: the networks nearby with the one in use ticked, Scan Again and Open Network Settings](images/wlan-dock-dark.png)
+::::
+
+::::{only} latex
+![The WLAN menu in the Dock: the networks nearby with the one in use ticked, Scan Again and Open Network Settings](images/wlan-dock-light.png)
+::::
+
 ```sh
 ipconfig getifaddr em0   # the interface's IP address
 ipconfig getsummary em0  # method, addresses, router, DHCP state

@@ -37,6 +37,8 @@ The **Login Options** tab sets what you see when the computer starts.
 - **Display login window as**: a **List of users** to click on, or empty **Name and password** fields.
 - **Show the Restart and Shut Down buttons** on the login window.
 
+![The login window with name and password fields, and the Restart and Shut Down buttons](../images/login-window.png)
+
 **Defaults** sets the login window back to name and password, with the Restart and Shut Down buttons. **Revert** puts the login options back to how they were when you opened Users & Login. Neither changes the accounts.
 
 :::{note}

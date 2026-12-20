@@ -28,10 +28,26 @@ Changes to the addresses and names wait until you click **Apply**. Applying need
 
 Select the WLAN service. **Network Name** shows the network you're on, and below it the networks nearby, with their signal and a lock when they need a password. Choose one to join it; Network asks for the password when there is one. Joining WLAN needs no administrator.
 
+::::{only} html
+![The Network window with WLAN selected and the Network Name list open: five networks, each with its signal, and a lock beside the secured ones](../images/wlan-network-dark.png)
+::::
+
+::::{only} latex
+![The Network window with WLAN selected and the Network Name list open: five networks, each with its signal, and a lock beside the secured ones](../images/wlan-network-light.png)
+::::
+
 - **Join Other Network…** joins a network that isn't listed. Type its name and choose its security: None, WPA/WPA2/WPA3 Personal, or WPA/WPA2 Enterprise. A Personal network's password is 8 to 63 characters.
 - For an **Enterprise** network, as at work or a university, choose the authentication your network uses (PEAP, TTLS, or TLS with a certificate) and type your user name and password. Give the **Server Name** or a **CA Certificate** so Network can check it is talking to the real network.
 - **Disconnect** leaves the network. WLAN doesn't join it again by itself until you choose it.
 - **Show WLAN status in Dock** puts the WLAN status in the Dock. Its menu has **Open Network Settings…** to come back here.
+
+::::{only} html
+![The menu of the Dock's WLAN item: Disconnect from Home, the networks nearby with Home ticked, Scan Again and Open Network Settings](../images/wlan-dock-dark.png)
+::::
+
+::::{only} latex
+![The menu of the Dock's WLAN item: Disconnect from Home, the networks nearby with Home ticked, Scan Again and Open Network Settings](../images/wlan-dock-light.png)
+::::
 
 :::{important}
 Choosing **Don't check the server** lets anyone who uses the network's name collect your password. Use it only if you must.

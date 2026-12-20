@@ -55,6 +55,14 @@ The desktop is drawn by the kernel mode-setting driver through WindowServer, not
 
 `config.txt` is read by the Pi's EEPROM bootloader at power-on. It lives on the small **FAT boot partition** (slice 1) of the disk the Pi boots from, not on the root file system, and it isn't mounted while NextBSD runs. Edit it when you need a firmware setting: a device-tree overlay or parameter, `usb_max_current_enable`, `enable_uart`, `hdmi_force_hotplug`, and so on. The comments in the file explain every line it ships with.
 
+::::{only} html
+![The Pi's firmware reads config.txt on the 100 MB FAT boot partition, which starts U-Boot, then loader.efi, then the kernel in the boot environment on the NextBSD pool. On a USB disk the kernel is on the FAT partition instead.](images/diagrams/boot-disk-rpi-dark.png)
+::::
+
+::::{only} latex
+![The Pi's firmware reads config.txt on the 100 MB FAT boot partition, which starts U-Boot, then loader.efi, then the kernel in the boot environment on the NextBSD pool. On a USB disk the kernel is on the FAT partition instead.](images/diagrams/boot-disk-rpi-light.png)
+::::
+
 ### Step by step
 
 1. **Find the boot disk's FAT partition.** It is slice 1 of the disk you installed to:

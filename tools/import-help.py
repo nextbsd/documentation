@@ -8,6 +8,7 @@ its own name. Run it for each release, so these pages say what the apps' own
 Help says. Each help book becomes one page in source/apps/, with the book's
 pictures; don't edit those pages by hand. Text only the documentation has
 goes in tools/help-extra/<page>.md, which is added to the end of the page.
+Pictures only the documentation has are listed in tools/help-pictures.txt.
 """
 import os, re, shutil, sys
 from html.parser import HTMLParser
@@ -16,6 +17,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "source", "apps")
 IMG = os.path.join(ROOT, "source", "images", "help")
 EXTRA = os.path.join(ROOT, "tools", "help-extra")
+PICTURES = os.path.join(ROOT, "tools", "help-pictures.txt")
 
 S = "apps-settings/%s/Resources/%s.help"
 # page, title, help book, topics to leave out (covered by other pages)
@@ -91,6 +93,62 @@ def parse(path):
 def slug(s):
     s = re.sub(r"[^\w\- ]", "", s.lower())
     return s.strip().replace(" ", "-")
+
+
+def only(alt, dark, light):
+    # The website is dark; the PDF is printed on white.
+    return "".join("::::{only} %s\n![%s](../images/%s)\n::::\n\n" % (b, alt, p)
+                   for b, p in (("html", dark), ("latex", light)))
+
+
+class Pictures:
+    """The extra pictures in help-pictures.txt."""
+    KEYS = {"page", "heading", "after", "picture", "alt"}
+
+    def __init__(self, path):
+        self.list, self.problems = [], []
+        text = open(path, encoding="utf-8").read()
+        text = re.sub(r"(?m)^#.*\n", "", text)
+        for entry in re.split(r"\n\s*\n", text.strip()):
+            e = dict(line.split(": ", 1) for line in entry.splitlines())
+            if set(e) != self.KEYS:
+                sys.exit("help-pictures.txt: an entry needs %s:\n%s" % (
+                    ", ".join(sorted(self.KEYS)), entry))
+            self.list.append({k: v.strip() for k, v in e.items()})
+
+    def markdown(self, e):
+        for names in (("%s-dark.png", "%s-light.png"), ("%s.png",)):
+            names = [n % e["picture"] for n in names]
+            if all(os.path.exists(os.path.join(ROOT, "source", "images", n)) for n in names):
+                if len(names) == 2:
+                    return only(e["alt"], *names)
+                return "![%s](../images/%s)\n\n" % (e["alt"], names[0])
+
+    def add(self, page, heading, body):
+        put = []
+        for e in self.list:
+            if (e["page"], e["heading"]) != (page, heading):
+                continue
+            e["seen"] = True
+            md = self.markdown(e)
+            if md is None:
+                self.problems.append((e, "no such picture in source/images"))
+            elif body.count(e["after"]) != 1:
+                self.problems.append((e, "\"%s\" is there %d times, not once" % (
+                    e["after"], body.count(e["after"]))))
+            else:
+                # Blocks end at an empty line that nothing indented follows.
+                end = re.compile(r"\n\n(?=\S|$)").search(body, body.index(e["after"]))
+                put.append((end.end(), md))
+        for at in sorted({a for a, _ in put}, reverse=True):
+            body = body[:at] + "".join(m for a, m in put if a == at) + body[at:]
+        return body
+
+    def report(self):
+        self.problems += [(e, "no such page or heading") for e in self.list if "seen" not in e]
+        for e, why in self.problems:
+            print("not added: %s, %s, %s: %s" % (e["page"], e["heading"], e["picture"], why))
+        return len(self.problems)
 
 
 class Book:
@@ -174,11 +232,9 @@ class Book:
         if len(got) < 2:
             self.missing.append(k.a["src"])
             return ""
-        # The website is dark; the PDF is printed on white.
         what = "The %s window" % self.title if "window" in stem else "%s: %s" % (
             self.title, self.topic.lower())
-        return "".join("::::{only} %s\n![%s](../images/help/%s)\n::::\n\n" % (b, what, got[m])
-                       for b, m in (("html", "dark"), ("latex", "light")))
+        return only(what, "help/" + got["dark"], "help/" + got["light"])
 
     def blocks(self, n, late):
         o, text = "", []
@@ -256,7 +312,8 @@ class Book:
             self.topic = name
             late = []
             body = self.blocks(t, late)
-            o += "#" * level + " " + name + "\n\n" + body + "".join(late)
+            body = EXTRAS.add(self.page, name, body + "".join(late))
+            o += "#" * level + " " + name + "\n\n" + body
         extra = os.path.join(EXTRA, self.page + ".md")
         if os.path.exists(extra):
             o += open(extra, encoding="utf-8").read()
@@ -266,6 +323,7 @@ class Book:
 
 base = sys.argv[1]
 ALL = {}
+EXTRAS = Pictures(PICTURES)
 for p, t, path, _ in BOOKS:
     ALL[os.path.basename(path)[:-5].lower()] = p
 shutil.rmtree(OUT, ignore_errors=True)
@@ -276,3 +334,4 @@ for b in BOOKS:
     k.load()
     k.write()
     print("%-22s %3d topics%s" % (k.page, len(k.tree), "  missing pictures: %s" % k.missing if k.missing else ""))
+sys.exit(1 if EXTRAS.report() else 0)

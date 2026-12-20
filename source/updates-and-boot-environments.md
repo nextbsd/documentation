@@ -10,6 +10,14 @@ This page covers how updates, rollbacks, Update.app, `pkg upgrade` and the start
 |---|---|
 | `/System`, `/usr`, `/bin`, `/sbin`, `/boot` (the kernel and its extensions), `/private/etc`, the package database, and everything packages install | `/Local`: accounts, network settings, home folders, apps installed for everyone<br>`/root`, `/private/tmp`, `/private/var/log`, `/private/var/tmp` |
 
+::::{only} html
+![The NextBSD pool after an update from 27.0.0-192 to 27.0.0-193. Each version has its own boot environment under NextBSD/ROOT, which rolls back with the system. /Local, /root, the logs, the temporary folders and jails are shared by both versions and do not roll back.](images/diagrams/zfs-pool-dark.png)
+::::
+
+::::{only} latex
+![The NextBSD pool after an update from 27.0.0-192 to 27.0.0-193. Each version has its own boot environment under NextBSD/ROOT, which rolls back with the system. /Local, /root, the logs, the temporary folders and jails are shared by both versions and do not roll back.](images/diagrams/zfs-pool-light.png)
+::::
+
 See [ZFS](zfs.md) for the datasets. A UFS install has no boot environments: it updates in place and can't go back.
 
 ## Names
@@ -44,6 +52,14 @@ On a ZFS install, Update.app installs every update into a new boot environment:
 4. **Boot loader:** update it on the EFI system partition, from the new version.
 5. **Activate:** make the clone the one that starts next (`bectl activate 27.0.0-193`).
 6. **Restart** into the new version when you're ready. Until then you keep working in the old one.
+
+::::{only} html
+![The running version, 27.0.0-192, is cloned; the packages are upgraded inside the clone, the boot loader is updated, and the clone is named 27.0.0-193 and set to start next. If it fails, the clone is removed. After a restart 27.0.0-193 is running, and another restart goes back to 27.0.0-192.](images/diagrams/update-steps-dark.png)
+::::
+
+::::{only} latex
+![The running version, 27.0.0-192, is cloned; the packages are upgraded inside the clone, the boot loader is updated, and the clone is named 27.0.0-193 and set to start next. If it fails, the clone is removed. After a restart 27.0.0-193 is running, and another restart goes back to 27.0.0-192.](images/diagrams/update-steps-light.png)
+::::
 
 If anything fails, Update removes the incomplete clone and nothing else has changed. After a successful update it removes the oldest versions beyond the number you keep (three unless you change it).
 

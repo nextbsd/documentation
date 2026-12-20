@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="483" viewBox="-12 -12 704 500">
+  <title>How Linux programs reach the sound device</title>
+  <style>
+    text { font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; fill: #b4b4bc; font-size: 13.5px; }
+    .t { font-size: 15px; font-weight: 600; fill: #f5f5f7; }
+    .bg { fill: #0f0f12; }
+    .box { fill: #1b1b21; stroke: #4a4a55; }
+    .key { fill: #0e2c3a; stroke: #3aa5c8; }
+    .group { fill: none; stroke: #55555f; stroke-dasharray: 4 4; }
+    .arrow { fill: none; stroke: #9a9aa6; stroke-width: 1.25; marker-end: url(#head); }
+    .line { fill: none; stroke: #9a9aa6; stroke-width: 1.25; }
+    .head { fill: #9a9aa6; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="-12" y="-12" width="704" height="500"/>
+
+  <rect class="group" x="4" y="4" width="456" height="292" rx="10"/>
+  <text x="20" y="29" class="t">The Linux root</text>
+  <text x="20" y="49">/compat/linux</text>
+  <rect class="box" x="20" y="66" width="200" height="58" rx="6"/>
+  <text x="120" y="100.5" class="t mid">PulseAudio program</text>
+  <rect class="box" x="244" y="66" width="200" height="58" rx="6"/>
+  <text x="344" y="100.5" class="t mid">Most Linux programs</text>
+  <rect class="box" x="20" y="160" width="200" height="66" rx="6"/>
+  <text x="120" y="188.5" class="t mid">apulse</text>
+  <text x="120" y="208.5" class="mid">PulseAudio on top of ALSA</text>
+  <rect class="box" x="244" y="160" width="200" height="120" rx="6"/>
+  <text x="344" y="195.5" class="t mid">ALSA</text>
+  <text x="344" y="215.5" class="mid">asound.conf sends</text>
+  <text x="344" y="235.5" class="mid">its default device</text>
+  <text x="344" y="255.5" class="mid">to the OSS plugin</text>
+  <rect class="box" x="480" y="66" width="180" height="58" rx="6"/>
+  <text x="570" y="90.5" class="t mid">Other programs</text>
+  <text x="570" y="110.5" class="mid">NextBSD's, FreeBSD's</text>
+  <rect class="key" x="244" y="332" width="416" height="66" rx="6"/>
+  <text x="452" y="360.5" class="t mid">/dev/dsp</text>
+  <text x="452" y="380.5" class="mid">NextBSD's sound driver mixes them all</text>
+  <rect class="box" x="244" y="436" width="416" height="36" rx="6"/>
+  <text x="452" y="459.5" class="t mid">Speakers or headphones</text>
+  <path class="arrow" d="M120 124 V158"/>
+  <path class="arrow" d="M344 124 V158"/>
+  <path class="arrow" d="M220 193 H242"/>
+  <path class="arrow" d="M344 280 V330"/>
+  <path class="arrow" d="M570 124 V330"/>
+  <path class="arrow" d="M452 398 V434"/>
+  <text x="20" y="360">Volume is set with</text>
+  <text x="20" y="380">NextBSD's mixer command.</text>
+</svg>

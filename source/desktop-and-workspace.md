@@ -21,6 +21,16 @@ How the NextBSD desktop looks and behaves, and how to change it. Everything here
 ![The three styles in Preferences → Desktop: NeXT, Mac and Windows](images/styles-light.png)
 ::::
 
+This is the desktop in the Mac style:
+
+::::{only} html
+![The desktop in the Mac style: the menu bar across the top, a File Viewer with its buttons at the left of the title bar, disks and files at the right, and the Dock along the bottom](images/help/desktop-basics-getting-started-dark.png)
+::::
+
+::::{only} latex
+![The desktop in the Mac style: the menu bar across the top, a File Viewer with its buttons at the left of the title bar, disks and files at the right, and the Dock along the bottom](images/help/desktop-basics-getting-started-light.png)
+::::
+
 A style is a starting point. Each pop-up below the pictures (Menu style, Dock position, Dock style, Minimize windows, Scroller style, Window style, Desktop icons) can be changed on its own, and **Use theme default** goes back to what the theme sets.
 
 ### Title bar buttons in the NeXT style
@@ -35,9 +45,21 @@ Windows overlap and float, in every style. There is no tiling.
 
 **Appearance** switches every app between **Dark** (the default) and **Light** at once, including menus that are already open.
 
+![A File Viewer window in Dark](images/help/workspace-file-viewer-dark.png)
+
+![The same window in Light](images/help/workspace-file-viewer-light.png)
+
 ## Menus
 
 NeXT menus are rounded, frosted panels: what's behind them is blurred, as on a Mac, so they stay readable over any window or background. Key equivalents show as symbols: ⌘ Command, ⌥ Option, ⌃ Control, ⇧ Shift.
+
+::::{only} html
+![Workspace's menu in the NeXT style: a rounded panel with the app's name at the top, arrows on the items that open submenus, and Command-comma beside Preferences](images/workspace-menu-dark.png)
+::::
+
+::::{only} latex
+![Workspace's menu in the NeXT style: a rounded panel with the app's name at the top, arrows on the items that open submenus, and Command-comma beside Preferences](images/workspace-menu-light.png)
+::::
 
 Switching the menu style while windows are open is safe:
 

@@ -39,6 +39,14 @@ There are no other questions: no language, network, time zone or account screens
 
 Under the selected disk, its partitions are listed with their size and what's on them (for example EFI, ZFS, FAT or NTFS), or **No partitions**. That is everything that will be erased.
 
+::::{only} html
+![Choose a disk: an empty 69 GB disk is selected, with No partitions under it, and the disk in use is marked This is the current system](../images/installer-disk-dark.png)
+::::
+
+::::{only} latex
+![Choose a disk: an empty 69 GB disk is selected, with No partitions under it, and the disk in use is marked This is the current system](../images/installer-disk-light.png)
+::::
+
 The list follows disks as you connect and disconnect them, every few seconds. If no disk can be used, Installer says so under the list.
 
 **Next erases the disk**

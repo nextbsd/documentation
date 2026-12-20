@@ -33,6 +33,14 @@ image's boot media. A volume that an `/etc/fstab` line names, and the disk it
 sits on, are left alone too. Internal disks that carry a system volume are
 never handed to a user.
 
+::::{only} html
+![When a disk appears, diskarbitrationd finds its file system and label, then looks for a matching line in /etc/fstab. With a match it uses that line's mount point and options, or doesn't mount it if the line says noauto. Without one it mounts at /Volumes/label, with nosuid and noatime unless the disk is internal. A volume that was not unmounted cleanly is read-only.](images/diagrams/disk-mounting-dark.png)
+::::
+
+::::{only} latex
+![When a disk appears, diskarbitrationd finds its file system and label, then looks for a matching line in /etc/fstab. With a match it uses that line's mount point and options, or doesn't mount it if the line says noauto. Without one it mounts at /Volumes/label, with nosuid and noatime unless the disk is internal. A volume that was not unmounted cleanly is read-only.](images/diagrams/disk-mounting-light.png)
+::::
+
 ### Default mount options
 
 Removable and external disks are **untrusted**, and get:

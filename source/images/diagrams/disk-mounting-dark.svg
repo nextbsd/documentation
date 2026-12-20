@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="616" viewBox="-12 -12 704 638">
+  <title>What happens when a disk appears</title>
+  <style>
+    text { font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; fill: #b4b4bc; font-size: 13.5px; }
+    .t { font-size: 15px; font-weight: 600; fill: #f5f5f7; }
+    .bg { fill: #0f0f12; }
+    .box { fill: #1b1b21; stroke: #4a4a55; }
+    .key { fill: #0e2c3a; stroke: #3aa5c8; }
+    .group { fill: none; stroke: #55555f; stroke-dasharray: 4 4; }
+    .arrow { fill: none; stroke: #9a9aa6; stroke-width: 1.25; marker-end: url(#head); }
+    .line { fill: none; stroke: #9a9aa6; stroke-width: 1.25; }
+    .head { fill: #9a9aa6; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="-12" y="-12" width="704" height="638"/>
+
+  <rect class="box" x="190" y="20" width="300" height="50" rx="6"/>
+  <text x="340" y="50.5" class="t mid">A disk appears</text>
+  <rect class="key" x="190" y="112" width="300" height="86" rx="6"/>
+  <text x="340" y="140.5" class="t mid">diskarbitrationd</text>
+  <text x="340" y="160.5" class="mid">finds the file system, the label,</text>
+  <text x="340" y="180.5" class="mid">and whether it is clean</text>
+  <rect class="box" x="190" y="240" width="300" height="66" rx="6"/>
+  <text x="340" y="268.5" class="t mid">Does a line in /etc/fstab match?</text>
+  <text x="340" y="288.5" class="mid">the first match is used</text>
+  <rect class="box" x="20" y="368" width="200" height="86" rx="6"/>
+  <text x="120" y="396.5" class="t mid">Yes</text>
+  <text x="120" y="416.5" class="mid">that line&#39;s mount point,</text>
+  <text x="120" y="436.5" class="mid">its options added</text>
+  <rect class="box" x="240" y="368" width="200" height="86" rx="6"/>
+  <text x="340" y="396.5" class="t mid">No, internal disk</text>
+  <text x="340" y="416.5" class="mid">/Volumes/label,</text>
+  <text x="340" y="436.5" class="mid">no extra options</text>
+  <rect class="box" x="460" y="368" width="200" height="86" rx="6"/>
+  <text x="560" y="396.5" class="t mid">No, other disks</text>
+  <text x="560" y="416.5" class="mid">/Volumes/label with</text>
+  <text x="560" y="436.5" class="mid">nosuid and noatime</text>
+  <rect class="key" x="20" y="516" width="640" height="78" rx="6"/>
+  <text x="340" y="540.5" class="t mid">Mounted</text>
+  <text x="340" y="560.5" class="mid">read-only if it was not unmounted cleanly; FAT files belong to</text>
+  <text x="340" y="580.5" class="mid">the person logged in at the screen, or to root if nobody is</text>
+  <path class="arrow" d="M340 70 V110"/>
+  <path class="arrow" d="M340 198 V238"/>
+  <path class="arrow" d="M190 273 H120 V366"/>
+  <path class="arrow" d="M340 306 V366"/>
+  <path class="arrow" d="M490 273 H560 V366"/>
+  <path class="arrow" d="M120 454 V514"/>
+  <path class="arrow" d="M340 454 V514"/>
+  <path class="arrow" d="M560 454 V514"/>
+  <text x="130" y="490">unless it says noauto</text>
+</svg>

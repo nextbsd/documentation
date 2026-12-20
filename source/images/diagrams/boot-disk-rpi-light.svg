@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="460" viewBox="-12 -12 704 476">
+  <title>The disk of a Raspberry Pi, and how it starts</title>
+  <style>
+    text { font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; fill: #4c4c56; font-size: 13.5px; }
+    .t { font-size: 15px; font-weight: 600; fill: #1a1a1f; }
+    .bg { fill: #ffffff; }
+    .box { fill: #f4f4f7; stroke: #a6a6b0; }
+    .key { fill: #e2f2f9; stroke: #1f7fa3; }
+    .group { fill: none; stroke: #8e8e98; stroke-dasharray: 4 4; }
+    .arrow { fill: none; stroke: #62626c; stroke-width: 1.25; marker-end: url(#head); }
+    .line { fill: none; stroke: #62626c; stroke-width: 1.25; }
+    .head { fill: #62626c; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="-12" y="-12" width="704" height="476"/>
+
+  <rect class="box" x="36" y="20" width="290" height="50" rx="6"/>
+  <text x="181" y="40.5" class="t mid">The Pi's firmware</text>
+  <text x="181" y="60.5" class="mid">in the EEPROM</text>
+  <rect class="group" x="4" y="114" width="672" height="292" rx="10"/>
+  <text x="20" y="139" class="t">The disk</text>
+  <rect class="group" x="20" y="154" width="322" height="236" rx="10"/>
+  <text x="36" y="179" class="t">FAT boot partition</text>
+  <text x="36" y="199">100 MB, not mounted while NextBSD runs</text>
+  <rect class="box" x="36" y="214" width="290" height="40" rx="6"/>
+  <text x="181" y="239.5" class="t mid">config.txt</text>
+  <rect class="box" x="36" y="278" width="290" height="40" rx="6"/>
+  <text x="181" y="303.5" class="t mid">U-Boot</text>
+  <rect class="box" x="36" y="342" width="290" height="40" rx="6"/>
+  <text x="181" y="367.5" class="t mid">loader.efi</text>
+  <rect class="group" x="400" y="154" width="260" height="236" rx="10"/>
+  <text x="416" y="179" class="t">The NextBSD pool</text>
+  <text x="416" y="199">the rest of the disk</text>
+  <rect class="key" x="416" y="214" width="228" height="168" rx="6"/>
+  <text x="530" y="283.5" class="t mid">Boot environment</text>
+  <text x="530" y="303.5" class="mid">the kernel</text>
+  <text x="530" y="323.5" class="mid">/System, /usr, /private/etc</text>
+  <path class="arrow" d="M305 70 V212"/>
+  <path class="arrow" d="M181 254 V276"/>
+  <path class="arrow" d="M181 318 V340"/>
+  <path class="arrow" d="M326 362 H414"/>
+  <text x="315" y="96">reads</text>
+  <text x="20" y="434">On a USB disk the kernel is on the FAT partition instead, outside the boot environment.</text>
+</svg>

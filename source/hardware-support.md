@@ -277,6 +277,14 @@ The chain, from build to boot:
    catalogue.
 4. The kext loads and the device attaches.
 
+::::{only} html
+![kextd reads the kernel extensions in /System/Library/Extensions and gives their device lists to the IOKit catalogue in the kernel. The kernel compares the catalogue with the devices it found. For a device with no driver yet it asks kextd for the matching extension, kextd loads it, and the driver attaches.](images/diagrams/driver-loading-dark.png)
+::::
+
+::::{only} latex
+![kextd reads the kernel extensions in /System/Library/Extensions and gives their device lists to the IOKit catalogue in the kernel. The kernel compares the catalogue with the devices it found. For a device with no driver yet it asks kextd for the matching extension, kextd loads it, and the driver attaches.](images/diagrams/driver-loading-light.png)
+::::
+
 Step 3 matters more than it looks. An earlier design only re-checked devices
 that a `device_nomatch` event had queued at boot, which was unreliable on real
 chipsets — a laptop could boot with its Ethernet and WLAN both present and

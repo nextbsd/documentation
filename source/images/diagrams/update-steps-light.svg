@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="551" viewBox="-12 -12 704 570">
+  <title>How an update goes into a new boot environment</title>
+  <style>
+    text { font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; fill: #4c4c56; font-size: 13.5px; }
+    .t { font-size: 15px; font-weight: 600; fill: #1a1a1f; }
+    .bg { fill: #ffffff; }
+    .box { fill: #f4f4f7; stroke: #a6a6b0; }
+    .key { fill: #e2f2f9; stroke: #1f7fa3; }
+    .group { fill: none; stroke: #8e8e98; stroke-dasharray: 4 4; }
+    .arrow { fill: none; stroke: #62626c; stroke-width: 1.25; marker-end: url(#head); }
+    .line { fill: none; stroke: #62626c; stroke-width: 1.25; }
+    .head { fill: #62626c; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="-12" y="-12" width="704" height="570"/>
+
+  <rect class="box" x="20" y="20" width="220" height="506" rx="6"/>
+  <text x="130" y="258.5" class="t mid">27.0.0-192</text>
+  <text x="130" y="278.5" class="mid">the version you are running,</text>
+  <text x="130" y="298.5" class="mid">never changed by the update</text>
+  <rect class="group" x="330" y="4" width="346" height="426" rx="10"/>
+  <text x="346" y="29" class="t">The new boot environment</text>
+  <rect class="box" x="346" y="44" width="314" height="66" rx="6"/>
+  <text x="503" y="72.5" class="t mid">Copy</text>
+  <text x="503" y="92.5" class="mid">a clone of the running system</text>
+  <rect class="box" x="346" y="142" width="314" height="66" rx="6"/>
+  <text x="503" y="170.5" class="t mid">Install</text>
+  <text x="503" y="190.5" class="mid">upgrade the packages inside the clone</text>
+  <rect class="box" x="346" y="240" width="314" height="66" rx="6"/>
+  <text x="503" y="268.5" class="t mid">Boot loader</text>
+  <text x="503" y="288.5" class="mid">updated from the new version</text>
+  <rect class="box" x="346" y="338" width="314" height="76" rx="6"/>
+  <text x="503" y="361.5" class="t mid">Activate</text>
+  <text x="503" y="381.5" class="mid">named 27.0.0-193,</text>
+  <text x="503" y="401.5" class="mid">and set to start next</text>
+  <rect class="key" x="346" y="460" width="314" height="66" rx="6"/>
+  <text x="503" y="488.5" class="t mid">27.0.0-193</text>
+  <text x="503" y="508.5" class="mid">running after you restart</text>
+  <path class="arrow" d="M240 77 H344"/>
+  <path class="arrow" d="M503 110 V140"/>
+  <path class="arrow" d="M503 208 V238"/>
+  <path class="arrow" d="M503 306 V336"/>
+  <path class="arrow" d="M503 414 V458"/>
+  <text x="513" y="449">restart</text>
+  <path class="arrow" d="M346 493 H242"/>
+  <text x="294" y="484" class="mid">go back</text>
+  <text x="294" y="511" class="mid">restart</text>
+  <path class="arrow" d="M346 175 H242"/>
+  <text x="286" y="166" class="mid">if it fails,</text>
+  <text x="286" y="194" class="mid">the clone</text>
+  <text x="286" y="212" class="mid">is removed</text>
+</svg>

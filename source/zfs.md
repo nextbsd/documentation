@@ -44,6 +44,22 @@ zfs list -o name,mountpoint,used    # the datasets
 
 ## How it boots
 
+::::{only} html
+![A PC's disk has three GPT partitions: BIOS boot code, 512 KB, with gptzfsboot; the EFI system partition, 260 MB, with loader.efi; and the NextBSD pool on the rest. A BIOS computer starts from the first and a UEFI computer from the second, and both start the boot environment that bootfs names.](images/diagrams/boot-disk-pc-dark.png)
+::::
+
+::::{only} latex
+![A PC's disk has three GPT partitions: BIOS boot code, 512 KB, with gptzfsboot; the EFI system partition, 260 MB, with loader.efi; and the NextBSD pool on the rest. A BIOS computer starts from the first and a UEFI computer from the second, and both start the boot environment that bootfs names.](images/diagrams/boot-disk-pc-light.png)
+::::
+
+::::{only} html
+![A Raspberry Pi's disk has a 100 MB FAT boot partition and the NextBSD pool. The Pi's firmware reads config.txt on the FAT partition, which starts U-Boot, which starts loader.efi, which starts the kernel in the boot environment. On a USB disk the kernel is on the FAT partition instead.](images/diagrams/boot-disk-rpi-dark.png)
+::::
+
+::::{only} latex
+![A Raspberry Pi's disk has a 100 MB FAT boot partition and the NextBSD pool. The Pi's firmware reads config.txt on the FAT partition, which starts U-Boot, which starts loader.efi, which starts the kernel in the boot environment. On a USB disk the kernel is on the FAT partition instead.](images/diagrams/boot-disk-rpi-light.png)
+::::
+
 - **PCs:** the disk has three GPT partitions: BIOS boot code (`gptzfsboot`), the EFI system partition (`loader.efi`) and the pool. The loader boots whatever boot environment the pool's `bootfs` property names, so nothing in `/boot/loader.conf` names the root and switching boot environments needs no edits.
 - **Raspberry Pi 5 family:** the Pi's firmware can only read FAT, so the disk keeps a small FAT boot partition, and the pool sits on the second partition. The firmware starts U-Boot from the FAT partition, U-Boot starts `loader.efi`, and from there it is the same as on a PC: the kernel is in the boot environment, so updates and going back include it. A system installed **on a USB disk** is different, because U-Boot can't read USB on a Pi 5: its kernel stays on the FAT partition, outside the boot environment, and `cmdline.txt` there names the root.
 - **At every boot**, launchd's boot pass makes `/` read-write (no `fsck` on ZFS), mounts every dataset (`zfs mount -a`) before anything reads `/Local`, shares any datasets marked for NFS (`zfs share -a`), imports other pools listed in `/etc/zfs/zpool.cache`, and sets the **host ID** (`kern.hostid`) from `/etc/hostid`, creating it on first boot.

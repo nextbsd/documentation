@@ -61,6 +61,15 @@ running X session**:
 - **On the Desktop**, open **XLibre** from Applications. It puts X programs on the
   desktop next to your other windows and opens an xterm. See
   [XLibre](apps/xlibre.md).
+
+  ::::{only} html
+  ![Two X windows on the NextBSD desktop: an xterm where xclock was started, and the clock it opened](images/help/xlibre-xlibre-windows-dark.png)
+  ::::
+
+  ::::{only} latex
+  ![Two X windows on the NextBSD desktop: an xterm where xclock was started, and the clock it opened](images/help/xlibre-xlibre-windows-light.png)
+  ::::
+
 - **Without the Desktop**, install the X server as root:
 
   ```sh
@@ -177,6 +186,14 @@ through ALSA instead, and ALSA's default device is a Linux sound card the
 compatibility layer doesn't provide. Until ALSA is pointed at OSS, Linux
 programs are silent even though native ones play. The root already has
 `libasound2` and `libpulse0`; it needs ALSA's OSS plugin and a config file.
+
+::::{only} html
+![Most Linux programs play through ALSA in the Linux root, whose asound.conf sends its default device to the OSS plugin and on to /dev/dsp. Programs that only support PulseAudio go through apulse to ALSA. NextBSD's and FreeBSD's programs use /dev/dsp directly, and NextBSD's sound driver mixes them all.](images/diagrams/linux-sound-dark.png)
+::::
+
+::::{only} latex
+![Most Linux programs play through ALSA in the Linux root, whose asound.conf sends its default device to the OSS plugin and on to /dev/dsp. Programs that only support PulseAudio go through apulse to ALSA. NextBSD's and FreeBSD's programs use /dev/dsp directly, and NextBSD's sound driver mixes them all.](images/diagrams/linux-sound-light.png)
+::::
 
 As root:
 

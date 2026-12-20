@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="382" viewBox="-12 -12 704 396">
+  <title>Where an account is looked up</title>
+  <style>
+    text { font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; fill: #b4b4bc; font-size: 13.5px; }
+    .t { font-size: 15px; font-weight: 600; fill: #f5f5f7; }
+    .bg { fill: #0f0f12; }
+    .box { fill: #1b1b21; stroke: #4a4a55; }
+    .key { fill: #0e2c3a; stroke: #3aa5c8; }
+    .group { fill: none; stroke: #55555f; stroke-dasharray: 4 4; }
+    .arrow { fill: none; stroke: #9a9aa6; stroke-width: 1.25; marker-end: url(#head); }
+    .line { fill: none; stroke: #9a9aa6; stroke-width: 1.25; }
+    .head { fill: #9a9aa6; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="-12" y="-12" width="704" height="396"/>
+
+  <rect class="key" x="20" y="20" width="290" height="60" rx="6"/>
+  <text x="165" y="55.5" class="t mid">A program looks up an account</text>
+  <rect class="box" x="20" y="132" width="290" height="66" rx="6"/>
+  <text x="165" y="160.5" class="t mid">Is /Network mounted?</text>
+  <text x="165" y="180.5" class="mid">with Users.plist from a server</text>
+  <rect class="box" x="20" y="270" width="290" height="82" rx="6"/>
+  <text x="165" y="296.5" class="t mid">System accounts</text>
+  <text x="165" y="316.5" class="mid">root and the accounts</text>
+  <text x="165" y="336.5" class="mid">that services use</text>
+  <rect class="box" x="430" y="104" width="230" height="66" rx="6"/>
+  <text x="545" y="132.5" class="t mid">The server's accounts</text>
+  <text x="545" y="152.5" class="mid">home in /Network/Users</text>
+  <rect class="box" x="430" y="190" width="230" height="66" rx="6"/>
+  <text x="545" y="218.5" class="t mid">This computer's accounts</text>
+  <text x="545" y="238.5" class="mid">home in /Local/Users</text>
+  <path class="arrow" d="M165 80 V130"/>
+  <text x="175" y="110">asks the directory first</text>
+  <path class="arrow" d="M310 150 H428"/>
+  <text x="369" y="141" class="mid">yes</text>
+  <path class="line" d="M310 180 H370 V223"/>
+  <path class="arrow" d="M370 223 H428"/>
+  <text x="380" y="214">no</text>
+  <path class="arrow" d="M165 198 V268"/>
+  <text x="175" y="239">not in the directory</text>
+</svg>

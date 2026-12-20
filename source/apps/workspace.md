@@ -157,6 +157,14 @@ Search matches names only, not what is inside files.
 | **Mac** | A menu bar across the top and a see-through Dock along the bottom. |
 | **Windows** | Menus inside each window and a taskbar along the bottom. |
 
+::::{only} html
+![Workspace's Preferences, the Desktop tab: the three styles, with Mac chosen, and a menu for each setting below them](../images/styles-dark.png)
+::::
+
+::::{only} latex
+![Workspace's Preferences, the Desktop tab: the three styles, with Mac chosen, and a menu for each setting below them](../images/styles-light.png)
+::::
+
 You can then change any one setting on its own:
 
 - **Dock position**: right, left, top or bottom. With the Mac menu bar the Dock can't be at the top.
@@ -165,6 +173,14 @@ You can then change any one setting on its own:
 - **Dock style**, **Scroller style** and **Window style**: the NeXT, Mac or Windows look of each. The window style also decides what `Return` does to a selected file: the Mac style renames it, NeXT and Windows open it.
 - **Appearance**: Dark or Light.
 - **Desktop icons**: what's in your Desktop folder is always on the desktop. **Files, folders and disks** adds the startup disk, NextBSD, and each disk you connect. The Mac style shows the disks; NeXT and Windows show **Files and folders** only. Icons line up from the top corner, disks first, and move up when one goes away. An icon you drag stays where you put it, until **Clean Up** or **Sort By** lines them all up again.
+
+::::{only} html
+![Icons at the right of the desktop, the NextBSD disk first, and the menu that opens when you right-click a file](../images/desktop-icons-dark.png)
+::::
+
+::::{only} latex
+![Icons at the right of the desktop, the NextBSD disk first, and the menu that opens when you right-click a file](../images/desktop-icons-light.png)
+::::
 
 Each setting starts at **Use theme default** (Desktop icons at **Use style default**). Choosing that again goes back to the theme's or the style's choice.
 

@@ -59,6 +59,14 @@ On computers where every update goes into a new copy of the system, **Installed 
 - **Remove…** removes a version to free its space. You can't go back to it afterwards. The running version and the one that starts next can't be removed.
 - **Keep the … most recent versions** says how many an update keeps (2, 3, 5 or 10; 3 unless you change it). Older ones are removed after an update.
 
+::::{only} html
+![Installed Versions: 27.0.0-277 is running; 27.0.0-276 and 27.0.0-275 each have Restart Into and Remove buttons](../images/installed-versions-dark.png)
+::::
+
+::::{only} latex
+![Installed Versions: 27.0.0-277 is running; 27.0.0-276 and 27.0.0-275 each have Restart Into and Remove buttons](../images/installed-versions-light.png)
+::::
+
 Each of these needs an administrator's approval. **Done** goes back to the update.
 
 :::{tip}

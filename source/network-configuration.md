@@ -121,6 +121,14 @@ services in use. `ipconfigd` configures only an interface that a service in the
 current set names. An interface that no service names is left alone, and down if
 it was down.
 
+::::{only} html
+![CurrentSet names the set in use, Automatic, which lists two services. The Ethernet service has the interface em0, IPv4 by DHCP, automatic IPv6, and DNS, Proxies and SMB settings. The WLAN service has the interface wlan0 and its own settings. ipconfigd leaves the interface of a service that isn't in the set alone.](images/diagrams/network-sets-dark.png)
+::::
+
+::::{only} latex
+![CurrentSet names the set in use, Automatic, which lists two services. The Ethernet service has the interface em0, IPv4 by DHCP, automatic IPv6, and DNS, Proxies and SMB settings. The WLAN service has the interface wlan0 and its own settings. ipconfigd leaves the interface of a service that isn't in the set alone.](images/diagrams/network-sets-light.png)
+::::
+
 **The default set.** On the first boot, `PreferencesMonitor` creates a set named
 **Automatic**, makes it the current set, and adds a default service for each
 wired and WLAN interface: `Ethernet`, `Ethernet 2` and so on, or `WLAN`. A
@@ -200,6 +208,17 @@ There are three ways to set a static address:
 | Edit `preferences.plist` by hand | Permanently | Yes | After a reboot or a `PreferencesMonitor` restart |
 
 All three are root-only.
+
+On the Desktop, you can also set a permanent address in [Network](apps/network.md):
+in **TCP/IP**, set **Configure IPv4** to **Manually**, then click **Apply**.
+
+::::{only} html
+![The Network window: the Ethernet service at the left, and its TCP/IP tab with Configure IPv4, the address, subnet mask and router](images/help/network-network-window-dark.png)
+::::
+
+::::{only} latex
+![The Network window: the Ethernet service at the left, and its TCP/IP tab with Configure IPv4, the address, subnet mask and router](images/help/network-network-window-light.png)
+::::
 
 ### Temporary: `ipconfig set`
 

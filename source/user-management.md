@@ -26,10 +26,29 @@ group:  directory_services files
 
 So an account in either store resolves, and a name in the directory wins.
 
+::::{only} html
+![A lookup asks the directory first: the server's accounts, with homes in /Network/Users, if /Network is mounted, or else this computer's accounts, with homes in /Local/Users. A name that isn't in the directory is looked up among the system accounts.](images/diagrams/account-lookup-dark.png)
+::::
+
+::::{only} latex
+![A lookup asks the directory first: the server's accounts, with homes in /Network/Users, if /Network is mounted, or else this computer's accounts, with homes in /Local/Users. A name that isn't in the directory is looked up among the system accounts.](images/diagrams/account-lookup-light.png)
+::::
+
 **Homes are computed, not stored.** There is no home field in a record. A user
 called `joe` has `/Local/Users/joe`, or `/Network/Users/joe` on a joined
 machine. Nothing can give an account a home somewhere else, which is why the
 tools do not offer to.
+
+On the Desktop, [Users & Login](apps/users-and-login.md) adds, changes and deletes
+regular accounts in a window. The rest of this page is about the commands.
+
+::::{only} html
+![The Users & Login window: the list of accounts, with buttons to add or delete one and change its password](images/help/users-and-login-users-login-window-dark.png)
+::::
+
+::::{only} latex
+![The Users & Login window: the list of accounts, with buttons to add or delete one and change its password](images/help/users-and-login-users-login-window-light.png)
+::::
 
 ## Identity ranges
 

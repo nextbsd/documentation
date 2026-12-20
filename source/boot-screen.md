@@ -51,6 +51,10 @@ The loader reads the keys once, when it starts. Once the splash is on screen, no
 
 Hold Option to choose which installed version to start; see [Updates and Boot Environments](updates-and-boot-environments.md#at-startup).
 
+With more than one version installed, a normal start shows them for a few seconds first:
+
+![The Startup Manager counting down: three installed versions with 27.0.0-277 chosen, and the line Starting 27.0.0-277 in 2 seconds. Press any key to choose.](images/startup-manager-countdown.png)
+
 To boot verbose or single-user every time, set it in `loader.conf.d`:
 
 ```sh

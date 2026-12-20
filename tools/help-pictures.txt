@@ -1,0 +1,84 @@
+# Extra pictures for the pages in source/apps/, which tools/import-help.py
+# makes. It puts each one in again whenever it makes the pages.
+#
+# page:     the page, as in source/apps/PAGE.md
+# heading:  the section the picture goes in
+# after:    words from the page (as they are in the .md file); the picture
+#           goes after the paragraph, list or table they are in
+# picture:  its name in source/images/: NAME-dark.png for the website and
+#           NAME-light.png for the PDF, or NAME.png for both
+# alt:      what the picture shows
+#
+# An empty line ends an entry. Pictures after the same text keep this order.
+
+page: desktop-basics
+heading: Getting started
+after: NextBSD can look and work like NeXTSTEP
+picture: styles
+alt: Workspace's Preferences, the Desktop tab: the three styles, NeXT, Mac and Windows, and the settings you can change after
+
+page: desktop-basics
+heading: Getting started
+after: Log Out, Restart and Shut Down ask first.
+picture: workspace-menu
+alt: Workspace's menu in the NeXT style, with Log Out, Restart and Shut Down at the end
+
+page: desktop-basics
+heading: Keyboard shortcuts
+after: The Startup Manager: choose a version to start
+picture: startup-manager
+alt: The Startup Manager: a disk icon for each installed version, with 27.0.0-277 chosen, and the V and S options below
+
+page: workspace
+heading: Desktop preferences
+after: A menu bar across the top and a see-through Dock
+picture: styles
+alt: Workspace's Preferences, the Desktop tab: the three styles, with Mac chosen, and a menu for each setting below them
+
+page: workspace
+heading: Desktop preferences
+after: **Desktop icons**: what's in your Desktop folder
+picture: desktop-icons
+alt: Icons at the right of the desktop, the NextBSD disk first, and the menu that opens when you right-click a file
+
+page: update
+heading: Installed Versions
+after: **Running** marks the version you're using
+picture: installed-versions
+alt: Installed Versions: 27.0.0-277 is running; 27.0.0-276 and 27.0.0-275 each have Restart Into and Remove buttons
+
+page: installer
+heading: Choosing a disk
+after: Under the selected disk, its partitions are listed
+picture: installer-disk
+alt: Choose a disk: an empty 69 GB disk is selected, with No partitions under it, and the disk in use is marked This is the current system
+
+page: bluetooth
+heading: Bluetooth on this computer
+after: **Show Bluetooth in Dock** shows or hides
+picture: bluetooth-dock
+alt: The menu of the Dock's Bluetooth item: Turn Bluetooth Off, the keyboard and mouse ticked with their battery levels, the headphones, and Open Bluetooth Settings
+
+page: bluetooth
+heading: Pairing a new device
+after: Put the device in pairing mode.
+picture: bluetooth-devices
+alt: The Bluetooth window: a keyboard, a mouse and headphones under My Devices, and a speaker chosen under Nearby Devices, ready to pair
+
+page: network
+heading: Joining a WLAN network
+after: Select the WLAN service.
+picture: wlan-network
+alt: The Network window with WLAN selected and the Network Name list open: five networks, each with its signal, and a lock beside the secured ones
+
+page: network
+heading: Joining a WLAN network
+after: **Show WLAN status in Dock** puts
+picture: wlan-dock
+alt: The menu of the Dock's WLAN item: Disconnect from Home, the networks nearby with Home ticked, Scan Again and Open Network Settings
+
+page: users-and-login
+heading: Login options
+after: **Display login window as**
+picture: login-window
+alt: The login window with name and password fields, and the Restart and Shut Down buttons

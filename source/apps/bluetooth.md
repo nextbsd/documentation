@@ -18,6 +18,14 @@ Click **Turn Bluetooth On** or **Turn Bluetooth Off**. With Bluetooth on, the to
 
 **Show Bluetooth in Dock** shows or hides Bluetooth in the Dock.
 
+::::{only} html
+![The menu of the Dock's Bluetooth item: Turn Bluetooth Off, the keyboard and mouse ticked with their battery levels, the headphones, and Open Bluetooth Settings](../images/bluetooth-dock-dark.png)
+::::
+
+::::{only} latex
+![The menu of the Dock's Bluetooth item: Turn Bluetooth Off, the keyboard and mouse ticked with their battery levels, the headphones, and Open Bluetooth Settings](../images/bluetooth-dock-light.png)
+::::
+
 No password is needed: anyone using the computer can pair and connect devices.
 
 ## Pairing a new device
@@ -28,6 +36,14 @@ A device must be paired once before it can be used.
 2. Wait for it to appear under **Nearby Devices**. Bluetooth searches when the window opens; click **Search Again** to look again.
 3. Choose the device and click **Pair**, or double-click it.
 4. If Bluetooth asks, check that the code matches the one on the device, type the code the device shows, or type the code Bluetooth shows on the device. For a PIN, headsets often use 0000 or 1234.
+
+::::{only} html
+![The Bluetooth window: a keyboard, a mouse and headphones under My Devices, and a speaker chosen under Nearby Devices, ready to pair](../images/bluetooth-devices-dark.png)
+::::
+
+::::{only} latex
+![The Bluetooth window: a keyboard, a mouse and headphones under My Devices, and a speaker chosen under Nearby Devices, ready to pair](../images/bluetooth-devices-light.png)
+::::
 
 The device then moves to **My Devices**.
 

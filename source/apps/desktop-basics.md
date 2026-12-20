@@ -23,9 +23,25 @@ Welcome to NextBSD. Here is what's on the screen, and where to find things.
 
 NextBSD can look and work like NeXTSTEP, like a Mac, or like Windows: where the menus are, where the Dock is, and what the window buttons look like. Choose one in **Workspace → Preferences… → Desktop**, and change any part of it after. Dark or Light is chosen there too.
 
+::::{only} html
+![Workspace's Preferences, the Desktop tab: the three styles, NeXT, Mac and Windows, and the settings you can change after](../images/styles-dark.png)
+::::
+
+::::{only} latex
+![Workspace's Preferences, the Desktop tab: the three styles, NeXT, Mac and Windows, and the settings you can change after](../images/styles-light.png)
+::::
+
 **Logging out and shutting down**
 
 Log Out, Restart and Shut Down ask first. They are at the end of Workspace's menu in the NeXT style, in the **NextBSD** menu (the cube) at the left of the menu bar in the Mac style, and behind the power button in Start in the Windows style.
+
+::::{only} html
+![Workspace's menu in the NeXT style, with Log Out, Restart and Shut Down at the end](../images/workspace-menu-dark.png)
+::::
+
+::::{only} latex
+![Workspace's menu in the NeXT style, with Log Out, Restart and Shut Down at the end](../images/workspace-menu-light.png)
+::::
 
 **Where things are**
 
@@ -206,6 +222,8 @@ Menu shortcuts use the Command key, `⌘`. On a PC keyboard that is the Start (W
 * - `S`
   - Start in single-user mode
 :::
+
+![The Startup Manager: a disk icon for each installed version, with 27.0.0-277 chosen, and the V and S options below](../images/startup-manager.png)
 
 **Everywhere**
 

@@ -35,9 +35,13 @@ Download the **arm64** Desktop or Server `.iso`; see [Getting NextBSD](getting-n
 * On the Network screen select Bridged (Advanced) for network mode
   * On WLAN, Automatic may not work and an adapter may need to be chosen for bridged interface on this screen!
 
+![UTM's settings for the VM: Network at the left, with Bridged (Advanced) chosen as the network mode](images/utm-bridged-network.png)
+
 ## Installing NextBSD
 
 * Start the VM. The Desktop opens by itself; the Server signs in on its console as `admin`.
+
+![The desktop after the first start, with Welcome open](images/welcome.png)
 
 * On the Desktop, open **Installer** in Applications. On the Server, type `sudo nextbsd-installer`.
 

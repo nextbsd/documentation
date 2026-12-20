@@ -99,6 +99,8 @@ goes back a step. The clock itself is set from the network. On the Desktop, use
 
 ![tzsetup, the second step: the cities in Europe, each with its country](images/tzsetup-city.png)
 
+![tzsetup, the last step: Confirm shows the chosen time zone, Europe/Andorra; Enter applies it and Esc goes back](images/tzsetup-confirm.png)
+
 ### What to do next
 
 - **[Updates and Boot Environments](updates-and-boot-environments.md)** — keep it up to date, and go back if an update goes wrong
