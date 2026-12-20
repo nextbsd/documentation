@@ -80,7 +80,23 @@ While a computer uses another's accounts, its accounts are added and changed on 
 
 **Accounts.** Add a user, make someone an administrator, set a password, or delete an account. The last administrator can't be removed.
 
+::::{only} html
+![Server's Users section: each account with the space it uses, and the Limit Space, Administrator, Password and Delete controls](../images/server-users-dark.png)
+::::
+
+::::{only} latex
+![Server's Users section: each account with the space it uses, and the Limit Space, Administrator, Password and Delete controls](../images/server-users-light.png)
+::::
+
 **Limit Space.** Every home folder is kept separately, so you can limit how much space one person uses, from 10 GB to 1 TB, or no limit. When they reach the limit, saving new files fails until something is deleted; nobody else is affected.
+
+::::{only} html
+![The Limit Space panel: how much alice uses now, and a list to choose how much to allow](../images/server-limit-space-dark.png)
+::::
+
+::::{only} latex
+![The Limit Space panel: how much alice uses now, and a list to choose how much to allow](../images/server-limit-space-light.png)
+::::
 
 ## Updates
 
@@ -90,6 +106,14 @@ While a computer uses another's accounts, its accounts are added and changed on 
 - An update replaces all of NextBSD at once. **Download** fetches it; **Install Now** installs it as a new version beside the running one; then **Restart Now** restarts the computer into it. Anyone signed in there is told first.
 
 **Installed Versions** lists the versions on that computer. The one you're using isn't touched until you restart. If something is wrong after an update, use **Restart Into** on the version before it. **Remove** deletes a version you no longer need, and **An update keeps** sets how many are kept.
+
+::::{only} html
+![Server's Updates section: a new version of NextBSD with its size and the Download button, and the installed versions below](../images/server-updates-dark.png)
+::::
+
+::::{only} latex
+![Server's Updates section: a new version of NextBSD with its size and the Download button, and the installed versions below](../images/server-updates-light.png)
+::::
 
 ## Storage
 
@@ -101,7 +125,23 @@ While a computer uses another's accounts, its accounts are added and changed on 
 
 **Check for Errors** reads every block and repairs what it can, while you keep working.
 
+::::{only} html
+![Server's Storage section: the startup pool with one disk, a pool named data that is a mirror of two disks, and the buttons to check for errors and add disks](../images/server-storage-dark.png)
+::::
+
+::::{only} latex
+![Server's Storage section: the startup pool with one disk, a pool named data that is a mirror of two disks, and the buttons to check for errors and add disks](../images/server-storage-light.png)
+::::
+
 **Disks not in use** lists disks that aren't in a pool. **New Pool** makes a pool from them, and **Add Disks** makes an existing pool bigger, or turns a one-disk pool into a mirror. Everything on the disks you pick is erased.
+
+::::{only} html
+![The New Pool panel: the pool's name, the disks to use, and how they protect each other](../images/server-new-pool-dark.png)
+::::
+
+::::{only} latex
+![The New Pool panel: the pool's name, the disks to use, and how they protect each other](../images/server-new-pool-light.png)
+::::
 
 **A mirror for the disk NextBSD starts from.** When you add a disk to the pool the computer starts from, the new disk gets the same partitions, its own copy of the startup files and an entry in the computer's startup list, so it can start the computer on its own if the first disk fails. While the new disk receives its copy, Storage says so; you can keep working.
 
@@ -115,9 +155,33 @@ A **jail** is a separate FreeBSD system running on a NextBSD computer, with its 
 
 **Create Jail** asks only for a name: lowercase letters, digits and hyphens. A name is refused if this computer already has that jail, or anything on your network already answers *name*.local.
 
+::::{only} html
+![The Create Jail panel, which asks for the jail's name](../images/server-create-jail-dark.png)
+::::
+
+::::{only} latex
+![The Create Jail panel, which asks for the jail's name](../images/server-create-jail-light.png)
+::::
+
 For each jail you can **Start**, **Stop**, **Restart**, open its **Console** (a shell inside it, in Terminal), change its **Security** options, **Move or Clone** it, or **Delete** it. Deleting a running jail stops it first; its files, packages and settings are removed for good.
 
+::::{only} html
+![Server's Jails section: the base system, and two jails, nginx running and database stopped, each with its buttons](../images/server-jails-dark.png)
+::::
+
+::::{only} latex
+![Server's Jails section: the base system, and two jails, nginx running and database stopped, each with its buttons](../images/server-jails-light.png)
+::::
+
 **Security options.** **Allow Raw Sockets** is for ping and other network tools. **Allow SysV IPC** lets programs share memory, which some databases such as PostgreSQL need; that memory is also shared with this computer and other jails that have it on. **Provide proc** is for programs that need `/proc`; if the jail has a `/compat/linux` folder, Linux programs also get what they need there. Restart the jail after changing an option. If you install Linux programs, such as Claude Code, in a jail that's already running, restart it once after that too.
+
+::::{only} html
+![A jail's security options: Allow Raw Sockets, Allow SysV IPC and Provide proc](../images/server-jail-security-dark.png)
+::::
+
+::::{only} latex
+![A jail's security options: Allow Raw Sockets, Allow SysV IPC and Provide proc](../images/server-jail-security-light.png)
+::::
 
 Jails that weren't made by Server, defined in `/etc/jail.conf`, are listed too, but Server can do little with them.
 
@@ -132,6 +196,14 @@ Jails need a **wired Ethernet** connection. On a computer that only has WLAN, Ja
 - **Move** keeps its name: it stops here, starts there, and is removed here only once it's running there.
 - **Clone** leaves it running here and starts a copy there, which needs a new name. The clone gets its own SSH keys and its own address.
 
+::::{only} html
+![The Move or Clone panel: the computer to send the jail to, whether to move or clone it, and the clone's name](../images/server-move-jail-dark.png)
+::::
+
+::::{only} latex
+![The Move or Clone panel: the computer to send the jail to, whether to move or clone it, and the clone's name](../images/server-move-jail-light.png)
+::::
+
 Both computers' base systems must be the same FreeBSD release. If they aren't, update the older computer to the same NextBSD release first.
 
 Both computers must also have the same kind of processor: Intel or AMD (amd64), or ARM (arm64). What's installed in a jail is built for one kind and doesn't run on the other, so Server won't move or clone a jail between them. Make a new jail on the other computer and install its software there.
@@ -143,6 +215,14 @@ Both computers must also have the same kind of processor: Intel or AMD (amd64), 
 - On the computer that should collect them, choose **Collect Them Here**.
 - Then switch on **Sends here** for each computer that should send its crash dumps there. The computers listed are the others open in Server's sidebar.
 - **Crash dumps received** lists each one with the reason the computer crashed. **Save** copies it, with its crash report, to your Downloads folder; **Delete** removes it.
+
+::::{only} html
+![Server's Logs section: a Sends here switch for each computer, the crash dumps received with the reason for each, who's connected now, and recent events](../images/server-logs-dark.png)
+::::
+
+::::{only} latex
+![Server's Logs section: a Sends here switch for each computer, the crash dumps received with the reason for each, who's connected now, and recent events](../images/server-logs-light.png)
+::::
 
 Sending crash dumps needs a wired network interface that supports it.
 

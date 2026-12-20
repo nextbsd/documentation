@@ -82,3 +82,63 @@ heading: Login options
 after: **Display login window as**
 picture: login-window
 alt: The login window with name and password fields, and the Restart and Shut Down buttons
+
+page: server
+heading: Users
+after: **Accounts.** Add a user
+picture: server-users
+alt: Server's Users section: each account with the space it uses, and the Limit Space, Administrator, Password and Delete controls
+
+page: server
+heading: Users
+after: Every home folder is kept separately
+picture: server-limit-space
+alt: The Limit Space panel: how much alice uses now, and a list to choose how much to allow
+
+page: server
+heading: Updates
+after: **Installed Versions** lists
+picture: server-updates
+alt: Server's Updates section: a new version of NextBSD with its size and the Download button, and the installed versions below
+
+page: server
+heading: Storage
+after: **Check for Errors** reads
+picture: server-storage
+alt: Server's Storage section: the startup pool with one disk, a pool named data that is a mirror of two disks, and the buttons to check for errors and add disks
+
+page: server
+heading: Storage
+after: **Disks not in use** lists
+picture: server-new-pool
+alt: The New Pool panel: the pool's name, the disks to use, and how they protect each other
+
+page: server
+heading: Jails
+after: **Create Jail** asks only
+picture: server-create-jail
+alt: The Create Jail panel, which asks for the jail's name
+
+page: server
+heading: Jails
+after: For each jail you can
+picture: server-jails
+alt: Server's Jails section: the base system, and two jails, nginx running and database stopped, each with its buttons
+
+page: server
+heading: Jails
+after: **Allow Raw Sockets** is for ping
+picture: server-jail-security
+alt: A jail's security options: Allow Raw Sockets, Allow SysV IPC and Provide proc
+
+page: server
+heading: Moving and cloning jails
+after: **Clone** leaves it running here
+picture: server-move-jail
+alt: The Move or Clone panel: the computer to send the jail to, whether to move or clone it, and the clone's name
+
+page: server
+heading: Logs and crash dumps
+after: **Crash dumps received** lists
+picture: server-logs
+alt: Server's Logs section: a Sends here switch for each computer, the crash dumps received with the reason for each, who's connected now, and recent events

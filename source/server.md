@@ -45,11 +45,37 @@ serveradmin jail create nginx
 | Section | What it does | serveradmin |
 |---|---|---|
 | **Overview** | Processor, memory, the main pool, accounts, jails | `status` |
-| **Users** | Share this computer's accounts, or use another's ([Directory Services](directory-services.md); add users, administrators, passwords; **Limit Space** per person (each home folder is its own dataset) | `users`, `directory`, `quota` |
-| **Updates** | Update.app for any computer: check, download, install, restart; Installed Versions ([Updates and Boot Environments](updates-and-boot-environments.md) | `update` |
+| **Users** | Share this computer's accounts, or use another's ([Directory Services](directory-services.md)); add users, administrators, passwords; **Limit Space** per person (each home folder is its own dataset) | `users`, `directory`, `quota` |
+| **Updates** | Update.app for any computer: check, download, install, restart; Installed Versions ([Updates and Boot Environments](updates-and-boot-environments.md)) | `update` |
 | **Storage** | Pools and their disks; **Check for Errors** (scrub); **New Pool** (one disk, mirror, RAID-Z) and **Add Disks** from disks not in use | `pool`, `disk` |
 | **Jails** | FreeBSD jails, below | `jailbase`, `jail` |
 | **Logs** | Crash dumps over the network, who's connected, recent events | `crashdumps`, `log` |
+
+Users, Updates and Storage on one computer:
+
+::::{only} html
+![Server's Users section: each account with the space it uses, and the Limit Space, Administrator, Password and Delete controls](images/server-users-dark.png)
+::::
+
+::::{only} latex
+![Server's Users section: each account with the space it uses, and the Limit Space, Administrator, Password and Delete controls](images/server-users-light.png)
+::::
+
+::::{only} html
+![Server's Updates section: a new version of NextBSD with its size and the Download button, and the installed versions below](images/server-updates-dark.png)
+::::
+
+::::{only} latex
+![Server's Updates section: a new version of NextBSD with its size and the Download button, and the installed versions below](images/server-updates-light.png)
+::::
+
+::::{only} html
+![Server's Storage section: the startup pool with one disk, and a pool named data that is a mirror of two disks](images/server-storage-dark.png)
+::::
+
+::::{only} latex
+![Server's Storage section: the startup pool with one disk, and a pool named data that is a mirror of two disks](images/server-storage-light.png)
+::::
 
 ## Jails
 
@@ -61,6 +87,22 @@ A jail is a separate **FreeBSD** system running on a NextBSD computer, with its 
 - **Move or Clone** a jail to another computer with the button, or by dragging it onto the computer in the sidebar. A clone needs a new name and gets its own keys and address. Both computers' bases must be the same FreeBSD release.
 - **Security** sets what a jail may do: raw sockets for `ping`, SysV IPC for some databases, and `/proc` for programs that need it ([jail security options](serveradmin.md#jail-security-options)).
 - **Wired Ethernet is required:** WLAN can't be bridged.
+
+::::{only} html
+![Server's Jails section: the base system, and two jails, nginx running and database stopped, each with its buttons](images/server-jails-dark.png)
+::::
+
+::::{only} latex
+![Server's Jails section: the base system, and two jails, nginx running and database stopped, each with its buttons](images/server-jails-light.png)
+::::
+
+::::{only} html
+![The Move or Clone panel: the computer to send the jail to, whether to move or clone it, and the clone's name](images/server-move-jail-dark.png)
+::::
+
+::::{only} latex
+![The Move or Clone panel: the computer to send the jail to, whether to move or clone it, and the clone's name](images/server-move-jail-light.png)
+::::
 
 The datasets are `<pool>/jails/base` and `<pool>/jails/containers/<name>`, mounted under `/usr/local/jails`. The `org.nextbsd.serverd` launchd job starts them at boot ([below](#starting-at-boot)).
 
@@ -77,7 +119,15 @@ One computer can collect kernel crash dumps from the others, so you can look at 
 1. On the collector, choose **Logs → Collect Them Here**. It runs `netdumpd` (the `org.nextbsd.netdumpd` launchd job).
 2. Switch on **Sends here** for each computer that should send there. Server sets up `dumpon -s` on it, and a job at boot points it at the collector's address again.
 
-Received dumps are listed with the panic message, under `/var/crash/<computer>` on the collector. Sending needs a wired interface whose driver supports netdump. Otherwise a computer keeps its dumps on its own disk ([Memory, Swap and Crash Dumps](memory-swap-and-crash-dumps.md).
+::::{only} html
+![Server's Logs section, collecting: a Sends here switch for each computer, and the crash dumps received with the reason for each](images/server-logs-dark.png)
+::::
+
+::::{only} latex
+![Server's Logs section, collecting: a Sends here switch for each computer, and the crash dumps received with the reason for each](images/server-logs-light.png)
+::::
+
+Received dumps are listed with the panic message, under `/var/crash/<computer>` on the collector. Sending needs a wired interface whose driver supports netdump. Otherwise a computer keeps its dumps on its own disk ([Memory, Swap and Crash Dumps](memory-swap-and-crash-dumps.md)).
 
 ## See also
 
