@@ -145,6 +145,14 @@ NextBSD does not guess. `wland` publishes
 `State:/Network/Interface/<if>/AirPort` with an `Authenticated` flag that is true
 only in the `connected` state, and `ipconfigd` holds DHCP until it sees it.
 
+::::{only} html
+![While wland is associated, Authenticated is false and ipconfigd holds DHCP. After the WPA 4-way handshake wland is connected, Authenticated is true and ipconfigd starts DHCP.](images/diagrams/wlan-authentication-dark.png)
+::::
+
+::::{only} latex
+![While wland is associated, Authenticated is false and ipconfigd holds DHCP. After the WPA 4-way handshake wland is connected, Authenticated is true and ipconfigd starts DHCP.](images/diagrams/wlan-authentication-light.png)
+::::
+
 So if `wlan status` says `associated`, **you have no IP address on purpose** —
 that is the system working correctly. Wait a moment and check again. If it stays
 at `associated`, authentication is failing, and that is nearly always a wrong

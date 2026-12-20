@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="470" viewBox="0 0 680 470">
+  <title>What launchd starts at boot</title>
+  <style>
+    text { font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; fill: #b4b4bc; font-size: 13.5px; }
+    .t { font-size: 15px; font-weight: 600; fill: #f5f5f7; }
+    .bg { fill: #0f0f12; }
+    .box { fill: #1b1b21; stroke: #4a4a55; }
+    .key { fill: #0e2c3a; stroke: #3aa5c8; }
+    .group { fill: none; stroke: #55555f; stroke-dasharray: 4 4; }
+    .arrow { fill: none; stroke: #9a9aa6; stroke-width: 1.25; marker-end: url(#head); }
+    .line { fill: none; stroke: #9a9aa6; stroke-width: 1.25; }
+    .head { fill: #9a9aa6; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="680" height="470"/>
+
+  <rect class="box" x="20" y="20" width="170" height="76" rx="6"/>
+  <text x="105" y="54" class="t mid">launchctl</text>
+  <text x="105" y="74" class="mid">/bin/launchctl</text>
+
+  <rect class="key" x="255" y="20" width="170" height="76" rx="6"/>
+  <text x="340" y="54" class="t mid">launchd</text>
+  <text x="340" y="74" class="mid">/sbin/launchd, PID 1</text>
+
+  <rect class="box" x="490" y="20" width="170" height="76" rx="6"/>
+  <text x="575" y="44.5" class="t mid">.plist files</text>
+  <text x="575" y="64.5" class="mid">/System/Library/</text>
+  <text x="575" y="83.5" class="mid">LaunchDaemons</text>
+  <path class="arrow" d="M190 58 H253"/>
+  <path class="arrow" d="M490 58 H427"/>
+
+  <rect class="group" x="20" y="160" width="640" height="290" rx="10"/>
+  <text x="36" y="185" class="t">Daemons</text>
+  <path class="arrow" d="M340 96 V158"/>
+  <text x="350" y="132">starts and monitors</text>
+
+  <rect class="box" x="40" y="206" width="185" height="80" rx="6"/>
+  <text x="132.5" y="242" class="t mid">syslogd</text>
+  <text x="132.5" y="262" class="mid">system log (ASL)</text>
+
+  <rect class="box" x="40" y="346" width="185" height="80" rx="6"/>
+  <text x="132.5" y="382" class="t mid">diskarbitrationd</text>
+  <text x="132.5" y="402" class="mid">disks, /Volumes</text>
+
+  <rect class="box" x="247" y="206" width="185" height="80" rx="6"/>
+  <text x="339.5" y="242" class="t mid">notifyd</text>
+  <text x="339.5" y="262" class="mid">event notifications</text>
+
+  <rect class="box" x="247" y="346" width="185" height="80" rx="6"/>
+  <text x="339.5" y="382" class="t mid">mDNSResponder</text>
+  <text x="339.5" y="402" class="mid">Bonjour, DNS-SD</text>
+
+  <rect class="box" x="455" y="206" width="185" height="80" rx="6"/>
+  <text x="547.5" y="242" class="t mid">ipconfigd</text>
+  <text x="547.5" y="262" class="mid">DHCP and addresses</text>
+
+  <rect class="box" x="455" y="346" width="185" height="80" rx="6"/>
+  <text x="547.5" y="382" class="t mid">configd</text>
+  <text x="547.5" y="402" class="mid">SCDynamicStore</text>
+  <path class="arrow" d="M547 286 V344"/>
+  <text x="557" y="320">publishes to</text>
+</svg>

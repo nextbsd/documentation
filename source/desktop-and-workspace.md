@@ -70,6 +70,14 @@ Icons line up from the top right (from the top left in the Windows style), clear
 
 **Right-click** the desktop for **New Folder**, **Paste Item** (both where you clicked), **Clean Up**, **Sort By** (name, kind or date) and **Change Background…**. Right-click a file or folder for Open, Open With…, Get Info, Rename, Make Alias, Show in File Viewer, Add to Dock, Add to Favorites, Copy, Duplicate and Move to Trash; a disk for Open, Get Info and **Eject**. NextBSD itself can't be ejected.
 
+::::{only} html
+![Icons at the right of the desktop, the NextBSD disk first, and the menu that opens when you right-click a file](images/desktop-icons-dark.png)
+::::
+
+::::{only} latex
+![Icons at the right of the desktop, the NextBSD disk first, and the menu that opens when you right-click a file](images/desktop-icons-light.png)
+::::
+
 ### Ejecting a disk
 
 **Eject** (on the desktop or in a File Viewer) unmounts every volume on the disk, then ejects it: it's safe to unplug once its icon goes. If an app still has a file open on it, the disk stays and Workspace says so. The person logged in at the screen can eject the disks they plugged in; the login window tells the system who that is.

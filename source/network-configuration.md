@@ -14,6 +14,14 @@ started by launchd do the work instead:
   network state. Every other daemon reads from it, including `hostnamed`,
   `mDNSResponder` and `wland`.
 
+::::{only} html
+![scutil saves to preferences.plist with commit and tells PreferencesMonitor with apply. PreferencesMonitor publishes the network services to ipconfigd, which configures the interfaces, writes /etc/resolv.conf and puts the results in configd for other daemons to read. ipconfig set goes straight to ipconfigd, takes priority and is not saved.](images/diagrams/network-configuration-dark.png)
+::::
+
+::::{only} latex
+![scutil saves to preferences.plist with commit and tells PreferencesMonitor with apply. PreferencesMonitor publishes the network services to ipconfigd, which configures the interfaces, writes /etc/resolv.conf and puts the results in configd for other daemons to read. ipconfig set goes straight to ipconfigd, takes priority and is not saved.](images/diagrams/network-configuration-light.png)
+::::
+
 You do not need to configure anything on a typical network. A fresh system has a
 default network service for every wired and WLAN interface, and each one uses
 DHCP and IPv6 autoconfiguration. This page is for checking what happened, and
@@ -148,6 +156,14 @@ becomes the default route and its DNS configuration goes into
    `Never` is never primary.
 2. **`ServiceOrder`**, the set's list of service IDs, earliest first.
 3. Wired over WLAN, for services `ServiceOrder` does not list.
+
+::::{only} html
+![The election compares PrimaryRank, then ServiceOrder if the ranks are the same, then wired over WLAN for services the list leaves out. The winner is the primary service: its router becomes the default route and its DNS goes into /etc/resolv.conf.](images/diagrams/primary-service-dark.png)
+::::
+
+::::{only} latex
+![The election compares PrimaryRank, then ServiceOrder if the ranks are the same, then wired over WLAN for services the list leaves out. The winner is the primary service: its router becomes the default route and its DNS goes into /etc/resolv.conf.](images/diagrams/primary-service-light.png)
+::::
 
 A link-local address stands aside: it is primary only when nothing else is
 bound, so a failed DHCP on one interface does not take the primary away from a

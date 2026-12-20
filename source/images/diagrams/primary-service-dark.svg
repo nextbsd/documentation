@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="526" viewBox="0 0 680 526">
+  <title>How the primary network service is chosen</title>
+  <style>
+    text { font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; fill: #b4b4bc; font-size: 13.5px; }
+    .t { font-size: 15px; font-weight: 600; fill: #f5f5f7; }
+    .bg { fill: #0f0f12; }
+    .box { fill: #1b1b21; stroke: #4a4a55; }
+    .key { fill: #0e2c3a; stroke: #3aa5c8; }
+    .group { fill: none; stroke: #55555f; stroke-dasharray: 4 4; }
+    .arrow { fill: none; stroke: #9a9aa6; stroke-width: 1.25; marker-end: url(#head); }
+    .line { fill: none; stroke: #9a9aa6; stroke-width: 1.25; }
+    .head { fill: #9a9aa6; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="680" height="526"/>
+
+  <rect class="box" x="20" y="20" width="330" height="46" rx="6"/>
+  <text x="185" y="48.5" class="t mid">Services that are up</text>
+
+  <rect class="box" x="20" y="110" width="330" height="70" rx="6"/>
+  <text x="185" y="141" class="t mid">1. PrimaryRank</text>
+  <text x="185" y="161" class="mid">First, then unset, then Last</text>
+
+  <rect class="box" x="20" y="224" width="330" height="70" rx="6"/>
+  <text x="185" y="255" class="t mid">2. ServiceOrder</text>
+  <text x="185" y="275" class="mid">earliest in the list</text>
+
+  <rect class="box" x="20" y="338" width="330" height="70" rx="6"/>
+  <text x="185" y="369" class="t mid">3. Wired over WLAN</text>
+  <text x="185" y="389" class="mid">for services the list leaves out</text>
+  <path class="arrow" d="M185 66 V108"/>
+  <path class="arrow" d="M185 180 V222"/>
+  <text x="195" y="206">same rank</text>
+  <path class="arrow" d="M185 294 V336"/>
+  <text x="195" y="320">neither is listed</text>
+
+  <rect class="key" x="450" y="110" width="210" height="298" rx="6"/>
+  <text x="555" y="264.5" class="t mid">Primary service</text>
+  <path class="arrow" d="M350 145 H448"/>
+  <text x="399" y="136" class="mid">decided</text>
+  <path class="arrow" d="M350 259 H448"/>
+  <text x="399" y="250" class="mid">decided</text>
+  <path class="arrow" d="M350 373 H448"/>
+  <text x="399" y="364" class="mid">decided</text>
+
+  <rect class="box" x="386" y="450" width="130" height="56" rx="6"/>
+  <text x="451" y="474" class="t mid">Default route</text>
+  <text x="451" y="494" class="mid">from its router</text>
+
+  <rect class="box" x="530" y="450" width="130" height="56" rx="6"/>
+  <text x="595" y="474" class="t mid">/etc/resolv.conf</text>
+  <text x="595" y="494" class="mid">from its DNS</text>
+  <path class="arrow" d="M483 408 V448"/>
+  <path class="arrow" d="M595 408 V448"/>
+  <text x="20" y="464">Never primary: a service ranked Never.</text>
+  <text x="20" y="486">Stands aside: a link-local address,</text>
+  <text x="20" y="505">unless nothing else is bound.</text>
+</svg>

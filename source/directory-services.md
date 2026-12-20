@@ -15,6 +15,14 @@ between the roles, and nothing else about the system changes.
 | **server** | `/Local/Library/DirectoryServices`, exported over NFS and advertised over Bonjour as `_nextbsd-ds._tcp` | `/Local/Users`, exported | `rpcbind`, `mountd`, `nfsd` |
 | **client** | the server's, mounted at `/Network/Library/DirectoryServices` | `/Network/Users`, mounted from the server's `/Local/Users` | `network-mount`, once per boot |
 
+::::{only} html
+![A standalone machine becomes a server with dspromote and goes back with dsdemote. It becomes a client with dsjoin and goes back with dsleave. The server shares /Local/Library/DirectoryServices and /Local/Users over NFS, and the client mounts them at /Network/Library/DirectoryServices and /Network/Users.](images/diagrams/directory-roles-dark.png)
+::::
+
+::::{only} latex
+![A standalone machine becomes a server with dspromote and goes back with dsdemote. It becomes a client with dsjoin and goes back with dsleave. The server shares /Local/Library/DirectoryServices and /Local/Users over NFS, and the client mounts them at /Network/Library/DirectoryServices and /Network/Users.](images/diagrams/directory-roles-light.png)
+::::
+
 A machine is exactly one of these. A server is not also a client, and the
 commands refuse to make it one.
 

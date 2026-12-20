@@ -8,6 +8,16 @@ ZFS is FreeBSD's own OpenZFS, compiled into the NextBSD kernel, so nothing has t
 
 The pool is called **`NextBSD`**. Everything the operating system installs lives in a **boot environment** under `NextBSD/ROOT`; the things people and admins create live in datasets of their own, shared by every boot environment.
 
+Here is a pool after an upgrade from build 192 to build 193:
+
+::::{only} html
+![The NextBSD pool. The boot environments under NextBSD/ROOT hold the system and roll back with it; the loader boots the one named by the bootfs property. /Local, /root, /private/var/log, /private/tmp and /private/var/tmp are separate datasets, shared by every boot environment, and do not roll back.](images/diagrams/zfs-pool-dark.png)
+::::
+
+::::{only} latex
+![The NextBSD pool. The boot environments under NextBSD/ROOT hold the system and roll back with it; the loader boots the one named by the bootfs property. /Local, /root, /private/var/log, /private/tmp and /private/var/tmp are separate datasets, shared by every boot environment, and do not roll back.](images/diagrams/zfs-pool-light.png)
+::::
+
 | Dataset | Mounted at | Rolls back with the system? |
 |---|---|---|
 | `NextBSD/ROOT/27.0.0-192` | `/` | Yes: this is the boot environment, named after the version and build in it (`default` on installs made before [nextbsd-userland#674](https://github.com/nextbsd/nextbsd-userland/issues/674)). `/System`, `/usr`, `/bin`, `/boot`, `/private/etc`, `/private/var/db` (the package database) and everything else packages install. |

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="440" viewBox="0 0 680 440">
+  <title>How bluetoothd finds a controller, and what it serves</title>
+  <style>
+    text { font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; fill: #4c4c56; font-size: 13.5px; }
+    .t { font-size: 15px; font-weight: 600; fill: #1a1a1f; }
+    .bg { fill: #ffffff; }
+    .box { fill: #f4f4f7; stroke: #a6a6b0; }
+    .key { fill: #e2f2f9; stroke: #1f7fa3; }
+    .group { fill: none; stroke: #8e8e98; stroke-dasharray: 4 4; }
+    .arrow { fill: none; stroke: #62626c; stroke-width: 1.25; marker-end: url(#head); }
+    .line { fill: none; stroke: #62626c; stroke-width: 1.25; }
+    .head { fill: #62626c; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="680" height="440"/>
+
+  <rect class="box" x="20" y="20" width="170" height="70" rx="6"/>
+  <text x="105" y="51" class="t mid">USB controller</text>
+  <text x="105" y="71" class="mid">the Bluetooth hardware</text>
+
+  <rect class="box" x="225" y="20" width="150" height="70" rx="6"/>
+  <text x="300" y="51" class="t mid">NgUbt.kext</text>
+  <text x="300" y="71" class="mid">its driver</text>
+
+  <rect class="box" x="410" y="20" width="250" height="70" rx="6"/>
+  <text x="535" y="51" class="t mid">IOBluetoothHostController</text>
+  <text x="535" y="71" class="mid">entry in the IOKit registry</text>
+  <path class="arrow" d="M190 55 H223"/>
+  <path class="arrow" d="M375 55 H408"/>
+
+  <rect class="key" x="20" y="160" width="640" height="70" rx="6"/>
+  <text x="340" y="191" class="t mid">bluetoothd</text>
+  <text x="340" y="211" class="mid">powers the controller on, pairs and reconnects devices</text>
+  <path class="arrow" d="M535 90 V158"/>
+  <text x="525" y="130" class="end">a controller has arrived</text>
+  <path class="arrow" d="M105 160 V92"/>
+  <text x="115" y="130">firmware (Intel, Realtek)</text>
+
+  <rect class="box" x="20" y="306" width="148" height="112" rx="6"/>
+  <text x="94" y="348.5" class="t mid">bluetooth</text>
+  <text x="94" y="368.5" class="mid">the command</text>
+  <text x="94" y="387.5" class="mid">you use</text>
+
+  <rect class="box" x="184" y="306" width="148" height="112" rx="6"/>
+  <text x="258" y="348.5" class="t mid">Dynamic store</text>
+  <text x="258" y="368.5" class="mid">live state:</text>
+  <text x="258" y="387.5" class="mid">State:/Bluetooth</text>
+
+  <rect class="box" x="348" y="306" width="148" height="112" rx="6"/>
+  <text x="422" y="339" class="t mid">Two plists</text>
+  <text x="422" y="359" class="mid">saved settings,</text>
+  <text x="422" y="378" class="mid">paired devices</text>
+  <text x="422" y="397" class="mid">and keys</text>
+
+  <rect class="box" x="512" y="306" width="148" height="112" rx="6"/>
+  <text x="586" y="339" class="t mid">Your devices</text>
+  <text x="586" y="359" class="mid">keyboards and mice</text>
+  <text x="586" y="378" class="mid">as HID devices,</text>
+  <text x="586" y="397" class="mid">headsets as sound</text>
+  <path class="arrow" d="M94 306 V232"/>
+  <text x="104" y="274">requests</text>
+  <path class="arrow" d="M258 230 V304"/>
+  <text x="268" y="274">publishes</text>
+  <path class="arrow" d="M422 230 V304"/>
+  <text x="432" y="274">saves</text>
+  <path class="arrow" d="M586 230 V304"/>
+  <text x="596" y="274">connects</text>
+</svg>

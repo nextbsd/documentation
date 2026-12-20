@@ -4,6 +4,8 @@ NextBSD boots the way a Mac does. A normal boot shows a splash screen: the NextB
 
 ## What you see
 
+![A normal boot: the NextBSD cube on black, with a spinner below it](images/boot-splash.png)
+
 | Boot | Screen |
 |---|---|
 | Normal | The splash from the boot loader until login. Black background with a white spinner, or grey (`#5F6770`) with a dark spinner when the Gershwin login window is installed. |
@@ -45,7 +47,9 @@ Hold a startup key from power-on until the screen changes, as on a Mac:
 
 The loader reads the keys once, when it starts. Once the splash is on screen, no key leaves it.
 
-Option, to choose which installed version to start, is planned; see [Updates and Boot Environments](updates-and-boot-environments.md#at-startup).
+![A verbose boot: the kernel's messages as text, ending with launchd starting and the network coming up](images/boot-verbose.png)
+
+Hold Option to choose which installed version to start; see [Updates and Boot Environments](updates-and-boot-environments.md#at-startup).
 
 To boot verbose or single-user every time, set it in `loader.conf.d`:
 

@@ -320,8 +320,8 @@ system onto the target disk, and it is available for general use.
 
 ### `swapd(8)` — swap files
 
-NextBSD's form of Darwin's `dynamic_pager`, run by launchd as
-`org.nextbsd.swapd`. It adds swap files in `/private/var/vm` when free swap runs
+NextBSD's form of Darwin's `dynamic_pager`, with the launchd job
+`org.nextbsd.swapd`. It isn't started at boot for now. When run, it adds swap files in `/private/var/vm` when free swap runs
 low and removes them when it is no longer needed. It logs to
 `/var/log/swapd.stderr`. See
 **[Memory, Swap and Crash Dumps](memory-swap-and-crash-dumps.md)**.

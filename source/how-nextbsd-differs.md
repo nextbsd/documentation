@@ -20,7 +20,7 @@ from Darwin instead.
 | Link and address changes through the routing socket | **Darwin kernel events** on a `PF_SYSTEM` socket, plus `com.apple.system.config.network_change` on the notification bus |
 | `mdnsd`, if installed | **Darwin's `mDNSResponder`** with the full client API |
 | Removable media mounted by hand on `/mnt` or `/media`, or by an automounter you set up | **`diskarbitrationd`** mounts them on `/Volumes/<label>` as they appear, owned by the console user; `/etc/fstab` is policy for it. See [Disks and Removable Media](disks-and-removable-media.md) |
-| A swap partition listed in `/etc/fstab` | **Swap files** in `/private/var/vm`, added and removed by `swapd` as needed. See [Memory, Swap and Crash Dumps](memory-swap-and-crash-dumps.md) |
+| A swap partition listed in `/etc/fstab` | **No swap** for now. `swapd`, which adds swap files in `/private/var/vm`, isn't started at boot. See [Memory, Swap and Crash Dumps](memory-swap-and-crash-dumps.md) |
 | `dumpdev` in `rc.conf`, usually the swap partition | **`dumpon` to a preallocated file**, `/private/var/vm/kernelcore`; off by default |
 | Nothing equivalent | **`configd`** and `SCDynamicStore` — the system-wide key/value store Darwin daemons expect, inspected with `scutil` |
 | Nothing equivalent | **Mach IPC** in-kernel, with `libsystem_kernel`, `libdispatch`, `libxpc`, `liblaunch` and `libCoreFoundation` in userland |
@@ -57,30 +57,13 @@ instead.
 
 ## What runs at boot
 
-```
-+----------------+      +----------------+      +------------------+
-|   launchctl    |----->|    launchd     |<-----| .plist files in  |
-| /bin/launchctl |      |  /sbin/launchd |      | /System/Library/ |
-+----------------+      | (PID 1)        |      |   LaunchDaemons/ |
-                        +----------------+      +------------------+
-                                |
-                                | starts + monitors
-                                v
-   +----------------+----------------+---------------+---------------+
-   | syslogd + ASL  |   notifyd      | mDNSResponder |   configd     |
-   | ASL log store  | event pub/sub  | Bonjour/DNS-SD| SCDynamicStore|
-   +----------------+----------------+---------------+---------------+
-   |diskarbitrationd|     swapd      |               |
-   | disks, /Volumes|   swap files   |               |
-   +----------------+----------------+               |
-                                                     |
-                                                     | publishes to
-                                                     v
-                                            +------------------+
-                                            |  ipconfigd       |
-                                            |  (DHCP + lease)  |
-                                            +------------------+
-```
+::::{only} html
+![launchd, PID 1, reads the .plist files in /System/Library/LaunchDaemons, takes commands from launchctl, and starts and monitors the daemons: syslogd, notifyd, ipconfigd, diskarbitrationd, mDNSResponder and configd. ipconfigd publishes to configd.](images/diagrams/boot-services-dark.png)
+::::
+
+::::{only} latex
+![launchd, PID 1, reads the .plist files in /System/Library/LaunchDaemons, takes commands from launchctl, and starts and monitors the daemons: syslogd, notifyd, ipconfigd, diskarbitrationd, mDNSResponder and configd. ipconfigd publishes to configd.](images/diagrams/boot-services-light.png)
+::::
 
 These talk to each other over **Mach IPC**, implemented in-kernel and reached
 from userland through `libsystem_kernel`. Daemons needing a property store use

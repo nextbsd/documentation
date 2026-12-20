@@ -13,6 +13,17 @@ The new name is saved at once, lasts across reboots, and takes effect straight
 away with no reboot: `hostname` and the Bonjour `<name>.local` name change at
 once.
 
+On the Desktop, you can also change **Computer Name** and **Local Hostname** in
+[Network](apps/network.md), then click **Apply**:
+
+::::{only} html
+![The Network window, with Computer Name and Local Hostname at the top](images/help/network-network-window-dark.png)
+::::
+
+::::{only} latex
+![The Network window, with Computer Name and Local Hostname at the top](images/help/network-network-window-light.png)
+::::
+
 ## How the name is chosen
 
 `hostnamed` runs as `com.apple.hostnamed` under launchd. It works down a fixed

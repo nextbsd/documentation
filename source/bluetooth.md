@@ -12,6 +12,14 @@ SystemConfiguration, and it is the supported way to drive Bluetooth.
 
 ## How it works
 
+::::{only} html
+![A USB controller's driver, NgUbt.kext, publishes an IOBluetoothHostController entry, which tells bluetoothd that a controller has arrived. bluetoothd loads firmware into Intel and Realtek controllers, answers the bluetooth command, publishes live state in the dynamic store, saves settings and keys in two plists, and connects your devices.](images/diagrams/bluetooth-dark.png)
+::::
+
+::::{only} latex
+![A USB controller's driver, NgUbt.kext, publishes an IOBluetoothHostController entry, which tells bluetoothd that a controller has arrived. bluetoothd loads firmware into Intel and Realtek controllers, answers the bluetooth command, publishes live state in the dynamic store, saves settings and keys in two plists, and connects your devices.](images/diagrams/bluetooth-light.png)
+::::
+
 **Bluetooth is on by default, and it remembers.** `bluetoothd` starts at boot as
 the launchd job `org.nextbsd.bluetoothd` and powers every controller on as it
 arrives. If you turn Bluetooth off, that choice is saved and applies to

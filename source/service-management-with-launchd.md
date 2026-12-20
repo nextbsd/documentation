@@ -43,7 +43,6 @@ Put your own services in `/Local/Library/LaunchDaemons/`. See
 | `org.nextbsd.wland.plist` | Wireless daemon |
 | `org.nextbsd.bluetoothd.plist` | `bluetoothd` — Bluetooth. See [Bluetooth](bluetooth.md) |
 | `org.nextbsd.getty.plist` | The login prompt: on the serial console if the system booted with one, otherwise on `ttyv0` |
-| `org.nextbsd.swapd.plist` | `swapd` — swap files in `/private/var/vm`. See [Memory, Swap and Crash Dumps](memory-swap-and-crash-dumps.md) |
 
 These also ship, but are **disabled** (`Disabled` is true in the plist), so they
 don't start and don't appear in `launchctl list` until something enables them:
@@ -125,7 +124,6 @@ PID     Status  Label
 39      -       com.apple.syslogd
 40      -       com.openssh.sshd
 41      -       org.nextbsd.getty
-43      -       org.nextbsd.swapd
 42      -       org.nextbsd.wland
 -       0       com.apple.launchctl.System
 ```
@@ -156,6 +154,14 @@ PID     Status  Label
 Your LaunchAgents would appear here too. None ship by default.
 
 ## Per-user launchd and sessions
+
+::::{only} html
+![launchd, PID 1, loads the LaunchDaemons at boot. At each login pam_launchd asks PID 1 for the user's launchd, which PID 1 starts if needed, and moves the login into that launchd's Background session. The per-user launchd runs LaunchAgents as that user.](images/diagrams/launchd-sessions-dark.png)
+::::
+
+::::{only} latex
+![launchd, PID 1, loads the LaunchDaemons at boot. At each login pam_launchd asks PID 1 for the user's launchd, which PID 1 starts if needed, and moves the login into that launchd's Background session. The per-user launchd runs LaunchAgents as that user.](images/diagrams/launchd-sessions-light.png)
+::::
 
 Every login — on the console or over SSH — goes through `pam_launchd`, listed in
 `/etc/pam.d/login` and `/etc/pam.d/sshd`. It asks PID 1 for the user's

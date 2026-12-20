@@ -72,6 +72,14 @@ Graphical FreeBSD programs draw through X, on **XLibre**:
 Open **XLibre** from Applications. It puts X programs on the desktop next to your
 other windows and opens an xterm. See [XLibre](apps/xlibre.md).
 
+::::{only} html
+![Two X windows on the NextBSD desktop: an xterm where xclock was started, and the clock it opened](images/help/xlibre-xlibre-windows-dark.png)
+::::
+
+::::{only} latex
+![Two X windows on the NextBSD desktop: an xterm where xclock was started, and the clock it opened](images/help/xlibre-xlibre-windows-light.png)
+::::
+
 ## 4. Run it as your normal user
 
 From a terminal inside the X session, such as XLibre's xterm, not as root:

@@ -58,7 +58,10 @@ echo America/Chicago > /compat/linux/etc/timezone
 Graphical Linux programs draw through X, so they must be started **inside a
 running X session**:
 
-- Otherwise, install the X server, which is the recommended way:
+- **On the Desktop**, open **XLibre** from Applications. It puts X programs on the
+  desktop next to your other windows and opens an xterm. See
+  [XLibre](apps/xlibre.md).
+- **Without the Desktop**, install the X server as root:
 
   ```sh
   pkg install NextBSD-xlibre

@@ -63,13 +63,15 @@ For a **Server** image, add `-nographic` to use the console in your terminal.
 
 **The Server** signs in on the console, also as `admin`:
 
-![The NextBSD console after booting the live image: the getty line, the Welcome to NextBSD! banner, a "Running from live media" note with four first steps, and the admin prompt](images/console-live-iso.png)
+![The NextBSD console after booting the live image: the getty line, the Welcome to NextBSD! banner, a "Running from live media" note with four first steps, and the admin prompt](images/server-console.png)
 
 `admin` is the one account a new system has. It has no password yet and can use
 `sudo` for anything that needs root. Remote Login (SSH) is on, so **set a password before
 you connect it to a network you don't trust**: in **Users & Login** on the
 Desktop, or with `passwd` on the Server. Once `admin` has a password, or there's a
 second account, NextBSD asks who you are. See [User Management](user-management.md).
+
+![The login window: Name and Password, with Restart, Shut Down and Log In buttons](images/login-window.png)
 
 ## 4. See what you're running
 

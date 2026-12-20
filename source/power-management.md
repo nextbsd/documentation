@@ -12,6 +12,14 @@ are Darwin's, so a script written for a Mac runs here without editing.
 
 ## How it works
 
+::::{only} html
+![powerd takes settings from pmset, assertions from caffeinate, and battery state and idle time from the kernel. It gives its policy to the kernel's IOPMrootDomain, which runs every sleep and wake, and tells the window server when the display should be off. The lid and power button go to IOPMrootDomain.](images/diagrams/power-management-dark.png)
+::::
+
+::::{only} latex
+![powerd takes settings from pmset, assertions from caffeinate, and battery state and idle time from the kernel. It gives its policy to the kernel's IOPMrootDomain, which runs every sleep and wake, and tells the window server when the display should be off. The lid and power button go to IOPMrootDomain.](images/diagrams/power-management-light.png)
+::::
+
 **`powerd` starts at boot and owns the policy.** launchd starts it as the job
 `org.nextbsd.powerd`, from `/System/Library/CoreServices/powerd.bundle/powerd`,
 where macOS keeps it too. It is not meant to be run by hand. It is built from

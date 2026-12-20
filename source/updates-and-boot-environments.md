@@ -116,6 +116,14 @@ sudo certctl rehash
 
 **Update → Installed Versions** lists every boot environment with its size. They are marked **Running** and **Starts next**.
 
+::::{only} html
+![Installed Versions in Update: 27.0.0-277 is running; 27.0.0-276 and 27.0.0-275 each have Restart Into and Remove buttons](images/installed-versions-dark.png)
+::::
+
+::::{only} latex
+![Installed Versions in Update: 27.0.0-277 is running; 27.0.0-276 and 27.0.0-275 each have Restart Into and Remove buttons](images/installed-versions-light.png)
+::::
+
 - **Restart Into…** makes that version the one that starts, then restarts. Apps and system files go back to that version; your accounts, files and settings stay as they are. The newer version stays installed, and you can return to it the same way.
 - **Remove…** deletes a version (`bectl destroy`). It isn't offered for the running version or the one that starts next.
 - **Keep the last _N_ most recent versions** (2, 3, 5 or 10) sets how many Update keeps after an update.
@@ -134,6 +142,8 @@ If you start an earlier version, Update says so and offers to restart into the n
 On a PC keyboard, ⌘ is the Windows key. A version picked in the Startup Manager starts **once**; the next restart starts the usual one again.
 
 With more than one version installed, **every** start shows the Startup Manager for 3 seconds, counting down ("Starting 27.0.0-193 in 2 seconds. Press any key to choose."), then starts the usual version; any key stops the count. `nextbsd_startup_delay` in `/boot/loader.conf` changes the seconds; `0` (or `NO`) shows only the logo. Holding Option opens it without the countdown. To change which version starts every time, use Installed Versions. In the Startup Manager, V and S add verbose or single-user to that one start.
+
+![The Startup Manager: a disk icon for each installed version, with 27.0.0-277 chosen, and the V and S options below](images/startup-manager.png)
 
 Option is a modifier on its own, so the loader can only see it when the computer's firmware reports held modifier keys. At the prompt (hold Esc while starting, or press a key during a serial console's countdown):
 

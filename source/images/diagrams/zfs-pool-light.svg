@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="580" viewBox="0 0 680 580">
+  <title>The ZFS pool, its boot environments and its shared datasets</title>
+  <style>
+    text { font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; fill: #4c4c56; font-size: 13.5px; }
+    .t { font-size: 15px; font-weight: 600; fill: #1a1a1f; }
+    .bg { fill: #ffffff; }
+    .box { fill: #f4f4f7; stroke: #a6a6b0; }
+    .key { fill: #e2f2f9; stroke: #1f7fa3; }
+    .group { fill: none; stroke: #8e8e98; stroke-dasharray: 4 4; }
+    .arrow { fill: none; stroke: #62626c; stroke-width: 1.25; marker-end: url(#head); }
+    .line { fill: none; stroke: #62626c; stroke-width: 1.25; }
+    .head { fill: #62626c; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="680" height="580"/>
+
+  <rect class="box" x="40" y="20" width="280" height="60" rx="6"/>
+  <text x="180" y="46" class="t mid">Loader</text>
+  <text x="180" y="66" class="mid">boots the environment bootfs names</text>
+
+  <rect class="group" x="20" y="120" width="640" height="440" rx="10"/>
+  <text x="36" y="145" class="t">Pool: NextBSD</text>
+
+  <rect class="group" x="40" y="160" width="280" height="380" rx="10"/>
+  <text x="56" y="185" class="t">NextBSD/ROOT</text>
+  <text x="56" y="205">boot environments</text>
+
+  <rect class="group" x="340" y="160" width="300" height="380" rx="10"/>
+  <text x="356" y="185" class="t">Shared datasets</text>
+  <text x="356" y="205">used by every boot environment</text>
+
+  <rect class="key" x="56" y="226" width="248" height="160" rx="6"/>
+  <text x="180" y="283" class="t mid">27.0.0-193</text>
+  <text x="180" y="303" class="mid">mounted at /</text>
+  <text x="180" y="322" class="mid">/System, /usr, /bin, /boot,</text>
+  <text x="180" y="341" class="mid">/private/etc, /private/var/db</text>
+
+  <rect class="box" x="56" y="406" width="248" height="70" rx="6"/>
+  <text x="180" y="437" class="t mid">27.0.0-192</text>
+  <text x="180" y="457" class="mid">the old one, still bootable</text>
+  <path class="arrow" d="M284 80 V224"/>
+  <text x="56" y="514">Rolls back with the system</text>
+
+  <rect class="box" x="356" y="226" width="268" height="72" rx="6"/>
+  <text x="490" y="248.5" class="t mid">/Local</text>
+  <text x="490" y="268.5" class="mid">accounts, home folders,</text>
+  <text x="490" y="287.5" class="mid">apps, network settings</text>
+
+  <rect class="box" x="356" y="308" width="268" height="52" rx="6"/>
+  <text x="490" y="330" class="t mid">/root</text>
+  <text x="490" y="350" class="mid">root's home folder</text>
+
+  <rect class="box" x="356" y="370" width="268" height="52" rx="6"/>
+  <text x="490" y="392" class="t mid">/private/var/log</text>
+  <text x="490" y="412" class="mid">logs</text>
+
+  <rect class="box" x="356" y="432" width="129" height="44" rx="6"/>
+  <text x="420.5" y="459.5" class="t mid">/private/tmp</text>
+
+  <rect class="box" x="495" y="432" width="129" height="44" rx="6"/>
+  <text x="559.5" y="459.5" class="t mid">/private/var/tmp</text>
+  <text x="356" y="514">Does not roll back</text>
+</svg>

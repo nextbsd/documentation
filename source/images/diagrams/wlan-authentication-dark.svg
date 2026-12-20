@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="378" viewBox="0 0 680 378">
+  <title>Why DHCP waits until the WLAN is authenticated</title>
+  <style>
+    text { font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; fill: #b4b4bc; font-size: 13.5px; }
+    .t { font-size: 15px; font-weight: 600; fill: #f5f5f7; }
+    .bg { fill: #0f0f12; }
+    .box { fill: #1b1b21; stroke: #4a4a55; }
+    .key { fill: #0e2c3a; stroke: #3aa5c8; }
+    .group { fill: none; stroke: #55555f; stroke-dasharray: 4 4; }
+    .arrow { fill: none; stroke: #9a9aa6; stroke-width: 1.25; marker-end: url(#head); }
+    .line { fill: none; stroke: #9a9aa6; stroke-width: 1.25; }
+    .head { fill: #9a9aa6; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0 1 L10 5 L0 9 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="680" height="378"/>
+  <text x="140" y="32" class="t mid">wland</text>
+  <text x="540" y="32" class="t mid">ipconfigd</text>
+
+  <rect class="box" x="20" y="50" width="240" height="76" rx="6"/>
+  <text x="140" y="74.5" class="t mid">associated</text>
+  <text x="140" y="94.5" class="mid">the link is up,</text>
+  <text x="140" y="113.5" class="mid">but no traffic gets through</text>
+
+  <rect class="box" x="420" y="50" width="240" height="76" rx="6"/>
+  <text x="540" y="84" class="t mid">Holds DHCP</text>
+  <text x="540" y="104" class="mid">no IP address yet</text>
+
+  <rect class="box" x="20" y="176" width="240" height="56" rx="6"/>
+  <text x="140" y="209.5" class="t mid">WPA 4-way handshake</text>
+
+  <rect class="key" x="20" y="282" width="240" height="76" rx="6"/>
+  <text x="140" y="306.5" class="t mid">connected</text>
+  <text x="140" y="326.5" class="mid">the port is keyed,</text>
+  <text x="140" y="345.5" class="mid">traffic flows</text>
+
+  <rect class="key" x="420" y="282" width="240" height="76" rx="6"/>
+  <text x="540" y="316" class="t mid">Starts DHCP</text>
+  <text x="540" y="336" class="mid">the interface gets an address</text>
+  <path class="arrow" d="M260 88 H418"/>
+  <text x="339" y="78" class="mid">Authenticated: false</text>
+  <path class="arrow" d="M260 320 H418"/>
+  <text x="339" y="310" class="mid">Authenticated: true</text>
+  <path class="arrow" d="M140 126 V174"/>
+  <path class="arrow" d="M140 232 V280"/>
+  <path class="arrow" d="M540 126 V280"/>
+</svg>

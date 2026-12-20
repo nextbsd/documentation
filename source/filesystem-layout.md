@@ -8,8 +8,16 @@ upgrade may replace it.
 |---|---|---|
 | **System** | `/System/Library` | Provided by the OS. Treat as immutable — upgrades replace it. |
 | **Local** | `/Local/Library` | This machine. Admin-installed, survives OS upgrades. |
-| **Network** | `/Network/Library` | Network-shared. Reserved; not used yet. |
+| **Network** | `/Network/Library` | Network-shared. On a [directory client](directory-services.md), the server's accounts are mounted here, in `DirectoryServices`. |
 | **User** | `~/Library` | Per-user. |
+
+::::{only} html
+![Under / are /System, which upgrades replace; /Local, which survives upgrades; /Network, which is network-shared; and the standard BSD paths such as /etc, /usr and /var. Home folders are in /Local/Users, or in /Network/Users for a directory server's accounts, and the Library folder in each is the User domain.](images/diagrams/filesystem-layout-dark.png)
+::::
+
+::::{only} latex
+![Under / are /System, which upgrades replace; /Local, which survives upgrades; /Network, which is network-shared; and the standard BSD paths such as /etc, /usr and /var. Home folders are in /Local/Users, or in /Network/Users for a directory server's accounts, and the Library folder in each is the User domain.](images/diagrams/filesystem-layout-light.png)
+::::
 
 ## Not quite Apple's convention
 

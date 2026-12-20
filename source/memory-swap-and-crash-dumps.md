@@ -14,8 +14,7 @@ longer needs them. Crash dumps go to a preallocated file in the same directory.
 
 Swap files live in **`/private/var/vm`** and are called `swapfile0`,
 `swapfile1`, and so on. `swapd(8)` manages them. It is NextBSD's version of
-Darwin's `dynamic_pager`, runs as the launchd job `org.nextbsd.swapd`, and is on
-by default.
+Darwin's `dynamic_pager`, and its launchd job is `org.nextbsd.swapd`.
 
 - **At boot**, `swapd` turns `swapfile0` on if it exists and deletes the other
   `swapfile<N>`. If there is no swap at all, it creates `swapfile0` straight

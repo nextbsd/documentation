@@ -12,6 +12,16 @@ On a ZFS install every home folder is a dataset of its own, `<pool>/Local/Users/
 
 ## Snapshots
 
+The buttons are in File Viewer's toolbar: the camera is **Snapshots**, and the clock beside it is **Rewind**.
+
+::::{only} html
+![The top of a File Viewer window: the camera button is Snapshots and the clock button beside it is Rewind](images/file-viewer-toolbar-dark.png)
+::::
+
+::::{only} latex
+![The top of a File Viewer window: the camera button is Snapshots and the clock button beside it is Rewind](images/file-viewer-toolbar-light.png)
+::::
+
 In File Viewer, in your home folder, the **Snapshots** button (a camera, after Icons) opens the schedule:
 
 - **Snapshots: On** and what's kept now.
@@ -20,6 +30,14 @@ In File Viewer, in your home folder, the **Snapshots** button (a camera, after I
 - **After 2 days, keep one a day.**
 - **Take one before each system update** (Update.app and `pkg upgrade` take it before installing).
 - **When space runs low, remove the oldest** (at 90% full).
+
+::::{only} html
+![The Snapshots panel: snapshots on, every hour, kept for two weeks, with the options below and the Take Snapshot Now and Save Schedule buttons](images/snapshots-schedule-dark.png)
+::::
+
+::::{only} latex
+![The Snapshots panel: snapshots on, every hour, kept for two weeks, with the options below and the Take Snapshot Now and Save Schedule buttons](images/snapshots-schedule-light.png)
+::::
 
 **Save Schedule** keeps it; **Take Snapshot Now** asks for one at once and closes.
 
@@ -31,10 +49,19 @@ Snapshots are named `rewind-YYYYMMDD-HHMMSS`.
 
 The **Rewind** button (a clock turning back) shows the folder you're in as it was:
 
-- A timeline beside File Viewer lists **Now** and each snapshot, newest first, with where they come from (this computer or the server).
-- File Viewer shows that version of the folder; browse into it as usual. The title says which time it is.
+::::{only} html
+![Rewind: the Documents folder as it was at 11:00, with two files marked Removed since, older versions stacked behind it, and the timeline at the right](images/rewind-dark.png)
+::::
+
+::::{only} latex
+![Rewind: the Documents folder as it was at 11:00, with two files marked Removed since, older versions stacked behind it, and the timeline at the right](images/rewind-light.png)
+::::
+
+- A timeline at the right lists **Now** and each snapshot, with the older ones above. The ↑ and ↓ keys move through it.
+- The window in front shows that version of the folder; browse into it as usual. The title says which time it is, and the older versions are stacked behind it.
+- Files that have gone or changed since then are marked **Removed since** or **Changed since**. **Show only changes** hides the rest.
 - **Restore** copies the selected items, or the whole folder if nothing is selected, back into the folder as it is now. A name that's already there asks Keep Both, Skip or Replace, and Edit → Undo works.
-- **Done** goes back to the folder as it is now.
+- **Cancel**, or the Esc key, goes back to the folder as it is now.
 
 It reads the snapshots through the home's `.zfs/snapshot` directory, which NFS shows too, so a network account rewinds the same way.
 
@@ -53,7 +80,6 @@ It copies the home into a new dataset (owners, modes, flags and ACLs kept), chec
 ## Not yet
 
 - Copying snapshots to a backup disk or another server.
-- The stacked-windows view from the design mockup; Rewind shows one version at a time.
 
 ## See also
 

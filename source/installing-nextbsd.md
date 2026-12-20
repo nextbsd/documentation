@@ -8,6 +8,14 @@ Start the computer from a NextBSD image ([Getting NextBSD](getting-nextbsd.md)).
 
 Open **Installer** in Applications. It asks for a disk, an administrator approves erasing it, and Installer does the rest in a few minutes. There is nothing else to choose.
 
+::::{only} html
+![Installer, Choose a disk: an empty 69 GB disk is selected, and the disk in use is marked This is the current system](images/installer-disk-dark.png)
+::::
+
+::::{only} latex
+![Installer, Choose a disk: an empty 69 GB disk is selected, and the disk in use is marked This is the current system](images/installer-disk-light.png)
+::::
+
 When it says **NextBSD is installed**, click **Shut Down**, remove the USB stick or card, and turn the computer on again.
 
 [Installer](apps/installer.md) goes through each step, with what to do if something goes wrong.

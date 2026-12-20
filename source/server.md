@@ -11,6 +11,14 @@
 - A computer you've opened stays listed while it's asleep or away. One you never opened drops off when it goes.
 - **NextBSD only.** Anything else is refused: "srv-04 isn't a NextBSD computer. Server only manages NextBSD."
 
+::::{only} html
+![Server: your computers at the left with the chosen one's sections below them, and its Overview at the right](images/help/server-server-window-dark.png)
+::::
+
+::::{only} latex
+![Server: your computers at the left with the chosen one's sections below them, and its Overview at the right](images/help/server-server-window-light.png)
+::::
+
 ## How Server connects
 
 Server connects to every computer as **root over Remote Login (SSH)**, this one included (`root@localhost`). You never type a user name.

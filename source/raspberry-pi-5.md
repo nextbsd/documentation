@@ -8,7 +8,17 @@ On a 4K monitor the Pi drives the panel at its full 3840×2160 and draws the des
 
 ### Switch to 1920×1080 (and back)
 
-Use **Displays** (in the Preferences folder in `/System/Applications`), or `wsctl` in Terminal as root:
+Use **Displays** (in the Preferences folder in `/System/Applications`): turn on **Show all resolutions** and choose 1920 x 1080. The **Looks like** buttons only change how big things look; the panel stays at 4K.
+
+::::{only} html
+![The Displays window for a 4K display: the Looks like sizes, with Show all resolutions below them](images/help/displays-displays-window-dark.png)
+::::
+
+::::{only} latex
+![The Displays window for a 4K display: the Looks like sizes, with Show all resolutions below them](images/help/displays-displays-window-light.png)
+::::
+
+Or use `wsctl` in Terminal as root:
 
 ```sh
 # Which display is it, and what can it do?
