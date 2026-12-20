@@ -75,7 +75,7 @@ For the Pi, `unzip` the file first and write the `.img` the same way. Check the 
 ## Start from it
 
 - **PC:** choose the USB stick in the computer's boot menu, often F12, F10, F9 or Esc as it starts. If it doesn't start, turn off Secure Boot in the firmware settings.
-- **Raspberry Pi:** insert the card, stick or drive while the Pi is off, then turn it on. A Pi with NextBSD already on its NVMe drive may start that instead; the order is set in the Pi's boot settings.
+- **Raspberry Pi:** insert the card, stick or drive while the Pi is off, then turn it on. A Pi with NextBSD already on its NVMe drive may start that instead. To choose, hold **Space** as you turn it on: the Pi's startup menu lets you pick the SD card, USB or NVMe for that one start. Every Pi 5, 500, 500+ and Compute Module 5 has the menu, with Pi firmware (EEPROM) from October 2024 or newer.
 - **Virtual machine:** see [Getting Started](getting-started.md), or [Apple Silicon Mac (UTM)](apple-silicon-mac-utm-guide.md).
 
 When you're ready to keep it, go on to [Installing NextBSD](installing-nextbsd.md).
