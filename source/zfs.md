@@ -11,11 +11,11 @@ The pool is called **`NextBSD`**. Everything the operating system installs lives
 Here is a pool after an upgrade from build 192 to build 193:
 
 ::::{only} html
-![The NextBSD pool. The boot environments under NextBSD/ROOT hold the system and roll back with it; the loader boots the one named by the bootfs property. /Local, /root, /private/var/log, /private/tmp and /private/var/tmp are separate datasets, shared by every boot environment, and do not roll back.](images/diagrams/zfs-pool-dark.png)
+![The NextBSD pool. The boot environments under NextBSD/ROOT hold the system and roll back with it; the loader boots the one named by the bootfs property. /Local, /root, /private/var/log, /private/tmp, /private/var/tmp and, once you make a jail, /usr/local/jails are separate datasets, shared by every boot environment, and do not roll back.](images/diagrams/zfs-pool-dark.png)
 ::::
 
 ::::{only} latex
-![The NextBSD pool. The boot environments under NextBSD/ROOT hold the system and roll back with it; the loader boots the one named by the bootfs property. /Local, /root, /private/var/log, /private/tmp and /private/var/tmp are separate datasets, shared by every boot environment, and do not roll back.](images/diagrams/zfs-pool-light.png)
+![The NextBSD pool. The boot environments under NextBSD/ROOT hold the system and roll back with it; the loader boots the one named by the bootfs property. /Local, /root, /private/var/log, /private/tmp, /private/var/tmp and, once you make a jail, /usr/local/jails are separate datasets, shared by every boot environment, and do not roll back.](images/diagrams/zfs-pool-light.png)
 ::::
 
 | Dataset | Mounted at | Rolls back with the system? |
@@ -26,6 +26,14 @@ Here is a pool after an upgrade from build 192 to build 193:
 | `NextBSD/private/tmp` | `/private/tmp` (`/tmp`) | No. `setuid=off`. |
 | `NextBSD/private/var/log` | `/private/var/log` | No. Logs keep their history across a rollback. `exec=off`, `setuid=off`. |
 | `NextBSD/private/var/tmp` | `/private/var/tmp` | No. `setuid=off`. |
+
+Some datasets are made later, when you need them. They're shared by every boot environment too, so none of them rolls back with the system:
+
+| Dataset | Mounted at | Made by |
+|---|---|---|
+| `NextBSD/Local/Users/<name>` | `/Local/Users/<name>` | Adding an account. Each home folder is its own dataset, which is what [Rewind](rewind.md) takes snapshots of. |
+| `NextBSD/jails/base` and `NextBSD/jails/containers/<name>` | `/usr/local/jails/base` and `/usr/local/jails/containers/<name>` | Server, when you first use jails and for each jail you make. See [Managing Computers with Server](server.md). |
+| `NextBSD/compat/freebsd` | `/compat/freebsd` | `nextbsd-freebsd-bootstrap`. See [Running FreeBSD Applications](running-freebsd-applications.md). |
 
 The pool uses `compression=lz4`, `atime=off`, `autotrim=on` and 4K sectors (`ashift=12`).
 
