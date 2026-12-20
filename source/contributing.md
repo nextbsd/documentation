@@ -140,5 +140,5 @@ so CI runs stay attributable to a single state of the tree.
 - **On the issue itself** — best place for "I am picking this up" or "this
   ticket seems out of date".
 
-NextBSD is pre-production and moving fast. If a wiki page contradicts the code,
+NextBSD is pre-production and moving fast. If a page here contradicts the code,
 the code is right and the page is a bug worth reporting.

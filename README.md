@@ -18,6 +18,7 @@ follow Continuous builds.
 | `source/images/` | Screenshots and figures. |
 | `source/conf.py` | Sphinx settings, including the release these pages describe. |
 | `source/_theme/nextbsd/` | The website look: the site's nav and footer, plus `static/docs.css`. |
+| `tools/site.sh` | Lays the built docs out the way they are served. |
 | `tools/preview.sh` | Puts the built docs inside a copy of the website for a local preview. |
 | `WIKI.md` | Which wiki pages these docs replace. |
 
@@ -45,6 +46,12 @@ folder, then:
 ```sh
 python3 tools/import-help.py FOLDER
 ```
+
+## Publishing
+
+Every push to `main` builds the pages and the PDF and publishes them at
+[www.nextbsd.org/documentation](https://www.nextbsd.org/documentation/)
+(`.github/workflows/docs.yml`). Pull requests are built but not published.
 
 ## Writing
 

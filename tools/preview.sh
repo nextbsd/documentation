@@ -6,8 +6,7 @@
 # usage: tools/preview.sh [website-checkout]
 #
 # Without an argument, a copy of nextbsd.github.io is cloned into .website/.
-# The website itself is never changed: its nav link is only repointed in
-# the copy under _preview/.
+# The website itself is never changed.
 set -e
 cd "$(dirname "$0")/.."
 
@@ -23,27 +22,8 @@ if [ -z "$website" ]; then
 fi
 
 rm -rf _preview
-mkdir -p _preview/documentation
+mkdir -p _preview
 ( cd "$website" && tar cf - --exclude .git . ) | ( cd _preview && tar xf - )
 
-# What the website's nav will say once the docs are published.
-for page in _preview/*.html; do
-    sed 's|<a href="https://github.com/nextbsd/nextbsd/wiki">Documentation</a>|<a href="documentation/" data-nav="documentation">Documentation</a>|' \
-        "$page" > "$page.tmp" && mv "$page.tmp" "$page"
-done
-
-cp -R _build/html "_preview/documentation/$version"
-if [ -f "_build/latex/NextBSD-$version.pdf" ]; then
-    cp "_build/latex/NextBSD-$version.pdf" "_preview/documentation/$version/"
-fi
-
-# /documentation/ lands on the newest release.
-cat > _preview/documentation/index.html <<HTML
-<!DOCTYPE html>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=$version/">
-<link rel="canonical" href="$version/">
-<title>NextBSD Documentation</title>
-<a href="$version/">NextBSD $version Documentation</a>
-HTML
+tools/site.sh _preview/documentation
 echo "preview: _preview/ is ready (NextBSD $version)"
