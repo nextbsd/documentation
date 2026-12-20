@@ -74,6 +74,42 @@ NextBSD 27.0.0-193 is installed. Restart to start it.
 
 Update.app and `pkg upgrade` use the same engine, so they behave the same way. pkg's prompt, progress and package scripts run inside the new boot environment (`pkg -r <clone> upgrade`). Answering no, ^C, or a failure removes it again. To upgrade in place anyway, set `NEXTBSD_PKG_IN_PLACE=1`.
 
+## What happens to your settings files
+
+**An update replaces the system's own files. It adds any other settings file only if it's missing, and never changes one that's there.**
+
+| Files | On an update |
+|---|---|
+| `/boot/loader.conf.d/nextbsd.conf`, `/etc/fonts`, `/etc/pkg.conf`, `/etc/gettytab`, `/etc/ld-elf.so.conf`, `/etc/netconfig`, `/etc/rpc`, `/usr/share/skel` | Replaced |
+| `/etc/ssh/sshd_config`, `/etc/sudoers`, `/etc/pam.d`, `/etc/sysctl.conf`, `/etc/zshrc`, `/etc/cups` and the other files you can edit | Kept. One that's missing is added |
+| Accounts, groups, `/etc/hosts`, `/etc/fstab` | Never touched |
+
+To change something the system's files set, use the file meant for it:
+
+- **Boot settings:** `/boot/loader.conf.local`. `nextbsd.conf` is read after `/boot/loader.conf`, so it wins over settings you put there.
+- **Fonts:** `/etc/fonts/local.conf`. A rule you remove from `/etc/fonts/conf.d` comes back with an update.
+
+If you edited one of the replaced files before updates began replacing them, your copy is kept beside it, with `.pkgsave` added to the name.
+
+The current versions of the files you can edit are in `/usr/share/nextbsd/defaults`, to compare with yours.
+
+### Security certificates
+
+Every update refreshes the list of certificate authorities the computer trusts. To add or block one so that it stays that way, put its certificate file (PEM) in one of these folders, making the folder if it isn't there:
+
+| To | Folder |
+|---|---|
+| Trust it | `/usr/local/share/certs/trusted` |
+| Block it | `/usr/local/share/certs/untrusted` |
+
+Then run:
+
+```sh
+sudo certctl rehash
+```
+
+`certctl trust` and `certctl untrust` on their own last only until the next update.
+
 ## Going back
 
 ### In Update.app
