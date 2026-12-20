@@ -18,6 +18,14 @@ The window shows the version of NextBSD you have. Click **Check for Updates** (o
 
 If there's nothing new, Update says **No updates available**. If there is, it shows the new version and how much there is to download, with a **Download** button.
 
+::::{only} html
+![Update has found a new version: its number, the size of the download and the Download button](../images/update-available-dark.png)
+::::
+
+::::{only} latex
+![Update has found a new version: its number, the size of the download and the Download button](../images/update-available-light.png)
+::::
+
 **Good to know**
 
 - Update checks only when you ask. It never downloads or installs anything on its own.
@@ -29,6 +37,14 @@ If there's nothing new, Update says **No updates available**. If there is, it sh
 **Download** fetches the update. The bar shows how much has come and about how long is left; you can keep working. **Cancel** stops it. Nothing is installed while it downloads.
 
 When the download is done, Update says the update is ready. Click **Install Now…** and have an administrator approve it. Installing takes a few minutes.
+
+::::{only} html
+![The update is ready: the Install Now button](../images/update-ready-dark.png)
+::::
+
+::::{only} latex
+![The update is ready: the Install Now button](../images/update-ready-light.png)
+::::
 
 How it installs depends on how NextBSD was installed on your computer:
 
@@ -45,6 +61,14 @@ When the update is installed, Update says a restart is required.
 
 - **Restart Now** asks you to confirm: open apps will quit, so save your work first. Then the computer restarts into the new version.
 - **Later** leaves it for now. You keep using the version you had until you restart; Update shows **Restart…** whenever you open it, until you do.
+
+::::{only} html
+![Restart required: the Later and Restart Now buttons](../images/update-restart-dark.png)
+::::
+
+::::{only} latex
+![Restart required: the Later and Restart Now buttons](../images/update-restart-light.png)
+::::
 
 After the restart, Update says **Updated successfully**.
 

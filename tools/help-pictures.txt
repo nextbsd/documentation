@@ -424,3 +424,21 @@ heading: The Dock
 after: In the Windows style the Dock is a taskbar
 picture: start-menu
 alt: Start: the search field, the pinned apps, All apps and the power button
+
+page: update
+heading: Updating NextBSD
+after: If there's nothing new
+picture: update-available
+alt: Update has found a new version: its number, the size of the download and the Download button
+
+page: update
+heading: Downloading and installing
+after: When the download is done
+picture: update-ready
+alt: The update is ready: the Install Now button
+
+page: update
+heading: Restarting after an update
+after: **Restart Now** asks you to confirm
+picture: update-restart
+alt: Restart required: the Later and Restart Now buttons
