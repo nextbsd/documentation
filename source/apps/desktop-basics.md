@@ -31,6 +31,22 @@ NextBSD can look and work like NeXTSTEP, like a Mac, or like Windows: where the 
 ![Workspace's Preferences, the Desktop tab: the three styles, NeXT, Mac and Windows, and the settings you can change after](../images/styles-light.png)
 ::::
 
+::::{only} html
+![The NeXT style: a floating menu at the top left and the Dock down the right](../images/desktop-next-dark.png)
+::::
+
+::::{only} latex
+![The NeXT style: a floating menu at the top left and the Dock down the right](../images/desktop-next-light.png)
+::::
+
+::::{only} html
+![The Windows style: the menus inside the window and a taskbar along the bottom](../images/desktop-windows-dark.png)
+::::
+
+::::{only} latex
+![The Windows style: the menus inside the window and a taskbar along the bottom](../images/desktop-windows-light.png)
+::::
+
 **Logging out and shutting down**
 
 Log Out, Restart and Shut Down ask first. They are at the end of Workspace's menu in the NeXT style, in the **NextBSD** menu (the cube) at the left of the menu bar in the Mac style, and behind the power button in Start in the Windows style.
@@ -112,6 +128,14 @@ Choose the Dock's position and style in **Workspace → Preferences… → Deskt
 **Start**
 
 In the Windows style the Dock is a taskbar, and its first tile is **Start**. Start's search field finds apps, settings and files in your Desktop, Documents and Downloads folders; **All apps** lists every app, and the power button has Log Out, Restart and Shut Down.
+
+::::{only} html
+![Start: the search field, the pinned apps, All apps and the power button](../images/start-menu-dark.png)
+::::
+
+::::{only} latex
+![Start: the search field, the pinned apps, All apps and the power button](../images/start-menu-light.png)
+::::
 
 **Keep, move and remove**
 

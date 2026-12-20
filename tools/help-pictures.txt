@@ -406,3 +406,21 @@ heading: Getting started
 after: Every app's Help menu starts with
 picture: help-search
 alt: The Help menu with a few letters typed in Search: matching help topics and menu commands
+
+page: desktop-basics
+heading: Getting started
+after: NextBSD can look and work like NeXTSTEP
+picture: desktop-next
+alt: The NeXT style: a floating menu at the top left and the Dock down the right
+
+page: desktop-basics
+heading: Getting started
+after: NextBSD can look and work like NeXTSTEP
+picture: desktop-windows
+alt: The Windows style: the menus inside the window and a taskbar along the bottom
+
+page: desktop-basics
+heading: The Dock
+after: In the Windows style the Dock is a taskbar
+picture: start-menu
+alt: Start: the search field, the pinned apps, All apps and the power button
