@@ -232,3 +232,87 @@ heading: The Dock
 after: **Preferences**: click it for a list
 picture: preferences-dock
 alt: The Dock's Preferences list: Bluetooth, Date & Time, Displays and the other settings apps
+
+page: workspace
+heading: List, Columns and Icons
+after: Large icons. **Larger Icons**
+picture: file-viewer-list
+alt: A File Viewer in List view: each file's name, size, kind and date, sorted by name
+
+page: workspace
+heading: List, Columns and Icons
+after: Large icons. **Larger Icons**
+picture: file-viewer-columns
+alt: A File Viewer in Columns view: Documents and the Trip folder inside it, side by side
+
+page: workspace
+heading: Get Info
+after: Its owner, group and Read, Write and Execute boxes
+picture: get-info
+alt: The Inspector for the Trip folder: its icon, name, kind, size, location and dates, then the owner, group and permission boxes with the Apply button
+
+page: workspace
+heading: Searching for files
+after: Type in the search field at the top right.
+picture: file-search
+alt: A search for notes in Documents: the one file found
+
+page: workspace
+heading: The Locations list
+after: adds the selected folders to Favorites
+picture: file-viewer-favorites
+alt: The Locations list with the Trip folder under Favorites, between Local User and Domains
+
+page: software
+heading: Installing an app
+after: Choose an app, then click **Install**.
+picture: software-app
+alt: An app's details under the list: its icon, the Install button and the Install for menu at the left, and what it does and where its source comes from at the right
+
+page: software
+heading: Installing an app
+after: Choose an app, then click **Install**.
+picture: software-installing
+alt: The same app being built: the progress bar and the step under its icon, with Show Log and Cancel
+
+page: software
+heading: Installing an app
+after: To change where new apps go
+picture: software-preferences
+alt: Software Preferences: install new apps for User or This computer, with the folder each one uses
+
+page: software
+heading: Installing an app
+after: The libraries an app needs are built
+picture: software-libraries
+alt: Libraries: each library in the catalog and the apps that use it
+
+page: software
+heading: Finding apps
+after: In a list of apps, click one
+picture: software-category
+alt: The Games category: the list of apps, each with its category and source
+
+page: software
+heading: Opening and removing apps
+after: **Show in Store** goes
+picture: software-installed
+alt: Installed: one app with its version and where it is, and the Open, Show in Store and Remove buttons
+
+page: terminal
+heading: Preferences and profiles
+after: keeps its settings in **profiles**
+picture: terminal-preferences
+alt: Terminal's Preferences: the Default profile's font, colours, cursor and window size, and the profile list with its buttons
+
+page: textedit
+heading: Finding text and spelling
+after: looks for text in the document
+picture: textedit-find
+alt: The Find Panel over a document: the text to find, the text to replace it with, the options, and the Replace All, Replace, Replace & Find, Previous and Next buttons
+
+page: textedit
+heading: Fonts, styles and formatting
+after: **Format › Font**: the Fonts panel
+picture: textedit-fonts
+alt: The Font Panel beside a document: the families, typefaces and sizes

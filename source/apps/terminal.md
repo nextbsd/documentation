@@ -84,6 +84,14 @@ When you type `exit`, what was on the screen stays, with **\[Shell exited. Press
 
 **Terminal › Preferences…** (`⌘,`) keeps its settings in **profiles**. Your settings start in the profile named **Default**. Choose a profile from the list to change it: changes are saved at once, and windows using that profile follow straight away.
 
+::::{only} html
+![Terminal's Preferences: the Default profile's font, colours, cursor and window size, and the profile list with its buttons](../images/terminal-preferences-dark.png)
+::::
+
+::::{only} latex
+![Terminal's Preferences: the Default profile's font, colours, cursor and window size, and the profile list with its buttons](../images/terminal-preferences-light.png)
+::::
+
 Each profile has:
 
 - **Font**: a fixed-pitch font from 6 to 72 points, chosen in the Fonts panel. Other fonts are refused with a beep.

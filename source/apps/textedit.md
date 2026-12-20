@@ -82,6 +82,14 @@ In a rich text document, the **Format** menu changes the text you select, or wha
 - **Format › Text**: align left, centre or right, the ruler, and **Copy Ruler** and **Paste Ruler** for a paragraph's margins and tabs.
 - **Allow Hyphenation** lets TextEdit split long words at the ends of lines.
 
+::::{only} html
+![The Font Panel beside a document: the families, typefaces and sizes](../images/textedit-fonts-dark.png)
+::::
+
+::::{only} latex
+![The Font Panel beside a document: the families, typefaces and sizes](../images/textedit-fonts-light.png)
+::::
+
 **Links and attachments**
 
 **Edit › Add Link…** (`⌘K`) makes the selected text a link: type the address and click **Set**, or click **Remove** to make it plain text again.
@@ -123,6 +131,14 @@ Styles are kept for you, not in the document: they are there in every document y
 ## Finding text and spelling
 
 **Edit › Find › Find Panel…** (`⌘F`) looks for text in the document and can replace it.
+
+::::{only} html
+![The Find Panel over a document: the text to find, the text to replace it with, the options, and the Replace All, Replace, Replace & Find, Previous and Next buttons](../images/textedit-find-dark.png)
+::::
+
+::::{only} latex
+![The Find Panel over a document: the text to find, the text to replace it with, the options, and the Replace All, Replace, Replace & Find, Previous and Next buttons](../images/textedit-find-light.png)
+::::
 
 - **Find Next** and **Find Previous** go to the next or the last place the text is, without the panel.
 - **Enter Selection** puts the selected text in the panel's search field, ready for Find Next.

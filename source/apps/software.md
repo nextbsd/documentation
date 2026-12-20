@@ -22,6 +22,14 @@ To **search**, type in the search field at the right of the toolbar. The list sh
 
 In a list of apps, click one to see its details below: what it does, where its source comes from, the libraries it needs, and, once it's installed, where it is. An installed app has a ✓ after its name. Click a column's title to sort by it.
 
+::::{only} html
+![The Games category: the list of apps, each with its category and source](../images/software-category-dark.png)
+::::
+
+::::{only} latex
+![The Games category: the list of apps, each with its category and source](../images/software-category-light.png)
+::::
+
 :::{tip}
 Apps that come with NextBSD, such as Workspace and Terminal, aren't in the catalog: they're already on your computer.
 :::
@@ -51,15 +59,47 @@ Apps that come with NextBSD, such as Workspace and Terminal, aren't in the catal
 
 Choose an app, then click **Install**. Software builds the app from its source on your computer: it downloads the source, builds any library the app needs, builds the app and installs it. The progress bar under the app's icon says which step it's on, and **Show Log** shows everything the build writes. **Cancel** stops it.
 
+::::{only} html
+![An app's details under the list: its icon, the Install button and the Install for menu at the left, and what it does and where its source comes from at the right](../images/software-app-dark.png)
+::::
+
+::::{only} latex
+![An app's details under the list: its icon, the Install button and the Install for menu at the left, and what it does and where its source comes from at the right](../images/software-app-light.png)
+::::
+
+::::{only} html
+![The same app being built: the progress bar and the step under its icon, with Show Log and Cancel](../images/software-installing-dark.png)
+::::
+
+::::{only} latex
+![The same app being built: the progress bar and the step under its icon, with Show Log and Cancel](../images/software-installing-light.png)
+::::
+
 Under **Install**, the **Install for** pop-up says who the app is for, and the folder it goes in. For **This computer** and **Network**, Software builds the app first and then asks an administrator to approve putting it in place. If no one approves, the app isn't installed.
 
 To change where new apps go unless you say otherwise, choose **Software › Preferences…** and pick **User**, **This computer** or **Network**. You can still choose another place for each app.
+
+::::{only} html
+![Software Preferences: install new apps for User or This computer, with the folder each one uses](../images/software-preferences-dark.png)
+::::
+
+::::{only} latex
+![Software Preferences: install new apps for User or This computer, with the folder each one uses](../images/software-preferences-light.png)
+::::
 
 Building takes a while; you can keep using Software, and install other apps at the same time. If you quit while an app is being built, Software asks first: quitting stops the build.
 
 **Libraries**
 
 The libraries an app needs are built and installed with it, in the same place. **Libraries**, in the list at the left, shows each one and the apps that use it. A library stays installed when you remove the last app that uses it.
+
+::::{only} html
+![Libraries: each library in the catalog and the apps that use it](../images/software-libraries-dark.png)
+::::
+
+::::{only} latex
+![Libraries: each library in the catalog and the apps that use it](../images/software-libraries-light.png)
+::::
 
 **Apps with the same name**
 
@@ -90,6 +130,14 @@ The libraries an app needs are built and installed with it, in the same place. *
 - **Open** starts the app, or brings it forward if it's already running. You can also open an installed app from its details, or from your Applications folder in Workspace.
 - **Show in Store** goes to the app's details.
 - **Remove…** asks first, then removes the app.
+
+::::{only} html
+![Installed: one app with its version and where it is, and the Open, Show in Store and Remove buttons](../images/software-installed-dark.png)
+::::
+
+::::{only} latex
+![Installed: one app with its version and where it is, and the Open, Show in Store and Remove buttons](../images/software-installed-light.png)
+::::
 
 **Removing an app**
 

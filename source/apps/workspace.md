@@ -59,6 +59,22 @@ The **View** menu shows a folder three ways.
 | **Columns** `⌘2` | The folders that hold this one, side by side. |
 | **Icons** `⌘3` | Large icons. **Larger Icons** `⌘+` and **Smaller Icons** `⌘-` change their size. |
 
+::::{only} html
+![A File Viewer in List view: each file's name, size, kind and date, sorted by name](../images/file-viewer-list-dark.png)
+::::
+
+::::{only} latex
+![A File Viewer in List view: each file's name, size, kind and date, sorted by name](../images/file-viewer-list-light.png)
+::::
+
+::::{only} html
+![A File Viewer in Columns view: Documents and the Trip folder inside it, side by side](../images/file-viewer-columns-dark.png)
+::::
+
+::::{only} latex
+![A File Viewer in Columns view: Documents and the Trip folder inside it, side by side](../images/file-viewer-columns-light.png)
+::::
+
 - **View → Show Hidden Files** shows names that start with a dot. **Folders First** keeps folders at the top.
 - Pictures and movies show thumbnails, which you can turn off in Workspace's Preferences.
 
@@ -69,6 +85,14 @@ The **View** menu shows a folder three ways.
 - Drag folders onto the Favorites heading, or between favorites where a line shows, to add them there. Drag a favorite up or down to change the order. A folder is only listed once.
 - A favorite whose folder is gone, or on a disk that isn't connected, is greyed out until the folder is back. Right-click a favorite to remove it from the list.
 - Dropping files onto a location, favorites included, copies them there.
+
+::::{only} html
+![The Locations list with the Trip folder under Favorites, between Local User and Domains](../images/file-viewer-favorites-dark.png)
+::::
+
+::::{only} latex
+![The Locations list with the Trip folder under Favorites, between Local User and Domains](../images/file-viewer-favorites-light.png)
+::::
 
 ## Working with files
 
@@ -135,6 +159,14 @@ Check **Apply to all** to answer once for the rest.
 - Type in the search field at the top right. With **This Folder** chosen beside it, it narrows the list to names that contain what you typed. With **Subfolders**, it searches every folder inside this one and lists what it finds with its location.
 - **View → Search** `⌘F` puts the cursor in the field. Press `Esc` or clear the field to see the folder again.
 
+::::{only} html
+![A search for notes in Documents: the one file found](../images/file-search-dark.png)
+::::
+
+::::{only} latex
+![A search for notes in Documents: the one file found](../images/file-search-light.png)
+::::
+
 :::{note}
 Search matches names only, not what is inside files.
 :::
@@ -144,6 +176,14 @@ Search matches names only, not what is inside files.
 - **File → Get Info** `⌘I` opens the Inspector, which follows whatever you select. It shows the icon, name, kind, size, location and dates. Type a new name and press `Return` to rename.
 - Its owner, group and Read, Write and Execute boxes change who may use the item; click **Apply** to make the change. Only an item's owner may change its permissions, and only an administrator may change its owner.
 - Select several items for a summary of them all.
+
+::::{only} html
+![The Inspector for the Trip folder: its icon, name, kind, size, location and dates, then the owner, group and permission boxes with the Apply button](../images/get-info-dark.png)
+::::
+
+::::{only} latex
+![The Inspector for the Trip folder: its icon, name, kind, size, location and dates, then the owner, group and permission boxes with the Apply button](../images/get-info-light.png)
+::::
 
 ## Desktop preferences
 
