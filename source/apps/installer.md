@@ -80,11 +80,27 @@ Opened on NextBSD that is already installed, Installer says **NextBSD is already
 
 Installing shows one progress bar, what Installer is doing (**Preparing the disk…**, **Copying NextBSD…**, **Setting up…**, **Finishing…**) and about how long is left. It takes a few minutes.
 
+::::{only} html
+![Installer while it installs: the progress bar, what it is doing and the time left](../images/installer-progress-dark.png)
+::::
+
+::::{only} latex
+![Installer while it installs: the progress bar, what it is doing and the time left](../images/installer-progress-light.png)
+::::
+
 :::{important}
 While it installs, the window can't be closed and you can't quit Installer. Don't disconnect the disk or turn off the computer.
 :::
 
 When it's done, Installer says **NextBSD is installed** and how long it took. Click **Restart** to start the computer again, or **Shut Down** to turn it off.
+
+::::{only} html
+![NextBSD is installed: the Shut Down and Restart buttons](../images/installer-done-dark.png)
+::::
+
+::::{only} latex
+![NextBSD is installed: the Shut Down and Restart buttons](../images/installer-done-light.png)
+::::
 
 ## If something doesn't work
 

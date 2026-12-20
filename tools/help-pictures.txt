@@ -502,3 +502,15 @@ heading: Joining a WLAN network
 after: For an **Enterprise** network
 picture: wlan-enterprise
 alt: Join a WLAN Network with WPA/WPA2 Enterprise chosen: the authentication, the user name and password, the server name and the CA certificate
+
+page: installer
+heading: While it installs
+after: Installing shows one progress bar
+picture: installer-progress
+alt: Installer while it installs: the progress bar, what it is doing and the time left
+
+page: installer
+heading: While it installs
+after: When it's done, Installer says
+picture: installer-done
+alt: NextBSD is installed: the Shut Down and Restart buttons
