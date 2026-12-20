@@ -126,5 +126,4 @@ command-reference
 how-nextbsd-differs
 project-repositories
 contributing
-licences
 ```
