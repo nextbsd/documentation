@@ -58,6 +58,32 @@ later brings it up without restarting anything.
 
 ## Everyday use
 
+### On the Desktop
+
+Open **Bluetooth** in the Preferences folder. Put your device in pairing mode, choose it under **Nearby Devices** and click **Pair…**. It moves to **My Devices**, with its battery level if it reports one.
+
+::::{only} html
+![The Bluetooth window: a keyboard and a mouse connected with their battery levels, headphones not connected, and a nearby speaker chosen with the Pair button ready](images/bluetooth-devices-dark.png)
+::::
+
+::::{only} latex
+![The Bluetooth window: a keyboard and a mouse connected with their battery levels, headphones not connected, and a nearby speaker chosen with the Pair button ready](images/bluetooth-devices-light.png)
+::::
+
+The Bluetooth item in the Dock lists your devices too, with a tick beside the connected ones:
+
+::::{only} html
+![The menu of the Dock's Bluetooth item: Turn Bluetooth Off, the keyboard and mouse ticked with their battery levels, the headphones, and Open Bluetooth Settings](images/bluetooth-dock-dark.png)
+::::
+
+::::{only} latex
+![The menu of the Dock's Bluetooth item: Turn Bluetooth Off, the keyboard and mouse ticked with their battery levels, the headphones, and Open Bluetooth Settings](images/bluetooth-dock-light.png)
+::::
+
+[Bluetooth settings](apps/bluetooth.md) covers the rest of the window.
+
+### In Terminal or on the Server
+
 ```sh
 bluetooth scan
 bluetooth pair <device>
