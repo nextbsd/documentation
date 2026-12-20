@@ -2,6 +2,8 @@
 
 **NextBSD 27.0 is a public beta.** Try it on a computer you can spare, or in a virtual machine, and keep copies of anything you care about. The packages aren't signed yet.
 
+Work on it began on 11 May 2026. More than 3,800 commits later, 43 epics and over 980 tickets are complete for this release. It stands on FreeBSD, whose source holds more than 300,000 commits of its own history.
+
 ## What's in 27.0
 
 **The system**

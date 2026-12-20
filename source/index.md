@@ -15,6 +15,13 @@ documentation, and the same pages are available as a PDF.
 
 ```{toctree}
 :maxdepth: 1
+:caption: This release
+
+release-notes
+```
+
+```{toctree}
+:maxdepth: 1
 :caption: Getting NextBSD
 
 getting-nextbsd
@@ -110,13 +117,6 @@ boot-screen
 memory-swap-and-crash-dumps
 filesystem-layout
 command-reference
-```
-
-```{toctree}
-:maxdepth: 1
-:caption: This release
-
-release-notes
 ```
 
 ```{toctree}
