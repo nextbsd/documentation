@@ -20,6 +20,14 @@ Under the display's name are its size in pixels and how big the screen looks now
 
 **Show all resolutions** lists every mode the display has, in pixels. Click one to run the display at it. **Refresh rate** sets how many times a second the screen is drawn, when the display offers more than one.
 
+::::{only} html
+![Displays with Show all resolutions on: the list of modes and the Refresh rate menu](../images/displays-resolutions-dark.png)
+::::
+
+::::{only} latex
+![Displays with Show all resolutions on: the list of modes and the Refresh rate menu](../images/displays-resolutions-light.png)
+::::
+
 After a change to the screen, Displays asks **Keep these display settings?** Click **Keep Changes**, or **Revert** to go back. If you don't answer within 15 seconds, the old settings come back by themselves, so a screen you can't see is never left that way.
 
 ## Using more than one display

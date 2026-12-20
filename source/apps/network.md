@@ -61,9 +61,25 @@ Most networks give the computer its address by themselves, and you needn't chang
 - **Configure IPv6**: **Automatically**, **Manually** with an address, prefix length and router, or **Link-local only**.
 - **DNS Servers** and **Search Domains**: leave them empty to use what DHCP gives. Separate several with commas or spaces, up to eight of each. The line below shows what's in use now.
 
+::::{only} html
+![The DNS tab: the DNS servers and search domains, with the ones in use now below them](../images/network-dns-dark.png)
+::::
+
+::::{only} latex
+![The DNS tab: the DNS servers and search domains, with the ones in use now below them](../images/network-dns-light.png)
+::::
+
 Click **Apply** to use the new settings.
 
 The **Hardware** tab shows the service's interface, its type and its hardware (MAC) address, and for WLAN the network, channel, signal and security.
+
+::::{only} html
+![The Hardware tab: the service's interface, its type and its hardware address](../images/network-hardware-dark.png)
+::::
+
+::::{only} latex
+![The Hardware tab: the service's interface, its type and its hardware address](../images/network-hardware-light.png)
+::::
 
 ## If something doesn't work
 

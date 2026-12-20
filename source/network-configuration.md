@@ -652,6 +652,16 @@ registering the machine with a server.
 
 ## DNS
 
+In a window, DNS servers and search domains are on **Network**'s DNS tab:
+
+::::{only} html
+![Network's DNS tab: the DNS servers and search domains, with the ones in use now below them](images/network-dns-dark.png)
+::::
+
+::::{only} latex
+![Network's DNS tab: the DNS servers and search domains, with the ones in use now below them](images/network-dns-light.png)
+::::
+
 `ipconfigd` merges DNS from three places for each service and writes the primary
 service's result to `/etc/resolv.conf`: DHCPv4 options, Router Advertisements
 (RDNSS) and DHCPv6 replies, and the service's own `DNS` entity. Search domains

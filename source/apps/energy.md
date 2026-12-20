@@ -16,6 +16,14 @@ Energy sets when the display turns off and when the computer goes to sleep. On a
 
 These settings are for the whole computer, so they are locked. To change them, click the lock at the bottom left, then enter an administrator's name and password. If you are an administrator without a password, Energy only asks you to allow the change. Click the lock again when you're done.
 
+::::{only} html
+![Allow changes?: an administrator without a password clicks Allow, or Cancel](../images/allow-changes-dark.png)
+::::
+
+::::{only} latex
+![Allow changes?: an administrator without a password clicks Allow, or Cancel](../images/allow-changes-light.png)
+::::
+
 ## Display and sleep timers
 
 A laptop has an **On Battery** group and an **On Power Adapter** group; a computer without a battery has one, **Sleep**. In each:
@@ -37,6 +45,14 @@ On a laptop, the **Battery** group shows:
 - the battery's **Condition**: **Normal**, or **Service recommended** when it holds much less than it did when new, with its maximum capacity and cycle count when the battery reports them.
 
 **Show battery in Dock** shows or hides the battery in the Dock. It needs no lock.
+
+::::{only} html
+![Energy on a laptop, unlocked: the battery's charge and condition, and the timers for the battery and for the power adapter](../images/energy-battery-dark.png)
+::::
+
+::::{only} latex
+![Energy on a laptop, unlocked: the battery's charge and condition, and the timers for the battery and for the power adapter](../images/energy-battery-light.png)
+::::
 
 ## If something doesn't work
 

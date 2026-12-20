@@ -26,6 +26,14 @@ The **Time Zone** tab shows the time zone in use and how far it is from UTC. Bel
 
 To change it, open the lock, then click your time zone in the list. Type a city, country or region in the search field to find it quickly. The clock changes at once.
 
+::::{only} html
+![The Time Zone tab: the time zone in use, the search field, and the list of time zones with their country and region](../images/date-time-zone-dark.png)
+::::
+
+::::{only} latex
+![The Time Zone tab: the time zone in use, the search field, and the list of time zones with their country and region](../images/date-time-zone-light.png)
+::::
+
 ## The clock in the Dock
 
 The **Clock** tab sets how the Dock shows the time. These settings are your own and need no password. The Dock's clock changes at once.
@@ -33,6 +41,14 @@ The **Clock** tab sets how the Dock shows the time. These settings are your own 
 - **Show date and time in Dock** shows or hides the clock.
 - **Style**: **Digital** or **Analog**.
 - **Use a 24-hour clock**, **Show the seconds** and **Show the date** change what a digital clock shows.
+
+::::{only} html
+![The Clock tab: Show date and time in Dock, the style, and the 24-hour, seconds and date settings](../images/date-time-clock-dark.png)
+::::
+
+::::{only} latex
+![The Clock tab: Show date and time in Dock, the style, and the 24-hour, seconds and date settings](../images/date-time-clock-light.png)
+::::
 
 **Defaults** puts the clock back to its own settings, shows it in the Dock and turns **Set date and time automatically** on. The time zone stays as it is. **Revert** puts everything back to what it was when you opened Date & Time.
 

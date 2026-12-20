@@ -29,6 +29,14 @@ The **Users** tab lists each account with its name, its short name and whether i
 - **Change Password…** sets a new password. Leave it empty for no password. To change your own with the lock closed, you give your old password first.
 - **Allow this user to administer this computer** makes the account an administrator, or takes that away.
 
+::::{only} html
+![Add a user: the full name, the short name, the password twice, and the Administrator box](../images/users-add-dark.png)
+::::
+
+::::{only} latex
+![Add a user: the full name, the short name, the password twice, and the Administrator box](../images/users-add-light.png)
+::::
+
 ## Login options
 
 The **Login Options** tab sets what you see when the computer starts.
@@ -38,6 +46,14 @@ The **Login Options** tab sets what you see when the computer starts.
 - **Show the Restart and Shut Down buttons** on the login window.
 
 ![The login window with name and password fields, and the Restart and Shut Down buttons](../images/login-window.png)
+
+::::{only} html
+![The Login Options tab: Automatic login, how the login window is displayed, and the Restart and Shut Down buttons setting](../images/login-options-dark.png)
+::::
+
+::::{only} latex
+![The Login Options tab: Automatic login, how the login window is displayed, and the Restart and Shut Down buttons setting](../images/login-options-light.png)
+::::
 
 **Defaults** sets the login window back to name and password, with the Restart and Shut Down buttons. **Revert** puts the login options back to how they were when you opened Users & Login. Neither changes the accounts.
 

@@ -34,6 +34,14 @@ On the **Region** tab, choose where you are. The region brings its own way of wr
 
 The **Preview** shows a date, a time, numbers, money and units the way they will look. Choosing another region puts all of these back to that region's own.
 
+::::{only} html
+![The Region tab: the region, the format settings, and a preview of a date, a time, numbers, money and units](../images/region-formats-dark.png)
+::::
+
+::::{only} latex
+![The Region tab: the region, the format settings, and a preview of a date, a time, numbers, money and units](../images/region-formats-light.png)
+::::
+
 **Defaults** goes back to the system's language and formats. **Revert** puts everything back to what it was when you opened Language & Region.
 
 ## The terminal and the system language
@@ -41,6 +49,14 @@ The **Preview** shows a date, a time, numbers, money and units the way they will
 The **System** tab shows the language and formats that Terminal and other command-line programs use. They follow your choices on the other tabs, and take effect the next time you log in.
 
 **System language** is the language of every account that hasn't chosen its own, new accounts included. It is the whole computer's, so it is locked: click the lock at the bottom left and enter an administrator's name and password, then choose a language. It takes effect at each account's next login.
+
+::::{only} html
+![The System tab: the language and formats the terminal uses, and the system language](../images/language-system-dark.png)
+::::
+
+::::{only} latex
+![The System tab: the language and formats the terminal uses, and the system language](../images/language-system-light.png)
+::::
 
 ## If something doesn't work
 

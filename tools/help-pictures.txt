@@ -142,3 +142,93 @@ heading: Logs and crash dumps
 after: **Crash dumps received** lists
 picture: server-logs
 alt: Server's Logs section: a Sends here switch for each computer, the crash dumps received with the reason for each, who's connected now, and recent events
+
+page: users-and-login
+heading: Adding and changing accounts
+after: **Add User…** asks for
+picture: users-add
+alt: Add a user: the full name, the short name, the password twice, and the Administrator box
+
+page: users-and-login
+heading: Login options
+after: **Display login window as**
+picture: login-options
+alt: The Login Options tab: Automatic login, how the login window is displayed, and the Restart and Shut Down buttons setting
+
+page: keyboard
+heading: Key repeat and modifier keys
+after: On the **Keyboard** tab:
+picture: keyboard-keys
+alt: The Keyboard tab: the key repeat and delay sliders, the Try it field, what Caps Lock does, and Swap Command and Option
+
+page: keyboard
+heading: Key repeat and modifier keys
+after: The **Shortcuts** tab lists
+picture: keyboard-shortcuts
+alt: The Shortcuts tab: the keys the whole system uses and what each one does
+
+page: date-and-time
+heading: Choosing your time zone
+after: Type a city, country or region in the search field
+picture: date-time-zone
+alt: The Time Zone tab: the time zone in use, the search field, and the list of time zones with their country and region
+
+page: date-and-time
+heading: The clock in the Dock
+after: **Style**: **Digital** or **Analog**
+picture: date-time-clock
+alt: The Clock tab: Show date and time in Dock, the style, and the 24-hour, seconds and date settings
+
+page: displays
+heading: Your display
+after: **Show all resolutions** lists every mode
+picture: displays-resolutions
+alt: Displays with Show all resolutions on: the list of modes and the Refresh rate menu
+
+page: language-and-region
+heading: Region and formats
+after: The **Preview** shows a date
+picture: region-formats
+alt: The Region tab: the region, the format settings, and a preview of a date, a time, numbers, money and units
+
+page: language-and-region
+heading: The terminal and the system language
+after: **System language** is the language of every account
+picture: language-system
+alt: The System tab: the language and formats the terminal uses, and the system language
+
+page: sound
+heading: The alert sound
+after: **Sound Effects** lists the sounds
+picture: sound-effects
+alt: The Sound Effects tab: the list of alert sounds and the alert volume
+
+page: network
+heading: Addresses and DNS
+after: **DNS Servers** and **Search Domains**
+picture: network-dns
+alt: The DNS tab: the DNS servers and search domains, with the ones in use now below them
+
+page: network
+heading: Addresses and DNS
+after: The **Hardware** tab shows
+picture: network-hardware
+alt: The Hardware tab: the service's interface, its type and its hardware address
+
+page: energy
+heading: The battery
+after: **Show battery in Dock** shows
+picture: energy-battery
+alt: Energy on a laptop, unlocked: the battery's charge and condition, and the timers for the battery and for the power adapter
+
+page: energy
+heading: Saving energy
+after: These settings are for the whole computer
+picture: allow-changes
+alt: Allow changes?: an administrator without a password clicks Allow, or Cancel
+
+page: desktop-basics
+heading: The Dock
+after: **Preferences**: click it for a list
+picture: preferences-dock
+alt: The Dock's Preferences list: Bluetooth, Date & Time, Displays and the other settings apps

@@ -81,6 +81,14 @@ The Dock holds the apps you keep there, the apps that are open, your minimized w
 - Your **apps**, starting with Software. A dot shows which are open.
 - The **Recycler** is always last. Drop files on it to throw them away.
 
+::::{only} html
+![The Dock's Preferences list: Bluetooth, Date & Time, Displays and the other settings apps](../images/preferences-dock-dark.png)
+::::
+
+::::{only} latex
+![The Dock's Preferences list: Bluetooth, Date & Time, Displays and the other settings apps](../images/preferences-dock-light.png)
+::::
+
 **Where it is and how it looks**
 
 Choose the Dock's position and style in **Workspace → Preferences… → Desktop**, and its size, magnification and dots in **Preferences → Dock**. **Status extras** there chooses which extras are shown. In the Mac style the extras are at the right of the menu bar.

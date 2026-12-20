@@ -35,6 +35,14 @@ When Caps Lock switches layouts, it no longer locks capitals, and the Caps Lock 
 
 On the **Keyboard** tab:
 
+::::{only} html
+![The Keyboard tab: the key repeat and delay sliders, the Try it field, what Caps Lock does, and Swap Command and Option](../images/keyboard-keys-dark.png)
+::::
+
+::::{only} latex
+![The Keyboard tab: the key repeat and delay sliders, the Try it field, what Caps Lock does, and Swap Command and Option](../images/keyboard-keys-light.png)
+::::
+
 - **Key repeat rate** sets how fast a key you hold down repeats. At **Off**, keys don't repeat.
 - **Delay until repeat** sets how long you hold a key before it starts repeating.
 - **Try it**: hold down a key in this field to feel the new settings.
@@ -42,6 +50,14 @@ On the **Keyboard** tab:
 - **Swap Command and Option** is for PC keyboards: the Alt key beside the space bar becomes Command, and the Windows key becomes Option, as on a Mac keyboard.
 
 The **Shortcuts** tab lists the keys the whole system uses, such as `⌘Tab` to go to the next app and `⌘Q` to quit one. They can't be changed yet. While you use a layout that isn't Latin, Command shortcuts type as if the first Latin layout in your list were in use.
+
+::::{only} html
+![The Shortcuts tab: the keys the whole system uses and what each one does](../images/keyboard-shortcuts-dark.png)
+::::
+
+::::{only} latex
+![The Shortcuts tab: the keys the whole system uses and what each one does](../images/keyboard-shortcuts-light.png)
+::::
 
 **Defaults** puts every setting back to NextBSD's own. **Revert** puts them back to what they were when you opened Keyboard.
 

@@ -43,11 +43,11 @@ On the Desktop, [Users & Login](apps/users-and-login.md) adds, changes and delet
 regular accounts in a window. The rest of this page is about the commands.
 
 ::::{only} html
-![The Users & Login window: the list of accounts, with buttons to add or delete one and change its password](images/help/users-and-login-users-login-window-dark.png)
+![The Users & Login window: the list of accounts, with buttons to add or delete one and change its password](images/users-unlocked-dark.png)
 ::::
 
 ::::{only} latex
-![The Users & Login window: the list of accounts, with buttons to add or delete one and change its password](images/help/users-and-login-users-login-window-light.png)
+![The Users & Login window: the list of accounts, with buttons to add or delete one and change its password](images/users-unlocked-light.png)
 ::::
 
 ## Identity ranges

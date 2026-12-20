@@ -60,6 +60,16 @@ no battery has no entries, and `powerd` reports it as running on AC power.
 
 ## Battery and AC
 
+The **Energy** window shows the battery's charge and condition, and sets the timers described below:
+
+::::{only} html
+![The Energy window on a laptop: the battery's charge and condition, and the timers for the battery and for the power adapter](images/energy-battery-dark.png)
+::::
+
+::::{only} latex
+![The Energy window on a laptop: the battery's charge and condition, and the timers for the battery and for the power adapter](images/energy-battery-light.png)
+::::
+
 ```
 $ pmset -g batt
 Now drawing from 'Battery Power'
@@ -242,6 +252,16 @@ $ pmset -g assertions
 This lists the assertion types in effect, with each process and assertion
 name: `caffeinate` shows up as "caffeinate command-line tool". `pmset -g`
 also notes which settings are being overridden, and by whom.
+
+Here `caffeinate -i` is holding off idle sleep:
+
+::::{only} html
+![pmset -g assertions in Terminal: PreventUserIdleSystemSleep is 1, held by caffeinate](images/pmset-assertions-dark.png)
+::::
+
+::::{only} latex
+![pmset -g assertions in Terminal: PreventUserIdleSystemSleep is 1, held by caffeinate](images/pmset-assertions-light.png)
+::::
 
 ## Scheduled power events
 

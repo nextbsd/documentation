@@ -38,6 +38,14 @@ Everything works at once; there is nothing to save.
 
 **Sound Effects** lists the sounds you can hear when something needs your attention. Click one to choose it; it plays so you hear it. **Alert volume** sets how loud it is, and plays it again.
 
+::::{only} html
+![The Sound Effects tab: the list of alert sounds and the alert volume](../images/sound-effects-dark.png)
+::::
+
+::::{only} latex
+![The Sound Effects tab: the list of alert sounds and the alert volume](../images/sound-effects-light.png)
+::::
+
 The list holds the sounds in the **Sounds** folders of your Library and the system's Library. To add one of your own, put a WAV, AIFF or AU file in the Sounds folder of your home folder's Library.
 
 :::{note}
