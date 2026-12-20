@@ -84,11 +84,30 @@ Icons line up from the top right (from the top left in the Windows style), clear
 
 ## Desktop background
 
-**Preferences → Background** chooses what's behind the windows: a colour, or an animated InnerSpace module. Modules live in `Library/InnerSpace` (`/System/Library/InnerSpace` for those that come with NextBSD).
+**Preferences → Background** chooses what's behind the windows: a colour, or an animated InnerSpace module. Click one in the list and it starts at once.
 
-**Solid Color** is the default for new accounts: NeXT slate in Dark, Gershwin grey in Light. **Options…** has a colour for each appearance (**In Dark** and **In Light**), each offering NeXT slate, Midnight blue, Deep teal, Plum, Forest, Black, Gershwin grey, Steel, Soft blue and Sand. Changing Appearance changes the colour at once.
+::::{only} html
+![Preferences, the Background tab: the list of modules with SolidColor selected, the Speed slider, Show on every display, and the colours to choose from](images/background-settings-dark.png)
+::::
 
-**Tomorrow Never Knows** draws with OpenGL where the computer has it, and on the CPU where it doesn't (as in most virtual machines).
+::::{only} latex
+![Preferences, the Background tab: the list of modules with SolidColor selected, the Speed slider, Show on every display, and the colours to choose from](images/background-settings-light.png)
+::::
+
+**SolidColor** is what new accounts start with. Click a circle to choose its colour. Dark and Light each have their own:
+
+- **Dark:** NeXT slate, Midnight blue, Deep teal, Plum, Forest and Black.
+- **Light:** Gershwin grey, Steel, Soft blue and Sand.
+
+The circles are for the appearance you're using. Changing Appearance changes the colour at once.
+
+The other modules are animated. **Speed** sets how fast they move, and **Options…** has a module's own settings. **Show on every display** puts the background on all your displays.
+
+![Four of the animated backgrounds: Aquarium, Boxes, Kaleidoscope and TomorrowNeverKnows](images/backgrounds.png)
+
+**TomorrowNeverKnows** draws with OpenGL where the computer has it, and on the CPU where it doesn't (as in most virtual machines).
+
+Modules are in `Library/InnerSpace`: `/System/Library/InnerSpace` for those that come with NextBSD.
 
 ## File Viewer from the keyboard
 
