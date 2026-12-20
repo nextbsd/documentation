@@ -4,19 +4,6 @@ On a ZFS install, NextBSD keeps each version of the system in its own **boot env
 
 This page covers how updates, rollbacks, Update.app, `pkg upgrade` and the startup keys work together.
 
-> **Status (November 2026).**
->
-> - **Built, and in images from the next build after 192:**
->   - Update.app and `pkg upgrade` install into a new boot environment on ZFS;
->   - Installed Versions in Update.app;
->   - `bootenv` and `boot -r` at the loader prompt;
->   - the graphical Startup Manager: on every start with more than one version, and on ⌥ Option.
-> - **Not built yet:**
->   - Safe Boot;
->   - Recovery.
->
-> On 192 and earlier, Update and `pkg upgrade` still update in place, so make a boot environment by hand first; see [Doing it by hand](#doing-it-by-hand).
-
 ## What a boot environment holds
 
 | Goes back with the version | Shared by every version |
@@ -71,7 +58,7 @@ Behind both Update.app and `pkg upgrade` is one command, `/usr/libexec/nextbsd/b
 
 How many versions are kept is `keep=N` in `/Local/Library/Preferences/org.nextbsd.bootenv-update.conf`.
 
-On a UFS install, Update installs over the running system as it does today.
+On a UFS install, Update installs over the running system.
 
 ## `pkg upgrade`
 
@@ -101,18 +88,16 @@ If you start an earlier version, Update says so and offers to restart into the n
 
 ### At startup
 
-| Hold from power-on | Starts | Status |
-|---|---|---|
-| ⌥ Option | The **Startup Manager**: every installed version. ← → to choose, Return to start. | Built (other bootable disks, such as an installer stick, aren't listed yet) |
-| ⌘V (or V) | Verbose boot: the text console | Works today |
-| ⌘S (or S) | Single-user | Works today |
-| Esc | The text boot loader, stopped at its `OK` prompt | Works today |
-| ⇧ Shift | Safe Boot | Planned |
-| ⌘R | Recovery | To be designed |
+| Hold from power-on | Starts |
+|---|---|
+| ⌥ Option | The **Startup Manager**: every installed version. ← → to choose, Return to start. Other disks aren't listed yet. |
+| ⌘V (or V) | Verbose boot: the text console |
+| ⌘S (or S) | Single-user |
+| Esc | The text boot loader, stopped at its `OK` prompt |
 
 On a PC keyboard, ⌘ is the Windows key. A version picked in the Startup Manager starts **once**; the next restart starts the usual one again.
 
-With more than one version installed, **every** start shows the Startup Manager for 3 seconds, counting down ("Starting 27.0.0-193 in 2 seconds. Press any key to choose."), then starts the usual version; any key stops the count. `nextbsd_startup_delay` in `/boot/loader.conf` changes the seconds; `0` (or `NO`) shows only the logo. It takes the boot screen's colour: black on NextBSD, grey on Gershwin. Holding Option opens it without the countdown. To change which version starts every time, use Installed Versions. In the Startup Manager, V and S add verbose or single-user to that one start.
+With more than one version installed, **every** start shows the Startup Manager for 3 seconds, counting down ("Starting 27.0.0-193 in 2 seconds. Press any key to choose."), then starts the usual version; any key stops the count. `nextbsd_startup_delay` in `/boot/loader.conf` changes the seconds; `0` (or `NO`) shows only the logo. Holding Option opens it without the countdown. To change which version starts every time, use Installed Versions. In the Startup Manager, V and S add verbose or single-user to that one start.
 
 Option is a modifier on its own, so the loader can only see it when the computer's firmware reports held modifier keys. At the prompt (hold Esc while starting, or press a key during a serial console's countdown):
 
@@ -124,23 +109,15 @@ OK boot -v                   verbose
 OK boot -s                   single-user
 ```
 
-Still to decide ([nextbsd-freebsd-compat#95](https://github.com/nextbsd/nextbsd-freebsd-compat/issues/95)):
-
-- whether `-r` stays the version picker or becomes Recovery, to match ⌘R (today it picks the version);
-- what Safe Boot turns off.
-
-On the Raspberry Pi 500+, whether its USB keyboard's Option and ⌘ reach the loader through U-Boot still needs testing.
-
 ## Doing it by hand
 
-This works today on any ZFS install. Before a risky change, keep a copy of the system you're running:
+Update and `pkg upgrade` do this for you. Before another risky change, such as editing files in `/private/etc`, keep a copy of the system you're running:
 
 ```sh
 bectl create before-upgrade       # a copy of the running system
-pkg upgrade                       # today this upgrades in place
 ```
 
-If the upgraded system misbehaves, go back:
+If the system misbehaves afterwards, go back:
 
 ```sh
 bectl activate before-upgrade     # start the copy from now on
@@ -157,7 +134,7 @@ bectl mount 27.0.0-191 /mnt       # look inside one without starting it
 bectl destroy before-upgrade      # remove one you no longer need
 ```
 
-**On a Raspberry Pi** that starts its kernel straight from the FAT partition (older Pi images), the kernel isn't part of the boot environment. Going back restores everything except the kernel. Pis that boot through U-Boot and `loader.efi` keep the kernel in the boot environment, as PCs do ([nextbsd#687](https://github.com/nextbsd/nextbsd/issues/687)).
+**On a Raspberry Pi** installed on a USB disk, the kernel isn't part of the boot environment, so going back restores everything except the kernel. On NVMe and SD it is, as on a PC. See [ZFS](zfs.md#how-it-boots).
 
 ## Known gaps
 
@@ -166,11 +143,11 @@ bectl destroy before-upgrade      # remove one you no longer need
 
 ## Space
 
-A new boot environment starts almost empty, because it shares unchanged files with the one it was cloned from. Each update replaces most packages, though, so after a few updates each one holds about a full system, roughly 2 GB. Keeping three costs about 6 GB. `bectl list` shows each one's space. Removing old ones in Installed Versions, or with `bectl destroy`, gives it back.
+A new boot environment starts almost empty, because it shares unchanged files with the one it was cloned from. Each update replaces most packages, though, so after a few updates each one holds about a full system: about 700 MB for a Desktop, on disk. Keeping three costs about 2 GB. `bectl list` shows each one's space. Removing old ones in Installed Versions, or with `bectl destroy`, gives it back.
 
 ## See also
 
 - [ZFS](zfs.md): the pool, the datasets, and copying a system to another disk
 - [Installing Packages](installing-packages.md): repositories and `pkg`
 - [Boot Screen](boot-screen.md): the splash, and booting verbose or single-user
-- Design mockups: Update.app's Installed Versions ([apps-update#3](https://github.com/nextbsd/apps-update/pull/3), `mockups/update.html`)
+- [Update](apps/update.md): the app, step by step

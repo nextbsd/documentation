@@ -1,12 +1,11 @@
 # Apple Silicon Mac (UTM)
 
 Running NextBSD on an M-series Mac using [UTM](https://mac.getutm.app/), from
-download through to an optional [Gershwin](https://github.com/gershwin-desktop)
-desktop. For QEMU on other platforms, see [Getting Started](getting-started.md).
+download to an installed system. For QEMU on other platforms, see [Getting Started](getting-started.md).
 
 ## Download the image
 
-Grab the latest ARM64 ISO image from the [continuous release](https://github.com/nextbsd/nextbsd/releases/tag/continuous).
+Download the **arm64** Desktop or Server `.iso`; see [Getting NextBSD](getting-nextbsd.md).
 
 ## Create the VM
 
@@ -27,33 +26,28 @@ Grab the latest ARM64 ISO image from the [continuous release](https://github.com
 * Name the VM NextBSD or whatever you like and click Save
 
 
-### Optionally enable bridged mode (required for ssh)
+### Optionally enable bridged mode (needed to reach it by SSH)
 
 * Right click the new VM
 
 * Click edit and select Network
 
 * On the Network screen select Bridged (Advanced) for network mode
-  * For wifi Automatic may not work and an adapter may need to be chosen for bridged interface on this screen!
-
-<img width="100%" alt="Screenshot of the login window" src="https://github.com/user-attachments/assets/e61fa4a5-e505-46a7-bb4b-ba93bab1cb78" />
+  * On WLAN, Automatic may not work and an adapter may need to be chosen for bridged interface on this screen!
 
 ## Installing NextBSD
 
-* Boot the VM. The console logs you in automatically as `admin`. Type the following
+* Start the VM. The Desktop opens by itself; the Server signs in on its console as `admin`.
 
-```sh
-sudo nextbsd-installer
-```
+* On the Desktop, open **Installer** in Applications. On the Server, type `sudo nextbsd-installer`.
 
-* Click enter on the first screen and select the disk normally `vtbd0` and press enter
+* Choose the disk, normally `vtbd0`, and install to it. See [Installing NextBSD](installing-nextbsd.md).
 
-* Press right arrow to select Shut Down and press enter on the final screen
-
-* After the VM is powered down click CD/DVD and click clear to eject the media used for the install
+* Shut down when it's done. Then, with the VM off, click **CD/DVD** in UTM and choose **Clear**, so the VM starts from its disk.
 
 ## Where next
 
+- [Finding your way around](apps/desktop-basics.md) — the desktop
 - [Command Reference](command-reference.md) — the Darwin-derived commands worth trying first
 - [Service Management with launchd](service-management-with-launchd.md) — there is no `rc.conf` here
-- [Installing Packages](installing-packages.md) — pointing `pkg` at the NextBSD repository
+- [Installing Packages](installing-packages.md) — NextBSD's packages

@@ -1,147 +1,104 @@
 # Getting Started
 
-The fastest way to see NextBSD is to boot a published image in a VM. Nothing is
-installed, nothing is partitioned, and you can throw it away afterwards.
+The fastest way to see NextBSD is to boot an image in a virtual machine. Nothing
+is installed, and you can throw it away afterwards.
 
-On an Apple Silicon Mac, use the **[Apple Silicon Mac (UTM) Guide](apple-silicon-mac-utm-guide.md)**
-instead — it is a friendlier path than raw QEMU.
+- **On an Apple silicon Mac**, follow [Apple Silicon Mac (UTM)](apple-silicon-mac-utm-guide.md).
+- **On a real computer**, write the image to a USB stick or card first: [Getting NextBSD](getting-nextbsd.md).
 
 ## 1. Download an image
 
-Grab the latest build from the
-**[continuous release](https://github.com/nextbsd/nextbsd/releases/tag/continuous)**.
-
-Every successful build of `main` publishes four things per architecture:
-
-| Asset | Use it for |
-|---|---|
-| `NextBSD-<arch>-<stamp>.img.zip` | Booting in a VM, or `dd` to a USB stick |
-| `NextBSD-<arch>-<stamp>.iso.zip` | Optical media, and VM software that wants an ISO |
-| `*.sha256` | Verifying the download |
-
-`<arch>` is `amd64` (x86-64) or `arm64` (AArch64). Both are built, boot-tested
-and published on every merge. `<stamp>` is the UTC build time, `YYYYMMDD-HHMMSS`.
-
-Unzip with whatever your platform provides — Finder, Explorer, or:
-
-```sh
-unzip NextBSD-amd64-*.img.zip
-```
-
-### Verifying the download
-
-```sh
-sha256sum -c NextBSD-amd64-*.img.zip.sha256     # Linux
-shasum -a 256 -c NextBSD-amd64-*.img.zip.sha256 # macOS
-sha256 -c "$(cat NextBSD-amd64-*.img.zip.sha256)" NextBSD-amd64-*.img.zip  # FreeBSD
-```
+Get the `.iso` for your processor from [Getting NextBSD](getting-nextbsd.md#which-file-to-download).
 
 ## 2. Boot it
+
+### VirtualBox, VMware and others
+
+Create a 64-bit virtual machine with UEFI, 4 GB of memory, a 32 GB disk and the `.iso` as its CD. In VirtualBox, choose an Intel network card: the virtio one doesn't work yet.
 
 ### amd64 under QEMU
 
 ```sh
-img=$(echo NextBSD-amd64-*.img)
+qemu-img create -f qcow2 nextbsd.qcow2 32G
 qemu-system-x86_64 \
-  -accel kvm -cpu host -m 2048 \
+  -accel kvm -cpu host -smp 2 -m 4096 \
   -bios /usr/share/OVMF/OVMF_CODE.fd \
-  -drive file="$img",format=raw,if=virtio \
-  -nic user,model=e1000 \
-  -nographic
+  -cdrom NextBSD-Desktop-amd64-27.0.0-277.iso \
+  -drive file=nextbsd.qcow2,if=virtio \
+  -device virtio-vga -device qemu-xhci -device usb-tablet \
+  -nic user,model=e1000
 ```
 
 ### arm64 under QEMU
 
-The machine type is `virt` and the firmware is AAVMF rather than OVMF. One extra
-detail: virtio-net needs its PXE option ROM disabled with `romfile=`, because the
-arm64 QEMU packages do not ship one.
+The machine type is `virt`, and the firmware is the ARM build of EDK2. The network
+card needs its boot ROM turned off with `romfile=`, because the arm64 QEMU
+packages don't ship one.
 
 ```sh
-img=$(echo NextBSD-arm64-*.img)
+qemu-img create -f qcow2 nextbsd.qcow2 32G
 qemu-system-aarch64 \
-  -accel kvm -cpu host -m 2048 -machine virt \
+  -accel kvm -cpu host -smp 2 -m 4096 -machine virt \
   -bios /usr/share/qemu-efi-aarch64/QEMU_EFI.fd \
-  -drive file="$img",format=raw,if=virtio \
-  -netdev user,id=net0 -device virtio-net-pci,netdev=net0,romfile= \
-  -nographic
+  -drive file=NextBSD-Desktop-arm64-27.0.0-277.iso,format=raw,if=none,id=cd \
+  -device qemu-xhci -device usb-storage,drive=cd \
+  -drive file=nextbsd.qcow2,if=virtio \
+  -device virtio-gpu-pci -device usb-kbd -device usb-tablet \
+  -netdev user,id=net0 -device virtio-net-pci,netdev=net0,romfile=
 ```
 
-> `-accel kvm -cpu host` only works when your host CPU matches the image
-> architecture. Drop both flags to emulate instead — it works, but it is slow.
+> `-accel kvm -cpu host` only works on Linux, when your processor matches the
+> image. On a Mac use `-accel hvf`. Without either, QEMU emulates the processor,
+> which works but is slow.
 
-### On real hardware
+For a **Server** image, add `-nographic` to use the console in your terminal.
 
-Write the `.img` to a USB stick and boot it. The image carries both BIOS and UEFI
-boot paths and a read-write UFS root, so it boots as-is on most machines.
+## 3. Sign in
 
-```sh
-sudo dd if=NextBSD-amd64-<stamp>.img of=/dev/sdX bs=4M status=progress conv=fsync
-```
+**The Desktop** signs in by itself, as `admin`, and opens **Welcome**. It asks how you'd like the desktop to look and work (like NeXTSTEP, a Mac or Windows), then your language, time zone and network. Everything can be changed later.
 
-Check the device name twice. `dd` will overwrite whatever you point it at.
+![Welcome, on the NextBSD desktop: the list of steps at the left, and the Dock at the right edge](images/welcome.png)
 
-## 3. Log in
+[Finding your way around](apps/desktop-basics.md) explains what's on the screen.
 
-After roughly ten seconds the console logs you in automatically as **`admin`**,
-the one account a fresh image has. It has no password and can use `sudo`
-without one. Use `sudo` for anything that needs root, or `sudo -i` for a root
-shell. Setting a password on `admin`, or adding a second account, stops the
-automatic login; see [User Management](user-management.md).
-
-On the live image, the console then looks like this:
+**The Server** signs in on the console, also as `admin`:
 
 ![The NextBSD console after booting the live image: the getty line, the Welcome to NextBSD! banner, a "Running from live media" note with four first steps, and the admin prompt](images/console-live-iso.png)
 
-The banner comes from `nextbsd-fetch`. On live media it adds the four first
-steps — set a password, set the time zone, connect to wireless, install to
-disk. An installed system shows the same banner with your root disk under
-`storage`, and leaves the first steps out:
+`admin` is the one account a new system has. It has no password yet and can use
+`sudo` for anything that needs root. Remote Login (SSH) is on, so **set a password before
+you connect it to a network you don't trust**: in **Users & Login** on the
+Desktop, or with `passwd` on the Server. Once `admin` has a password, or there's a
+second account, NextBSD asks who you are. See [User Management](user-management.md).
 
-![The NextBSD console on an installed system: the getty line, the Welcome to NextBSD! banner with the root disk under storage, and the admin prompt](images/console-installed.png)
+## 4. See what you're running
 
-A normal boot hides the kernel's messages, so you only see a few lines from
-launchd before the shell prompt. To watch everything — the kernel probing
-devices, launchd starting its daemons, DHCP on each network interface —
-type `boot -v` at the loader prompt instead.
-
-## 4. Confirm it is really NextBSD
+In Terminal:
 
 ```sh
-uname -a            # ostype reads NextBSD, not FreeBSD
-uname -r            # the kernel release, 27.0.0
-uname -v            # the kernel's build: NextBSD Kernel Version 27.0.0: <date>; ...
-uname -K            # the version number, 2700000
-pkg config ABI      # the package ABI, NextBSD:27:amd64 (or NextBSD:27:aarch64)
-nextbsd-version     # the image's build stamp, e.g. NextBSD 20260820-185023
-cat /etc/os-release
+sw_vers             # NextBSD's version and build
+uname -a            # the kernel: it says NextBSD, not FreeBSD
+pkg config ABI      # the package ABI, NextBSD:27:amd64 or NextBSD:27:aarch64
 ```
 
-The kernel release, **27.0.0**, is the NextBSD version. `uname -v` adds which
-kernel build you are running, as
-`root:nextbsd-kernel-<commit>~<attempt>/RELEASE_<ARCH>`. `nextbsd-version` and
-`/etc/os-release` carry the UTC timestamp of the image you installed. The kernel
-and userland are built in separate repositories at different times, so that
-timestamp doesn't identify the kernel build.
+`sw_vers -freebsdRelease` prints the FreeBSD release that NextBSD's base is built from.
 
 ## 5. Networking
 
-`ipconfigd`, Darwin's IP configuration daemon, runs DHCP and IPv6
-autoconfiguration on each wired and WLAN interface with a link. Under QEMU's user-mode
-networking you will get `10.0.2.15/24`, gateway `10.0.2.2`, DNS at `10.0.2.3`.
+Wired networks set themselves up. For WLAN, use the menu or Dock extra, **Network** in
+the settings apps, or `sudo wlan` on the Server.
 
 ```sh
 ipconfig getifaddr em0   # the interface's IP address
 ipconfig getsummary em0  # method, addresses, router, DHCP state
-netstat -rn              # routing table, exactly as you'd expect
 ```
 
-To use a static address instead, see **[Network Configuration](network-configuration.md)**.
-
-`ipconfig(8)` here is **Darwin's** tool, not FreeBSD's `ifconfig(8)`. Both are on
-the image and they are not interchangeable.
+`ipconfig(8)` here is **Darwin's** tool, not FreeBSD's `ifconfig(8)`. Both are
+there, and they aren't interchangeable. For a fixed address and more, see
+[Network Configuration](network-configuration.md).
 
 ## Where next
 
-- Poke at the running system: **[Command Reference](command-reference.md)**
-- Put it on a disk: **[Installing NextBSD](installing-nextbsd.md)**
-- Install software: **[Installing Packages](installing-packages.md)**
+- Put it on a disk: [Installing NextBSD](installing-nextbsd.md)
+- Find and install apps: [Software](apps/software.md)
+- Explore the command line: [Command Reference](command-reference.md)

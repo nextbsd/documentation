@@ -9,6 +9,7 @@ copyright = "2026 The NextBSD Project"
 
 extensions = ["myst_parser"]
 myst_heading_anchors = 3
+myst_enable_extensions = ["colon_fence"]
 exclude_patterns = ["_theme"]
 
 # ---- Website pages ----
@@ -32,4 +33,12 @@ latex_engine = "xelatex"
 latex_documents = [
     ("index", "NextBSD-%s.tex" % version, "NextBSD %s Documentation" % version, author, "manual"),
 ]
-latex_elements = {"papersize": "a4paper", "pointsize": "10pt"}
+latex_elements = {
+    "papersize": "a4paper",
+    "pointsize": "10pt",
+    # The PDF's bold font has no Command key symbol; use the regular one.
+    "preamble": r"""
+\usepackage{newunicodechar}
+\newunicodechar{⌘}{{\mdseries\symbol{"2318}}}
+""",
+}

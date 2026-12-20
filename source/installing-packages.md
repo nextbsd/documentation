@@ -4,10 +4,9 @@ NextBSD uses **`pkg(8)`** as its package manager, with its own package repositor
 Everything NextBSD publishes comes from there: the OS itself and the optional base
 packages.
 
-NextBSD's packages are built for NextBSD's own ABI, **`NextBSD:27:<arch>`**. FreeBSD's
-packages aren't supported. If you need one anyway, see
-[Using FreeBSD packages (unsupported)](#using-freebsd-packages-unsupported) at the end
-of this page.
+NextBSD's packages are built for NextBSD's own ABI, **`NextBSD:27:<arch>`**. To find
+and install apps, use [Software](apps/software.md). For programs from FreeBSD's
+packages, see [FreeBSD packages](#freebsd-packages).
 
 ## Repositories
 
@@ -46,36 +45,33 @@ pkg update
 pkg upgrade                       # rolling: picks up each new snapshot
 ```
 
-A booted image already has `NextBSD-everything` installed, so `pkg upgrade` is the
-normal way to move a system forward. On a ZFS install, keep a boot environment to go
-back to before upgrading; see [Updates and Boot Environments](updates-and-boot-environments.md)
-for how that works today and how updates will install into their own boot environments. To reinstall the core set explicitly:
+On the Desktop, [Update](apps/update.md) does the same with a click. On a ZFS install
+both put the new version in its own boot environment, so you can go back; see
+[Updates and Boot Environments](updates-and-boot-environments.md).
+
+### Server and Desktop
+
+Two packages stand for the two kinds of NextBSD. Everything else comes with them.
+
+| Package | What it brings |
+|---|---|
+| `NextBSD-server` | The operating system: `NextBSD-kernel`, `NextBSD-kernel-extensions`, `NextBSD-kernel-extensions-graphics`, `NextBSD-freebsd-compat` (the base), `NextBSD-userland` (launchd, configd and the other Darwin parts), `NextBSD-contrib` (sudo, zsh, pico and more), `NextBSD-bootloader` and `pkg` |
+| `NextBSD-desktop` | `NextBSD-server`, plus the desktop and its apps (`NextBSD-desktop-apps`), `NextBSD-gnustep`, the display, X and printing packages, and the compiler (`NextBSD-toolchain`) |
+
+To turn a Server into a Desktop:
 
 ```sh
-pkg install NextBSD-everything
+pkg install NextBSD-desktop
 ```
-
-### The core OS: `NextBSD-everything`
-
-| Package | Contents |
-|---|---|
-| `NextBSD-freebsd-compat` | Base: libc, PAM, FreeBSD-source commands |
-| `NextBSD-kernel` | The kernel |
-| `NextBSD-kernel-extensions` | Driver kexts (17 on amd64, the virtio-gpu stack on arm64) |
-| `NextBSD-userland` | Darwin Mach runtime and daemons |
-| `NextBSD-contrib` | Third-party base programs: sudo, zsh, pico |
-| `pkg` | NextBSD's pkg(8) |
-| `NextBSD-everything` | Meta-package depending on all of the above |
 
 Every `NextBSD-*` package, and `pkg`, is marked **vital**: `pkg delete` refuses to
 remove it unless you add `-f`.
 
 ## Optional base packages
 
-NextBSD also publishes **optional base packages**. They're built and maintained with
-the OS, installed into `/usr` and `/usr/X11` (not `/usr/local`), and upgraded by
-`pkg upgrade` like the core set. They aren't part of `NextBSD-everything`: install
-the ones you want by name.
+The Desktop already has all of these. On a Server they are optional: install the ones
+you want by name. They're installed into `/usr` and `/usr/X11` (not `/usr/local`), and
+upgraded by `pkg upgrade` with the rest.
 
 | Package | What it gives you | Also installs | Size (amd64) |
 |---|---|---|--:|
@@ -88,7 +84,7 @@ the ones you want by name.
 | `NextBSD-printing-support` | Printing (Apple's CUPS) | gnustep-support | 13 MB |
 | `NextBSD-toolchain` | The on-machine compiler and build tools: clang/lld 19.1.7, gmake, pkgconf, Git, CMake, autoconf, automake, libtool | — | 287 MB |
 
-Sizes are installed sizes and don't include what a package also installs.
+Sizes are rounded installed sizes and don't include what a package also installs.
 
 For example, to get a working X server:
 
@@ -126,115 +122,24 @@ pkg autoremove                    # drop orphaned dependencies
 
 ## Keeping a system current
 
-There is no stable release train yet. The NextBSD repository is republished by hand
-from the latest builds, so `pkg upgrade` tracks that rolling stream. See the
-[continuous release](https://github.com/nextbsd/nextbsd/releases/tag/continuous)
-for the current images.
+27.0 is a beta. `pkg upgrade` follows the **Continuous** channel: the latest packages,
+published as they are built.
 
 Check what you are running:
 
 ```sh
-nextbsd-version       # userland build stamp
+sw_vers               # version and build
 uname -r              # NextBSD's release, 27.0.0
 uname -K              # NextBSD's version number, 2700000
 ```
 
----
+## FreeBSD packages
 
-## Using FreeBSD packages (unsupported)
+FreeBSD's packages are built for FreeBSD, and don't belong in NextBSD's own system: one
+can replace a library that NextBSD's programs need. Don't add FreeBSD's repository to
+NextBSD's `pkg`. There are two places for them instead:
 
-> **Unsupported. Optional. It may break.**
->
-> NextBSD no longer ships or configures FreeBSD's package repository, and **FreeBSD
-> packages are no longer officially supported** on NextBSD. They're built for FreeBSD
-> 15 (`FreeBSD:15:<arch>`), not for NextBSD. Many still install and run today, but
-> nothing guarantees it, and a NextBSD update can break them at any time. In the
-> future, FreeBSD packages may only work inside a jail or under a `/compat/freebsd`
-> prefix. Don't report problems with them as NextBSD bugs.
-
-If you still want them, you add FreeBSD's repository yourself and name it on every
-pkg command that uses it.
-
-### 1. Add FreeBSD's signing key
-
-NextBSD doesn't ship FreeBSD's package signing key (`/usr/share/keys/pkg`), so keep
-a copy of its fingerprint next to the repository configuration:
-
-```sh
-mkdir -p /usr/local/etc/pkg/fingerprints/FreeBSD/trusted
-cat > /usr/local/etc/pkg/fingerprints/FreeBSD/trusted/pkg.freebsd.org.2013102301 <<'EOF'
-function: "sha256"
-fingerprint: "b0170035af3acc5f3f3ae1859dc717101b4e6c1d0a794ad554928ca0cbb2f438"
-EOF
-```
-
-### 2. Add the repository
-
-Create `/usr/local/etc/pkg/repos/FreeBSD.conf`, with your architecture in the URL:
-`amd64`, or **`aarch64`** on arm64 (pkg's name for 64-bit ARM, not `arm64`).
-
-```
-FreeBSD: {
-  url: "pkg+https://pkg.FreeBSD.org/FreeBSD:15:amd64/latest",
-  mirror_type: "srv",
-  signature_type: "fingerprints",
-  fingerprints: "/usr/local/etc/pkg/fingerprints/FreeBSD",
-  enabled: no
-}
-```
-
-Keep it **`enabled: no`**. pkg refuses a repository whose packages don't match the
-system's ABI, so with the repository enabled every plain `pkg update` and
-`pkg upgrade` of NextBSD fails with *"repository FreeBSD contains packages with wrong
-ABI"*. A disabled repository is still used when you name it with `-r`.
-
-### 3. Run pkg against it
-
-Give pkg FreeBSD's ABI in the environment of that one command, and name the
-repository. In these examples `nginx` is a **FreeBSD package** from FreeBSD's
-repository. NextBSD doesn't build it.
-
-```sh
-ABI=FreeBSD:15:amd64 OSVERSION=1501000 IGNORE_OSVERSION=yes \
-    pkg install -r FreeBSD nginx
-```
-
-On arm64, use `ABI=FreeBSD:15:aarch64`. The other variables:
-
-- `IGNORE_OSVERSION=yes` stops pkg comparing the packages' FreeBSD version with the
-  system's.
-- `OSVERSION=1501000` only stops pkg from printing *"Setting ABI requires setting
-  OSVERSION"* on every run. Leave it out if you don't mind the message.
-
-Use the same prefix for anything else that reads the FreeBSD repository:
-
-```sh
-ABI=FreeBSD:15:amd64 OSVERSION=1501000 IGNORE_OSVERSION=yes pkg search -r FreeBSD nginx
-ABI=FreeBSD:15:amd64 OSVERSION=1501000 IGNORE_OSVERSION=yes pkg upgrade -r FreeBSD
-```
-
-Don't set `ABI` in `/private/etc/pkg.conf`. That makes pkg treat the whole system as
-FreeBSD, and it then can't see NextBSD's own packages, so `pkg upgrade` stops
-updating the OS.
-
-FreeBSD packages land under `/usr/local`. They can't overwrite NextBSD's own files:
-pkg only lets packages from other repositories install under `/usr/local` and `/var`.
-
-### Starting what you installed
-
-A FreeBSD package that installs an `rc.d` script won't start the FreeBSD way: there
-is no `rc.conf` here. You need a launchd job plist in
-`/Local/Library/LaunchDaemons/` instead. See
-**[Service Management with launchd](service-management-with-launchd.md)** for how to
-write one, including the foreground-flag trap that catches most people.
-
-### Caveats
-
-- **Not supported.** It may stop working with any NextBSD update.
-- **Not tested.** NextBSD's CI never installs or runs FreeBSD packages.
-- **Library clashes.** A FreeBSD package can bring its own copy of a library that
-  NextBSD already ships in base, and the two can conflict at run time.
-- **Future direction.** FreeBSD packages may later be supported only inside a jail
-  or under a `/compat/freebsd` prefix, not on the host.
-- To stop using them, delete the packages with `pkg delete` and remove
-  `/usr/local/etc/pkg/repos/FreeBSD.conf`.
+- **A program you use yourself:** install it in the FreeBSD root, and run it like any
+  other. See [Running FreeBSD Applications](running-freebsd-applications.md).
+- **A service, such as a web server:** give it a jail, with its own name on the network.
+  See [Server](apps/server.md#jails).

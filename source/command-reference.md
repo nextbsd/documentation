@@ -96,19 +96,6 @@ syslog -k Level le err          # only errors and worse
 `syslogd(8)` is the daemon; `asl.conf(5)` and `syslog.conf(5)` configure it, and
 `aslmanager(8)` handles rotation and expiry. `newsyslog(8)` is also present.
 
-### `notifyutil(1)` — the notification bus
-
-`notifyd` is a lightweight named-event bus that Darwin-source daemons use to
-signal each other. `notifyutil` lets you watch and post events by hand, which is
-useful when debugging why a daemon is not reacting to something.
-
-```sh
-notifyutil -w com.apple.system.config.network_change   # watch a key
-notifyutil -p com.example.my.event                     # post one
-```
-
-See `notify(3)` for the C API and `notifyd(8)` for the daemon.
-
 ---
 
 ## Networking
@@ -250,7 +237,7 @@ uname -v              # kernel build (same as sysctl kern.version)
 uname -K              # version number: 2700000 (same as sysctl kern.osreldate)
 uname -U              # version number userland was built for: 2700000
 pkg config ABI        # package ABI: NextBSD:27:amd64 or NextBSD:27:aarch64
-nextbsd-version       # image build stamp, e.g. NextBSD 20260820-185023
+nextbsd-version       # version and build, NextBSD 27.0.0 (277)
 ```
 
 The kernel release, **27.0.0**, is the NextBSD version. `uname -v` prints
@@ -258,10 +245,8 @@ The kernel release, **27.0.0**, is the NextBSD version. `uname -v` prints
 which names the exact kernel build. The version number, **2700000**, is what C
 code sees as `__FreeBSD_version`.
 
-`nextbsd-version` prints the image's UTC build stamp. It's the same timestamp as
-the image name and `/etc/os-release`, so those three always agree. It takes no
-options, and it doesn't change when `pkg upgrade` installs a newer kernel or
-userland: use `uname -v` and `pkg info` for those.
+`nextbsd-version` prints the version and build on one line, the same numbers as in the
+image's file name.
 
 ### `sw_vers(1)` — the OS version
 
@@ -270,7 +255,7 @@ Darwin's `sw_vers`, reading `/System/Library/CoreServices/SystemVersion.plist`.
 ```sh
 sw_vers                   # ProductName, ProductVersion and BuildVersion
 sw_vers -productVersion   # 27.0.0, the same as uname -r
-sw_vers -buildVersion     # the build number of the installed NextBSD-everything package
+sw_vers -buildVersion     # the build number, 277
 ```
 
 ### `hostname(1)` — the machine's name
@@ -373,7 +358,7 @@ that speaks Mach IPC directly.
 
 | Section | Pages |
 |---|---|
-| **1** — commands | `launchctl`, `syslog`, `notifyutil`, `dns-sd`, `sw_vers`, `cpdup`, `mig`, `migcom`, `pmset` |
+| **1** — commands | `launchctl`, `syslog`, `dns-sd`, `sw_vers`, `cpdup`, `mig`, `migcom`, `pmset` |
 | **3** — library | `notify`, `asl`, `syslog`, the `dispatch_*` family |
 | **5** — file formats | `launchd.plist`, `asl.conf`, `syslog.conf`, `newsyslog.conf`, `nss_mdns.conf`, `fstab` |
 | **8** — daemons and admin | `launchd`, `pam_launchd`, `configd`, `scutil`, `syslogd`, `notifyd`, `mDNSResponder`, `dnsextd`, `ioreg`, `kextd`, `kextload`, `kextunload`, `kextstat`, `diskarbitrationd`, `consoleuser`, `swapd`, `aslmanager`, `newsyslog`, `wlan`, `wland`, `bluetooth`, `bluetoothd`, `powerd`, `caffeinate`, `shutdown`, `reboot`, `libnss_mdns`, `ipconfig` |

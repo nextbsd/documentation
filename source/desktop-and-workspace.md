@@ -13,6 +13,14 @@ How the NextBSD desktop looks and behaves, and how to change it. Everything here
 | **Title bar buttons** | Miniaturize at the left, close at the right | Close, minimize and zoom at the left | Minimize, maximize and close at the right |
 | **Scrollers** | On the left, both arrows at the bottom | On the right, arrows together | On the right, an arrow at each end |
 
+::::{only} html
+![The three styles in Preferences → Desktop: NeXT, Mac and Windows](images/styles-dark.png)
+::::
+
+::::{only} latex
+![The three styles in Preferences → Desktop: NeXT, Mac and Windows](images/styles-light.png)
+::::
+
 A style is a starting point. Each pop-up below the pictures (Menu style, Dock position, Dock style, Minimize windows, Scroller style, Window style, Desktop icons) can be changed on its own, and **Use theme default** goes back to what the theme sets.
 
 ### Title bar buttons in the NeXT style
@@ -21,7 +29,7 @@ Miniaturize and close are small squares a shade lighter than the title bar (grap
 
 ## Windows always stack
 
-Windows overlap and float, in every style. **Preferences → Desktop** no longer has a **Window mode** or a **Tiling** section: tiled windows covered the desktop, so tiling never worked with desktop icons. A tiling mode saved before goes back to stacking the next time you log in.
+Windows overlap and float, in every style. There is no tiling.
 
 ## Appearance: Dark and Light
 
@@ -46,7 +54,7 @@ The desktop always shows what's in your **Desktop** folder (`~/Desktop`). **Pref
 | **Files and folders** | what's in `~/Desktop` | NeXT, Windows |
 | **Files, folders and disks** | what's in `~/Desktop`, **NextBSD** (the startup disk, like Macintosh HD on a Mac), and each disk as it's connected (a USB stick, an SD card, another drive) | Mac |
 
-**Use style default** follows the style, and choosing a style goes back to its default. Windows 11 doesn't put drives on its desktop either. There's no longer a way to hide the desktop icons: a **Hide** saved before reads as **Files and folders**, and **Show** as **Files, folders and disks**.
+**Use style default** follows the style, and choosing a style goes back to its default.
 
 Icons line up from the top right (from the top left in the Windows style), clear of the menu bar and the Dock: the disks first, NextBSD at the top, then your files in the **Sort By** order. When something goes away (the disks when you switch to NeXT or Windows, a file you delete), the icons after it move up. An icon you drag somewhere stays where you put it; a disk you've moved keeps its place even while it's unplugged. **Clean Up** and **Sort By** let every icon line up again.
 
@@ -99,3 +107,8 @@ Opening **NextBSD** (`/`) shows only NextBSD's own folders: **Local**, **Network
 ## Your Applications folder
 
 Every account has an **Applications** folder (`~/Applications`), which starts empty. Apps you install for yourself go there. The apps that come with NextBSD, such as Software and Terminal, are in `/System/Applications` only, and the settings apps (Displays, Network, Sound and the rest) are in its **Preferences** folder.
+
+## See also
+
+- [Finding your way around](apps/desktop-basics.md): the Dock, shortcuts and help
+- [Workspace and files](apps/workspace.md): the File Viewer, step by step

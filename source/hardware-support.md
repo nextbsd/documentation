@@ -253,7 +253,7 @@ NextBSD runs on the Pi 5, Pi 500 and Pi 500+ (BCM2712) as a desktop machine:
 
 The drivers the Pi needs to reach its root disk are compiled into its own
 kernel (`NEXTBSD-RPI5`); the rest are kexts like everywhere else. The Pi image
-boots from an SD card or NVMe drive, not from a USB stick. See
+boots from an SD card, a USB stick or an NVMe drive. See
 **[Raspberry Pi 5](raspberry-pi-5.md)**.
 
 ## How drivers load

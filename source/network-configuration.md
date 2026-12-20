@@ -685,11 +685,7 @@ Whenever the network configuration changes, `configd` and `ipconfigd` post
 `com.apple.system.config.network_change` on the notification bus. This is the
 same event macOS posts, so ported software that listens for it works unchanged.
 
-```sh
-notifyutil -w com.apple.system.config.network_change     # print each change
-```
-
-To see exactly which keys changed, watch them from `scutil`:
+To see which keys changed, watch them from `scutil`:
 
 ```sh
 scutil
@@ -728,8 +724,8 @@ The daemon's log is **`/var/log/ipconfigd.stderr`**.
 
 ## See also
 
-- **[Command Reference](command-reference.md)**: `ipconfig`, `scutil`, `notifyutil`
+- **[Command Reference](command-reference.md)**: `ipconfig`, `scutil`
 - **[Setting the Hostname](setting-the-hostname.md)**: the other half of `preferences.plist`
 - **[Wireless Networking](wireless-networking.md)**: `wlan` and `wland`
 - **[Filesystem Layout](filesystem-layout.md)**: why the file is under `/Local/Library`
-- `scutil(8)`, `ipconfig(8)`, `configd(8)`, `notifyutil(1)`
+- `scutil(8)`, `ipconfig(8)`, `configd(8)`

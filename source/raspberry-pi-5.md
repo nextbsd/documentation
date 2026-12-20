@@ -20,7 +20,7 @@ Use **Displays** (in the Preferences folder in `/System/Applications`), or `wsct
 /usr/libexec/WindowServer/wsctl displays keep
 ```
 
-`1` is the display's id from the first column of `wsctl displays`, and the mode must be one that `wsctl displays modes 1` lists. `confirm` makes it a trial change, the way Displays.app asks "Keep this display setting?": `wsctl displays keep` saves it, and `wsctl displays revert` goes back to the previous mode. Run the `keep` only once the picture looks right.
+`1` is the display's id from the first column of `wsctl displays`, and the mode must be one that `wsctl displays modes 1` lists. `confirm` makes it a trial change, the way Displays asks "Keep these display settings?": `wsctl displays keep` saves it, and `wsctl displays revert` goes back to the previous mode. Run the `keep` only once the picture looks right.
 
 To go back to 4K:
 

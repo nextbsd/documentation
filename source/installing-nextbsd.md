@@ -1,26 +1,24 @@
 # Installing NextBSD
 
-Booting the image gives you a live, working system. When you want it on a disk,
-`nextbsd-installer` does that.
+Start the computer from a NextBSD image ([Getting NextBSD](getting-nextbsd.md)). You can try the system first: nothing is written to your disk until you install.
 
-On an Apple Silicon Mac, the **[Apple Silicon Mac (UTM) Guide](apple-silicon-mac-utm-guide.md)**
-walks through this in a VM with screenshots.
+**Installing erases the whole disk you choose.** Copy anything you want to keep to another disk first. You need a disk of at least 32 GB.
 
-## Before you start
+## On the Desktop
 
-- Boot from the `.img` or `.iso`. The console logs you in automatically as
-  `admin`, which can use `sudo` without a password.
-- Know which disk you are installing to. In a VM this is usually `vtbd0`; on
-  real hardware, `ada0` (SATA) or `nvd0` (NVMe).
-- **The target disk is erased.** Nothing on it survives.
+Open **Installer** in Applications. It asks for a disk, an administrator approves erasing it, and Installer does the rest in a few minutes. There is nothing else to choose.
 
-## Running the installer
+When it says **NextBSD is installed**, click **Shut Down**, remove the USB stick or card, and turn the computer on again.
+
+[Installer](apps/installer.md) goes through each step, with what to do if something goes wrong.
+
+## On the Server
 
 ```sh
 sudo nextbsd-installer
 ```
 
-It is keyboard-driven — arrow keys to move, Enter to confirm — and steps through
+It is driven from the keyboard: arrow keys to move, Enter to confirm. It steps through
 five screens:
 
 | Screen | What it asks |
@@ -36,14 +34,16 @@ install media before powering back on — otherwise you boot the installer again
 
 ## How it works
 
+Both installers do the same work.
+
 Worth knowing, because it explains why the install is unusually forgiving:
 
 The installer **clones the running system** onto the target, onto a **ZFS**
 pool called `NextBSD`, with a boot environment for the system and separate
 datasets for accounts, home folders, apps and logs; see [ZFS](zfs.md). The install
 media stay UFS; only the installed system is ZFS, on PCs and on the Raspberry
-Pi alike. The loader boots the boot environment the pool's `bootfs` names (on a
-Pi, `cmdline.txt` names it), so nothing names the root by device node and no
+Pi alike. The loader boots the boot environment the pool's `bootfs` names (on the
+Pi too, through U-Boot), so nothing names the root by device node and no
 `/etc/fstab` is needed.
 
 So the install is **disk-path agnostic** — `ada0`, `nvd0` and `vtbd0` all work
@@ -58,8 +58,8 @@ binary itself.
 
 ## After installing
 
-The console logs you in automatically as `admin`, as on the live image. Over
-SSH, if your network reaches the box:
+The Desktop opens, or the console logs you in, as `admin`, as on the live image.
+Over SSH, if your network reaches the computer:
 
 ```sh
 ssh admin@<hostname>
@@ -72,21 +72,8 @@ Substitute the hostname you set during install. If you have forgotten it, run
 
 Then:
 
-- **[Installing Packages](installing-packages.md)** — point `pkg` at the NextBSD repo
+- **[Updates and Boot Environments](updates-and-boot-environments.md)** — keep it up to date, and go back if an update goes wrong
+- **[Software](apps/software.md)** — find and install apps
+- **[Installing Packages](installing-packages.md)** — NextBSD's own optional packages
 - **[Command Reference](command-reference.md)** — what to try first
 - **[Service Management with launchd](service-management-with-launchd.md)** — enabling services
-
-## Testing the installer without a disk
-
-If you want to see the UI without touching hardware, it runs on any host:
-
-```sh
-cmake -S src/nextbsd-installer -B build -G Ninja
-cmake --build build -j
-./build/nextbsd-installer --demo
-```
-
-`--demo` presents synthetic disks and simulates the install, and is implied
-automatically on any non-FreeBSD host. `--dry-run` makes the engine print each
-command instead of running it. Source lives in
-[`nextbsd-userland/src/nextbsd-installer`](https://github.com/nextbsd/nextbsd-userland/tree/main/src/nextbsd-installer).

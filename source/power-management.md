@@ -192,10 +192,6 @@ display should be on, 0 once it should be off. A window server registers for
 that name and turns the screen off and on to match, in place of its own
 screen-saver and DPMS timers.
 
-```sh
-notifyutil -g com.apple.iokit.hid.displayStatus
-```
-
 ## Keeping the machine awake: assertions
 
 Programs hold off sleep with **power assertions**, as on macOS.
@@ -449,4 +445,4 @@ the first contribution to NextBSD's power management. Thank you.
 - **[Service Management with launchd](service-management-with-launchd.md)**: `org.nextbsd.powerd` and the other jobs
 - **[Hardware Support](hardware-support.md)**: driver kexts and how they load
 - **[Command Reference](command-reference.md)**: the rest of the Darwin-derived tools
-- `pmset(1)`, `caffeinate(8)`, `powerd(8)`, `shutdown(8)`, `reboot(8)`, `ioreg(8)`, `scutil(8)`, `notifyutil(1)`
+- `pmset(1)`, `caffeinate(8)`, `powerd(8)`, `shutdown(8)`, `reboot(8)`, `ioreg(8)`, `scutil(8)`
