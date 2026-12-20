@@ -136,6 +136,14 @@ A profile can let the desktop and the windows behind Terminal show through its b
 - **Enable transparency** turns it on or off. Turning it off keeps the amount you chose.
 - **Background transparency**: left is a solid background, right shows more of what's behind. The **Background** colour tints it.
 
+::::{only} html
+![A see-through Terminal window with a File Viewer showing through its background](../images/terminal-transparent-dark.png)
+::::
+
+::::{only} latex
+![A see-through Terminal window with a File Viewer showing through its background](../images/terminal-transparent-light.png)
+::::
+
 On NextBSD's own desktop, transparency is on at first, a little. Where Terminal has to take a picture of what's behind it (on X11), it is off at first, and two more settings decide how often:
 
 - **Sample interval**: every 1 to 10 seconds, 5 at first.

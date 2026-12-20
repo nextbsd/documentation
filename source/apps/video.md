@@ -20,6 +20,14 @@ Open a video or a sound file from File Viewer, or with **File › Open**. When V
 - **File › Save…** `⌘S` saves a copy somewhere else.
 - **File › Open Recent** lists the last ten files you played.
 
+::::{only} html
+![Video's Info panel: the file's kind, size and length, and how the picture and sound are encoded](../images/video-info-dark.png)
+::::
+
+::::{only} latex
+![Video's Info panel: the file's kind, size and length, and how the picture and sound are encoded](../images/video-info-light.png)
+::::
+
 **From the keyboard**
 
 :::{list-table}
@@ -49,6 +57,14 @@ Video plays the common kinds of video and sound, and File Viewer opens them in V
 ## Recording
 
 **File › New Camera Recording**, **New Sound Recording** or **New Screen Recording** opens the recording window. Along the bottom are the sources, **Screen**, **Selection**, **Camera** and **Sound only**; the microphone, with its level as you speak; the red record button; and the time and size, counting up as you record.
+
+::::{only} html
+![The recording window: the sources Screen, Selection, Camera and Sound only, the microphone and the record button](../images/video-recording-dark.png)
+::::
+
+::::{only} latex
+![The recording window: the sources Screen, Selection, Camera and Sound only, the microphone and the record button](../images/video-recording-light.png)
+::::
 
 - Click the microphone to choose another one, or **None** to record without sound. Video remembers your choice.
 - Click the record button to start, and again to stop. The recording then opens, ready to play.

@@ -460,3 +460,33 @@ heading: Saving a copy
 after: saves a copy as PNG
 picture: preview-export
 alt: Export: the copy's name, place, format, quality and size, with how large the file will be
+
+page: terminal
+heading: See-through windows
+after: **Enable transparency** turns it on or off
+picture: terminal-transparent
+alt: A see-through Terminal window with a File Viewer showing through its background
+
+page: screenshot
+heading: The Screenshot toolbar
+after: **Save to**: the Desktop
+picture: screenshot-options
+alt: The toolbar's Options menu: where to save, the timer, the microphone, and the pointer, thumbnail and last selection settings
+
+page: screenshot
+heading: Recording the screen
+after: While it records, a red dot
+picture: screenshot-recording
+alt: The Dock while the screen is recorded: a red dot, the time and the stop button
+
+page: video
+heading: Playing video and sound
+after: **File › Get Info** shows the file's kind
+picture: video-info
+alt: Video's Info panel: the file's kind, size and length, and how the picture and sound are encoded
+
+page: video
+heading: Recording
+after: Along the bottom are the sources
+picture: video-recording
+alt: The recording window: the sources Screen, Selection, Camera and Sound only, the microphone and the record button

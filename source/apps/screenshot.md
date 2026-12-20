@@ -79,6 +79,14 @@ A selection is a dashed rectangle with its size in the middle. Drag its handles 
 - **Show the Pointer** in the picture, **Show the Thumbnail** after it, and **Remember the Last Selection** for next time.
 - **Screenshot Help** closes the toolbar and opens this book.
 
+::::{only} html
+![The toolbar's Options menu: where to save, the timer, the microphone, and the pointer, thumbnail and last selection settings](../images/screenshot-options-dark.png)
+::::
+
+::::{only} latex
+![The toolbar's Options menu: where to save, the timer, the microphone, and the pointer, thumbnail and last selection settings](../images/screenshot-options-light.png)
+::::
+
 Screenshot keeps your choices for next time.
 
 ## Recording the screen
@@ -87,6 +95,14 @@ Screenshot keeps your choices for next time.
 - While it records, a red dot, the time and a stop button show in the Dock (in the menu bar in the Mac style, on the taskbar in the Windows style). Click stop to end it. `⇧⌘5` while recording also shows **Stop**.
 - The recording is saved as a QuickTime movie, such as “Screen Recording 2026-11-27 at 21.04.07.mov”, where pictures go, or on the Desktop when pictures go to the clipboard. It opens when you stop.
 - To record sound too, choose a microphone in **Options**.
+
+::::{only} html
+![The Dock while the screen is recorded: a red dot, the time and the stop button](../images/screenshot-recording-dark.png)
+::::
+
+::::{only} latex
+![The Dock while the screen is recorded: a red dot, the time and the stop button](../images/screenshot-recording-light.png)
+::::
 
 ## If something doesn't work
 
