@@ -1,10 +1,10 @@
-# The wikis, once these docs are live
+# The wikis
 
-A list for the cleanup. Nothing is changed in any wiki until the documentation is on www.nextbsd.org.
+What became of the wiki pages when this documentation went live on 2026-12-19. Removed pages are still in each wiki's git history.
 
 ## nextbsd/nextbsd: replaced by these docs
 
-Every page has a page here. Replace `Home` with a link to the documentation, and remove the rest.
+Done. `Home` points to the documentation, the other pages are removed, and links to them land on `Home`.
 
 | Wiki page | Page here |
 | --- | --- |
@@ -13,11 +13,9 @@ Every page has a page here. Replace `Home` with a link to the documentation, and
 | Running-FreeBSD-Applications, Running-Linux-Applications, serveradmin, and every other page | the same name in small letters |
 | Installing-Gershwin-Desktop | none: the website links to Gershwin |
 
-Links to the wiki from READMEs, the website, the release pages and the apps need to be changed at the same time.
-
 ## Other wikis: for developers
 
-These explain how parts were designed. They aren't user documentation and aren't part of these docs.
+These explain how parts were designed. They aren't user documentation and aren't part of these docs. Each `Home` links to the documentation. Nothing has been archived yet.
 
 | Wiki | Keep | Archive: plans and audits for finished work |
 | --- | --- | --- |
