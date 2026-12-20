@@ -8,7 +8,7 @@ This page covers how updates, rollbacks, Update.app, `pkg upgrade` and the start
 
 | Goes back with the version | Shared by every version |
 |---|---|
-| `/System`, `/usr`, `/bin`, `/sbin`, `/boot` (the kernel and its extensions), `/private/etc`, the package database, and everything packages install | `/Local`: accounts, network settings, home folders, apps installed for everyone<br>`/root`, `/private/tmp`, `/private/var/log`, `/private/var/tmp` |
+| `/System`, `/usr`, `/bin`, `/sbin`, `/boot` (the kernel and its extensions), `/private/etc`, the package database, and everything packages install | `/Local`: accounts, network settings, home folders, apps installed for everyone<br>`/root`, `/private/tmp`, `/private/var/log`, `/private/var/tmp`<br>Jails, in `/usr/local/jails`<br>FreeBSD applications, in `/compat/freebsd` |
 
 ::::{only} html
 ![The NextBSD pool after an update from 27.0.0-192 to 27.0.0-193. Each version has its own boot environment under NextBSD/ROOT, which rolls back with the system. /Local, /root, the logs, the temporary folders and jails are shared by both versions and do not roll back.](images/diagrams/zfs-pool-dark.png)

@@ -1,8 +1,8 @@
 # Project Repositories
 
 NextBSD is assembled from a chain of repositories. Each publishes a rolling
-`continuous` artifact that the next stage ingests, so a change to the kernel
-flows automatically through to a bootable image.
+`continuous` artifact that the next stage uses. The last two stages, the packages
+and the images, are started by hand when a set of changes is ready.
 
 This page is for people who want to contribute or understand the build. If you
 just want to *use* NextBSD, [Getting Started](getting-started.md) is the page you
@@ -11,11 +11,11 @@ want.
 ## The chain
 
 ```
-toolchain → nextbsd-freebsd-compat (base) ─┐
-                                           ├→ nextbsd-userland → nextbsd (image + ISO)
-            nextbsd-kernel → modules ──────┘                          │
-                                                                      ▼
-                                                                 nextbsd-pkg
+nextbsd-toolchain → nextbsd-freebsd-compat (base) ─┐
+                                                   ├→ nextbsd-userland ─┐
+                    nextbsd-kernel → extensions ───┘                    │
+                                                                        ├→ nextbsd-pkg → nextbsd
+                    GNUstep, theme and apps → nextbsd-desktop ──────────┘  (packages)    (images)
 ```
 
 ## What each repo owns
@@ -26,11 +26,19 @@ toolchain → nextbsd-freebsd-compat (base) ─┐
 | **[nextbsd-kernel](https://github.com/nextbsd/nextbsd-kernel)** | The kernel, as patches plus an overlay on FreeBSD. The FreeBSD tree is never forked in place. Kernel config lives in `config/NEXTBSD`. |
 | **[nextbsd-kernel-extensions](https://github.com/nextbsd/nextbsd-kernel-extensions)** | The FreeBSD drivers, filesystems and GEOM layers that ship as kexts instead of being compiled in: network and WLAN drivers, the `Wlan` family, AutoFS, `GeomEli` and the other GEOM layers. Built against the kernel SDK. |
 | **[nextbsd-kernel-extensions-graphics](https://github.com/nextbsd/nextbsd-kernel-extensions-graphics)** | Graphics kexts (drm-kmod), built against the kernel SDK. |
+| **[nextbsd-kernel-extensions-audio](https://github.com/nextbsd/nextbsd-kernel-extensions-audio)** | Audio kexts, including Intel SOF and SoundWire. |
 | **[nextbsd-kernel-extensions-nvidia](https://github.com/nextbsd/nextbsd-kernel-extensions-nvidia)** | The NVIDIA kexts and their userland bundle (amd64). |
 | **[nextbsd-userland](https://github.com/nextbsd/nextbsd-userland)** | The Darwin system layer — Mach, launchd, configd, CoreFoundation, IOKit and their daemons. Also the installer. |
 | **[nextbsd-freebsd-compat](https://github.com/nextbsd/nextbsd-freebsd-compat)** | The curated FreeBSD-source base userland, built from a srclist. |
 | **[nextbsd-pkg](https://github.com/nextbsd/nextbsd-pkg)** | Turns the above artifacts into `pkg(8)` packages and publishes a flat repo. |
-| **[nextbsd-overlays](https://github.com/nextbsd/nextbsd-overlays)** | Seed-once system config for images — `/etc`, loader fragments. |
+| **[nextbsd-desktop](https://github.com/nextbsd/nextbsd-desktop)** | Gathers the desktop: GNUstep, the theme, WindowServer and the apps. |
+| **[nextbsd-gnustep](https://github.com/nextbsd/nextbsd-gnustep)** | Builds GNUstep from the `libs-` and `tools-` repositories. |
+| **[nextbsd-theme](https://github.com/nextbsd/nextbsd-theme)** | The desktop's theme, icons and fonts. |
+| **[nextbsd-mesa](https://github.com/nextbsd/nextbsd-mesa)**, **[nextbsd-xlibs](https://github.com/nextbsd/nextbsd-xlibs)**, **[nextbsd-xlibre](https://github.com/nextbsd/nextbsd-xlibre)** | OpenGL and Vulkan, the X libraries, and the X server for X programs. |
+| The `apps-` repositories | One for each app: Workspace, Dock, WindowServer, Settings, Software, Server and the rest. |
+| **[nextbsd-contrib](https://github.com/nextbsd/nextbsd-contrib)** | Programs from other projects that are part of the base system, such as sudo and zsh. |
+| **[nextbsd-ci](https://github.com/nextbsd/nextbsd-ci)** | The boot and install tests every repository shares. |
+| **[nextbsd-overlays](https://github.com/nextbsd/nextbsd-overlays)** | System configuration: `/etc` and the loader's settings. The system's own files are packaged, so updates replace them; the rest is only added if it's missing. |
 | **[nextbsd-toolchain](https://github.com/nextbsd/nextbsd-toolchain)** | Cross-build toolchain containers for every NextBSD build (renamed from nextbsd-kernel-toolchain; the image is still `ghcr.io/nextbsd/nextbsd-kernel-toolchain`). |
 
 ## How the build actually runs

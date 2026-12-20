@@ -198,7 +198,7 @@ EOF
 
 ## Static IPv4
 
-There are three ways to set a static address:
+There are four ways to set a static address from the command line:
 
 | Method | Lasts | Router and DNS | Takes effect |
 |---|---|---|---|
@@ -207,7 +207,7 @@ There are three ways to set a static address:
 | `scutil --prefs` | Permanently | Yes | After `apply` |
 | Edit `preferences.plist` by hand | Permanently | Yes | After a reboot or a `PreferencesMonitor` restart |
 
-All three are root-only.
+All four need root.
 
 On the Desktop, you can also set a permanent address in [Network](apps/network.md):
 in **TCP/IP**, set **Configure IPv4** to **Manually**, then click **Apply**.

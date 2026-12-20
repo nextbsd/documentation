@@ -12,19 +12,17 @@ If you want to understand the build chain first,
 
 ## 1. Find something to work on
 
-Everything open lives on one board:
+New work is planned on the board for the next version:
 
-### **[→ The NextBSD Roadmap](https://github.com/orgs/nextbsd/projects/1)**
+### **[→ The NextBSD 28.0 Roadmap](https://github.com/orgs/nextbsd/projects/2)**
 
-<!-- SCREENSHOT: Roadmap view -->
-
-It opens on **Roadmap** — twelve epics, each with a progress bar over its own
+It opens on **Roadmap** — the epics, each with a progress bar over its own
 issues. Every open issue in every repo hangs off one of them as a sub-issue, so
 expanding an epic shows its actual work.
 
 | Tab | What it is for |
 |---|---|
-| **Roadmap** | The twelve epics. Start here to see what the project is actually doing. |
+| **Roadmap** | The epics. Start here to see what the project is actually doing. |
 | **Start here** | Issues marked `Ready` — understood well enough that someone else can pick them up. **This is the tab you want.** |
 | **Going stale** | Everything active, oldest first. Good for finding neglected work. |
 | **Icebox** | Researched but deliberately not scheduled. Not looking for volunteers. |
@@ -33,8 +31,8 @@ Two labels are worth knowing:
 
 - **`good first issue`** — small, self-contained, and no Mach or IOKit knowledge
   needed to start.
-- **`area:*`** — the twelve epics, mirrored onto the issues themselves so they
-  work in ordinary issue search. For example
+- **`area:*`** — the part of NextBSD an issue is about, so you can find it in
+  ordinary issue search. For example
   [`label:area:rpi5`](https://github.com/search?q=org%3Anextbsd+is%3Aissue+is%3Aopen+label%3Aarea%3Arpi5&type=issues).
 
 **Say something on the issue before you start.** Some tickets are `Ready` but
@@ -73,8 +71,6 @@ GitHub disables workflows on new forks. To run builds on your own fork before
 opening a PR, go to the **Actions** tab and accept the prompt:
 
 > *I understand my workflows, go ahead and enable them*
-
-<!-- SCREENSHOT: Actions enable prompt -->
 
 Then pick a workflow and use **Run workflow** — every build workflow in the org
 supports `workflow_dispatch`.

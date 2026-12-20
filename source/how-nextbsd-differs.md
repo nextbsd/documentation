@@ -34,10 +34,9 @@ its own package ABI, **`NextBSD:27:<arch>`**. `pkg` works, but NextBSD publishes
 only base packages: the `NextBSD-*` core OS and the optional base packages you
 install by name, such as `NextBSD-xlibre` and `NextBSD-toolchain`.
 
-FreeBSD's packages are built for `FreeBSD:15:<arch>` and **aren't supported**. The
-image doesn't configure FreeBSD's package repository. You can add it by hand, but
-nothing guarantees that FreeBSD packages keep working, and in future they may only
-run inside a jail or under `/compat/freebsd`. See
+FreeBSD's packages are built for `FreeBSD:15:<arch>`. Install them in a FreeBSD
+root of their own at `/compat/freebsd`, or in a jail, not into NextBSD itself. See
+[Running FreeBSD Applications](running-freebsd-applications.md) and
 [Installing Packages](installing-packages.md).
 
 ## What has not changed
