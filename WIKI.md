@@ -4,7 +4,7 @@ What became of the wiki pages when this documentation went live on 2026-12-19. R
 
 ## nextbsd/nextbsd: replaced by these docs
 
-Done. `Home` points to the documentation, the other pages are removed, and links to them land on `Home`.
+Done: all of these pages are removed.
 
 | Wiki page | Page here |
 | --- | --- |
@@ -15,7 +15,7 @@ Done. `Home` points to the documentation, the other pages are removed, and links
 
 ## Other wikis: for developers
 
-These explain how parts were designed. They aren't user documentation and aren't part of these docs. Each `Home` links to the documentation. Nothing has been archived yet.
+These explain how parts were designed. They aren't user documentation and aren't part of these docs. Nothing has been archived yet.
 
 | Wiki | Keep | Archive: plans and audits for finished work |
 | --- | --- | --- |
