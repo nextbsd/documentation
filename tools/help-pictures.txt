@@ -316,3 +316,45 @@ heading: Fonts, styles and formatting
 after: **Format › Font**: the Fonts panel
 picture: textedit-fonts
 alt: The Font Panel beside a document: the families, typefaces and sizes
+
+page: screenshot
+heading: The Screenshot toolbar
+after: A selection is a dashed rectangle
+picture: screenshot-selection
+alt: The Screenshot toolbar under the dimmed screen, with a selection over part of a window and its size in the middle
+
+page: screenshot
+heading: Taking a screenshot
+after: A thumbnail of it slides into
+picture: screenshot-thumbnail
+alt: The thumbnail of a new screenshot in the bottom right corner of the screen
+
+page: keyboard
+heading: Keyboard layouts
+after: To **add** a layout, click
+picture: keyboard-add-layout
+alt: Adding a layout: the list of layouts, narrowed by the search field, with the variants of the chosen one
+
+page: keyboard
+heading: Switching layouts
+after: puts the Input menu in the Dock
+picture: input-menu
+alt: The Dock's Input menu: two layouts, with a check mark beside the one in use
+
+page: desktop-basics
+heading: The Dock
+after: Choose the Dock's position and style
+picture: dock-preferences
+alt: Workspace's Preferences, the Dock tab: size, magnification, dots, and the status extras to show
+
+page: desktop-basics
+heading: The Dock
+after: Right-click an app's tile
+picture: dock-menu
+alt: The menu of an app's tile in the Dock: its window, Open At Login, Show In File Viewer and Quit
+
+page: desktop-basics
+heading: Keyboard shortcuts
+after: Show every window
+picture: window-overview
+alt: The window overview: every open window side by side, smaller, with one selected

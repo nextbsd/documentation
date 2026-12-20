@@ -20,6 +20,14 @@ With `⇧⌘4`, the screen dims and you drag across the part you want. Press `Sp
 
 A picture is saved on the Desktop, as a PNG file named with the date and time, such as “Screenshot 2026-11-27 at 21.04.07.png”. A thumbnail of it slides into the bottom right corner of the screen for a few seconds:
 
+::::{only} html
+![The thumbnail of a new screenshot in the bottom right corner of the screen](../images/screenshot-thumbnail-dark.png)
+::::
+
+::::{only} latex
+![The thumbnail of a new screenshot in the bottom right corner of the screen](../images/screenshot-thumbnail-light.png)
+::::
+
 - Click it to open the picture.
 - Drag it into a document or a folder to put the picture there.
 - Or let it go: the picture is already saved.
@@ -54,6 +62,14 @@ Press `⇧⌘5`, or open Screenshot, to show the toolbar over the dimmed screen.
 From the left: **×** closes it. Then choose what to take: the **screen**, a **window** or a **selection**, or **record** the screen or a selection. Click **Capture** (or **Record**), or press `Return`.
 
 A selection is a dashed rectangle with its size in the middle. Drag its handles to resize it, drag inside it to move it, or drag anywhere else to draw a new one.
+
+::::{only} html
+![The Screenshot toolbar under the dimmed screen, with a selection over part of a window and its size in the middle](../images/screenshot-selection-dark.png)
+::::
+
+::::{only} latex
+![The Screenshot toolbar under the dimmed screen, with a selection over part of a window and its size in the middle](../images/screenshot-selection-light.png)
+::::
 
 **Options**
 

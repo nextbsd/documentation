@@ -21,11 +21,27 @@ The **Input Sources** list shows your layouts, up to four. A check mark shows th
 - To **use** one, double-click it, or select it and click **Switch To**.
 - To **change the order**, drag a layout up or down.
 
+::::{only} html
+![Adding a layout: the list of layouts, narrowed by the search field, with the variants of the chosen one](../images/keyboard-add-layout-dark.png)
+::::
+
+::::{only} latex
+![Adding a layout: the list of layouts, narrowed by the search field, with the variants of the chosen one](../images/keyboard-add-layout-light.png)
+::::
+
 ## Switching layouts
 
 **Switch layouts with** picks the keys that go to the next layout in the list: **Control+Space**, **Command+Space**, **Option+Shift** or **Caps Lock**, or **None**.
 
 **Show Input menu in Dock** puts the Input menu in the Dock, where you can see and change the layout in use. It shows only when you have two layouts or more.
+
+::::{only} html
+![The Dock's Input menu: two layouts, with a check mark beside the one in use](../images/input-menu-dark.png)
+::::
+
+::::{only} latex
+![The Dock's Input menu: two layouts, with a check mark beside the one in use](../images/input-menu-light.png)
+::::
 
 :::{tip}
 When Caps Lock switches layouts, it no longer locks capitals, and the Caps Lock setting on the Keyboard tab can't be changed.

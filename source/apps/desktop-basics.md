@@ -93,6 +93,14 @@ The Dock holds the apps you keep there, the apps that are open, your minimized w
 
 Choose the Dock's position and style in **Workspace → Preferences… → Desktop**, and its size, magnification and dots in **Preferences → Dock**. **Status extras** there chooses which extras are shown. In the Mac style the extras are at the right of the menu bar.
 
+::::{only} html
+![Workspace's Preferences, the Dock tab: size, magnification, dots, and the status extras to show](../images/dock-preferences-dark.png)
+::::
+
+::::{only} latex
+![Workspace's Preferences, the Dock tab: size, magnification, dots, and the status extras to show](../images/dock-preferences-light.png)
+::::
+
 **Start**
 
 In the Windows style the Dock is a taskbar, and its first tile is **Start**. Start's search field finds apps, settings and files in your Desktop, Documents and Downloads folders; **All apps** lists every app, and the power button has Log Out, Restart and Shut Down.
@@ -113,6 +121,14 @@ In the Windows style the Dock is a taskbar, and its first tile is **Start**. Sta
 :::{tip}
 Right-click an app's tile for its windows, **Open At Login**, **Show In File Viewer** and **Quit**.
 :::
+
+::::{only} html
+![The menu of an app's tile in the Dock: its window, Open At Login, Show In File Viewer and Quit](../images/dock-menu-dark.png)
+::::
+
+::::{only} latex
+![The menu of an app's tile in the Dock: its window, Open At Login, Show In File Viewer and Quit](../images/dock-menu-light.png)
+::::
 
 ## File Viewer
 
@@ -251,6 +267,14 @@ Menu shortcuts use the Command key, `⌘`. On a PC keyboard that is the Start (W
 * - `⌘Q`
   - Quit the app
 :::
+
+::::{only} html
+![The window overview: every open window side by side, smaller, with one selected](../images/window-overview-dark.png)
+::::
+
+::::{only} latex
+![The window overview: every open window side by side, smaller, with one selected](../images/window-overview-light.png)
+::::
 
 :::{tip}
 In the window overview, choose a window with the arrow keys and `Return`; `Esc` closes it.
