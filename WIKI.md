@@ -4,7 +4,7 @@ What became of the wiki pages when this documentation went live on 2026-12-19. R
 
 ## nextbsd/nextbsd: replaced by these docs
 
-Done: all of these pages are removed.
+Done: all of these pages are removed. The wiki now holds only what doesn't belong in these docs, and its front page links here.
 
 | Wiki page | Page here |
 | --- | --- |
