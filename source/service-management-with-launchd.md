@@ -55,7 +55,7 @@ don't start and don't appear in `launchctl list` until something enables them:
 | `org.nextbsd.rpcbind.plist` | `rpcbind`, for NFS | `dspromote`; see [Directory Services](directory-services.md) |
 | `org.nextbsd.mountd.plist` | `mountd`, serving `/etc/exports` | `dspromote` |
 | `org.nextbsd.nfsd.plist` | `nfsd`, the NFS server | `dspromote` |
-| `org.nextbsd.ntpd.plist` | `ntpd`, time sync | you, with `launchctl load -w` |
+| `org.nextbsd.ntpd.plist` | `ntpd`, time sync | on from the start; turn it off in Date & Time, with `tzsetup`, or with `launchctl unload -w` |
 
 ## Everyday commands
 

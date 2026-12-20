@@ -9,7 +9,7 @@ and it is the supported way to drive WLAN.
 
 ## How `wland` finds your radio
 
-`wland` doesn't search for Wi-Fi hardware. It waits to be told about it,
+`wland` doesn't search for WLAN hardware. It waits to be told about it,
 the way `airportd` reacts to IO80211 family objects on macOS:
 
 1. At boot, kextd loads the 802.11 stack (`Wlan.kext`) and the driver kext for
@@ -32,8 +32,8 @@ To see which radios the system knows about:
 ioreg -l -c IO80211Controller
 ```
 
-So it doesn't matter whether launchd starts `wland` before or after the Wi-Fi
-kexts load. **With no Wi-Fi hardware, no `IO80211Controller` entry is ever
+So it doesn't matter whether launchd starts `wland` before or after the WLAN
+kexts load. **With no WLAN hardware, no `IO80211Controller` entry is ever
 published,** so `wland` sits in its run loop doing nothing: no polling, no CPU
 use, one line in its log. Plugging in a supported USB adapter later brings it
 up without restarting anything.

@@ -15,7 +15,7 @@ started by launchd do the work instead:
   `mDNSResponder` and `wland`.
 
 You do not need to configure anything on a typical network. A fresh system has a
-default network service for every wired and Wi-Fi interface, and each one uses
+default network service for every wired and WLAN interface, and each one uses
 DHCP and IPv6 autoconfiguration. This page is for checking what happened, and
 for the cases where that default is not what you want.
 
@@ -23,14 +23,14 @@ for the cases where that default is not what you want.
 
 | | Behaviour |
 |---|---|
-| **Network services** | The first boot creates a set named **Automatic** with a default service for each wired and Wi-Fi interface. See [Network services](#network-services). |
+| **Network services** | The first boot creates a set named **Automatic** with a default service for each wired and WLAN interface. See [Network services](#network-services). |
 | **IPv4** | DHCP on every service that has a link, all at once. Each interface keeps its own lease and renews it. If no server answers, the interface gets a link-local address and DHCP keeps trying. |
 | **IPv6** | SLAAC (stateless autoconfiguration) from Router Advertisements, plus DHCPv6 when the network asks for it. See [IPv6](#ipv6). |
 | **Default route** | When several services are up, one is elected **primary**. Its router becomes the default route. See [Choosing the primary service](#choosing-the-primary-service). |
 | **DNS** | `/etc/resolv.conf` is rewritten from the primary service's DNS configuration. Do not edit it by hand. See [DNS](#dns). |
 | **Link down / cable pulled** | The address, route and published state are removed. They come back when the link returns. |
 | **USB or hot-plugged NIC** | Gets a default service the first time it appears, and is configured at once. When it is removed, its state is cleaned up. |
-| **Wi-Fi** | DHCP waits until `wland` reports the port is authenticated. See [Wireless Networking](wireless-networking.md). |
+| **WLAN** | DHCP waits until `wland` reports the port is authenticated. See [Wireless Networking](wireless-networking.md). |
 
 ## Checking what you got
 
@@ -115,12 +115,12 @@ it was down.
 
 **The default set.** On the first boot, `PreferencesMonitor` creates a set named
 **Automatic**, makes it the current set, and adds a default service for each
-wired and Wi-Fi interface: `Ethernet`, `Ethernet 2` and so on, or `Wi-Fi`. A
+wired and WLAN interface: `Ethernet`, `Ethernet 2` and so on, or `WLAN`. A
 default service uses DHCP for IPv4 and `Automatic` for IPv6, and also has empty
 `DNS`, `Proxies` and `SMB` settings.
 
 **New interfaces.** An interface the machine has not seen before gets a default
-service as soon as it appears, with no prompt. This covers wired and Wi-Fi
+service as soon as it appears, with no prompt. This covers wired and WLAN
 interfaces only. Bond, Bridge and VLAN interfaces are configured by hand.
 
 **Deleted services stay deleted.**
@@ -147,16 +147,16 @@ becomes the default route and its DNS configuration goes into
 1. **`PrimaryRank`**: `First`, then unset, then `Last`. A service ranked
    `Never` is never primary.
 2. **`ServiceOrder`**, the set's list of service IDs, earliest first.
-3. Wired over Wi-Fi, for services `ServiceOrder` does not list.
+3. Wired over WLAN, for services `ServiceOrder` does not list.
 
 A link-local address stands aside: it is primary only when nothing else is
 bound, so a failed DHCP on one interface does not take the primary away from a
 healthy one. Changing the order or a rank re-elects without restarting any
 service.
 
-On a first boot, `ServiceOrder` has wired before Wi-Fi. An interface added
+On a first boot, `ServiceOrder` has wired before WLAN. An interface added
 later goes at the end of the list, so a wired NIC added afterwards ranks below
-Wi-Fi until you move it. In `scutil --net`, `set service order <n>` moves the
+WLAN until you move it. In `scutil --net`, `set service order <n>` moves the
 selected service and `set service rank Never` keeps it from being primary.
 `First` and `Last` are stored with the service. For example, with
 `scutil --prefs`:
@@ -501,7 +501,7 @@ Some notes on the file:
 - **More interfaces** need one service each in `NetworkServices` and one
   `__LINK__` entry each in the set. An interface that no service names is not
   configured.
-- **Wi-Fi** interfaces use `Type` `Ethernet` and `Hardware` `AirPort` in the
+- **WLAN** interfaces use `Type` `Ethernet` and `Hardware` `AirPort` in the
   `Interface` dictionary.
 
 To apply the file, reboot. To apply it without rebooting, restart
@@ -521,7 +521,7 @@ but not about edits to the file itself.
 To return to the default configuration, delete the `CurrentSet`,
 `NetworkServices` and `Sets` keys (or the whole file, if it holds nothing else)
 and restart `PreferencesMonitor` the same way. It creates the **Automatic** set
-again, with a default service for each wired and Wi-Fi interface.
+again, with a default service for each wired and WLAN interface.
 
 ### Turning IPv4 off on one interface
 
@@ -713,7 +713,7 @@ that an interface came, went or changed.
 | No IPv6 address | The service may have no `IPv6` dictionary. See [IPv6](#ipv6). |
 | No configuration at all on an interface | It may have no service in the current set, perhaps because its default service was deleted. See [Network services](#network-services). |
 | Wrong DNS servers | `/etc/resolv.conf` follows the **primary** interface. Check which one that is with `show State:/Network/Global/IPv4` in `scutil`. |
-| Wi-Fi associated but no address | See [Wireless Networking](wireless-networking.md). DHCP waits until the port is authenticated. |
+| WLAN associated but no address | See [Wireless Networking](wireless-networking.md). DHCP waits until the port is authenticated. |
 
 The daemon's log is **`/var/log/ipconfigd.stderr`**.
 

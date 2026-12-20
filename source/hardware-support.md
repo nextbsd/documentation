@@ -12,13 +12,29 @@ Raspberry Pi 5 family specifics (display resolution, `config.txt`) are on **[Ras
 
 ## What ships per architecture
 
-Both architectures package kexts, in `NextBSD-kernel-extensions`:
+Kexts come in four packages. The first two are part of every install; the
+NVIDIA and audio packages are amd64 only.
 
-| | amd64 | arm64 |
-|---|---|---|
-| **Kexts** | 17 | 7 |
-| **Graphics** | virtio-gpu, Bochs, VirtualBox, VMware SVGA, Intel, AMD, Radeon, NVIDIA | virtio-gpu, VMware SVGA |
-| **Network** | Intel wireless + Ethernet | — |
+| Package | amd64 | arm64 | Holds |
+|---|:--:|:--:|---|
+| `NextBSD-kernel-extensions` | 91 | 103 | Drivers built from FreeBSD's sources: Ethernet, WLAN, USB, HID, storage layers, the Bluetooth stack, sensors and board devices |
+| `NextBSD-kernel-extensions-graphics` | 14 | 14 | The DRM core, its helpers and the GPU drivers |
+| `NextBSD-kernel-extensions-nvidia` | 3 | — | NVIDIA's 595 driver, with its firmware and userland bundle |
+| `NextBSD-kernel-extensions-audio` | 1 | — | Intel SOF and SoundWire laptop audio |
+
+Each set also carries a codeless `System.kext` that describes the kernel itself.
+
+## Beyond FreeBSD
+
+Most drivers here are FreeBSD's own, repackaged as kexts. Four areas go further
+than the FreeBSD release NextBSD is derived from:
+
+| Hardware | What NextBSD adds |
+|---|---|
+| **Intel laptops with SoundWire audio** | `IntelSOFAudio.kext` drives the audio DSP (Sound Open Firmware) and the SoundWire bus behind it, so the speakers and microphones appear as an ordinary `/dev/dsp`. See [Audio](#audio). |
+| **Raspberry Pi 5, 500 and 500+** | Display and 3D (vc4 and V3D), Ethernet through the RP1, the onboard BCM43455 WLAN, and onboard Bluetooth. See [Raspberry Pi 5 family](#raspberry-pi-5-family). |
+| **Bluetooth LE devices and headsets** | LE keyboards, mice and trackpads, and the headset microphone over SCO/eSCO links, with controller firmware loaded automatically. See [Bluetooth](#bluetooth). |
+| **Virtual GPUs** | Real KMS drivers for Bochs, virtio-gpu, VirtualBox and VMware SVGA adapters, which `drm-kmod` does not ship. See [Virtual GPUs](#virtual-gpus). |
 
 ## Graphics (KMS)
 
@@ -76,14 +92,22 @@ On VirtualBox:
 
 ### Physical GPUs
 
-All amd64 only.
+On amd64:
 
 | Kext | Hardware |
 |---|---|
 | `IntelGraphics.kext` | Intel integrated (i915) |
 | `AMDGraphics.kext` | AMD (amdgpu) |
 | `RadeonGraphics.kext` | older AMD/ATI (radeon) |
-| `NVIDIAGraphics595.kext`, `NVIDIACore595.kext`, `NVIDIAModeset595.kext` | NVIDIA, 595 series |
+| `NVIDIAGraphics595.kext`, `NVIDIACore595.kext`, `NVIDIAModeset595.kext` | NVIDIA, 595 series (595.84), Turing and newer |
+
+On arm64, for the Raspberry Pi 5 family:
+
+| Kext | Hardware |
+|---|---|
+| `VideoCore6KMS.kext` | The display pipeline and HDMI outputs (vc4) |
+| `V3D.kext` | The VideoCore 3D accelerator (v3d) |
+| `BcmDVP.kext`, `BcmPM.kext`, `RpiFirmwareClocks.kext` | The clock, reset and power-domain providers those two need |
 
 ### Shared support kexts
 
@@ -98,6 +122,7 @@ These ship on **both** architectures.
 | `IOGraphics.kext` | The DRM core |
 | `IOGraphicsExtras.kext` | Simple-KMS, VRAM GEM and shadow-plane helpers |
 | `IOGraphicsShmem.kext` | shmem GEM plus fbdev-over-shmem |
+| `IOGraphicsDMA.kext` | The DMA GEM helpers |
 | `TTM.kext` | The TTM memory manager |
 | `DMABuf.kext` | Buffer sharing between drivers |
 | `LinuxVirtIO.kext` | The LinuxKPI virtio shim — FreeBSD's LinuxKPI has no virtio at all |
@@ -107,32 +132,129 @@ helper layer, not the driver.*
 
 ## Networking
 
-amd64 only.
+Network drivers are kexts, apart from `if_vtnet` (virtio-net) and the arm64
+board NICs, which stay in the kernel.
 
-| Kext | Hardware |
-|---|---|
-| `IntelWiFi.kext` | Intel wireless (iwlwifi) |
-| `IntelEthernet.kext` | Intel Ethernet (em / e1000) |
+### Ethernet
 
-Both have their IOKit matching tables generated directly from the driver source
-at build time — the PCI ID list the in-kernel matcher reads is derived from
-`drv.c` and `e1000_hw.h` rather than hand-maintained, so it cannot drift from
+| Kext | Hardware | amd64 | arm64 |
+|---|---|:--:|:--:|
+| `IntelEM.kext`, `Igc.kext` | Intel gigabit and 2.5 GbE (em, igc) | ✓ | ✓ |
+| `IntelIX.kext`, `IntelIXL.kext`, `IntelIXV.kext`, `Iavf.kext` | Intel 10/40 GbE and their virtual functions | ✓ | — |
+| `Ice.kext` | Intel E800 series | ✓ | ✓ |
+| `RealtekRE.kext` | Realtek PCIe Ethernet (Realtek's own driver, vendored) | ✓ | ✓ |
+| `BroadcomBGE.kext`, `Bnxt.kext` | Broadcom BCM57xx and NetXtreme-C/E | ✓ | ✓ |
+| `AtherosALC.kext` | Atheros / Killer AR81xx | ✓ | ✓ |
+| `IfVmx.kext`, `ENA.kext`, `Gve.kext` | VMware vmxnet3, Amazon ENA, Google gVNIC | ✓ | ✓ |
+| `ENIC.kext`, `Mana.kext` | Cisco VIC, Microsoft Azure MANA | ✓ | — |
+| `ENETC.kext` | NXP ENETC | — | ✓ |
+| `IfAxe.kext`, `IfAxge.kext`, `IfCdce.kext`, `IfCdceem.kext`, `IfUrndis.kext`, `IfIpheth.kext` | USB Ethernet (ASIX, CDC, RNDIS) and iPhone tethering | ✓ | ✓ |
+| `IfUre.kext`, `IfSmsc.kext`, `IfMuge.kext` | USB Ethernet (Realtek, SMSC, Microchip) | ✓ | — |
+
+### WLAN
+
+The net80211 stack is the `Wlan.kext` family kext. Each radio is published in
+the IORegistry as an `IO80211Controller` entry, which `wland` matches. See
+**[Wireless Networking](wireless-networking.md)**.
+
+| Kext | Hardware | amd64 | arm64 |
+|---|---|:--:|:--:|
+| `IntelIwlwifi.kext` | Intel wireless (iwlwifi), with its firmware | ✓ | — |
+| `Rtw88.kext`, `Rtw89.kext` | Realtek 802.11ac and 802.11ax | ✓ | ✓ |
+| `RtwnPci.kext`, `RtwnUsb.kext` | Realtek RTL8188E / 8192C / 8812A | ✓ | ✓ |
+| `Ath10k.kext` | Qualcomm Atheros 802.11ac | ✓ | ✓ |
+| `IfRun.kext`, `IfMtw.kext` | Ralink and MediaTek USB adapters | ✓ | ✓ |
+| `BroadcomFMAC.kext` | The Raspberry Pi 5 family's onboard BCM43455 on SDIO, with Raspberry Pi's firmware | — | ✓ |
+
+Every kext's IOKit matching table is generated from the driver's own metadata
+at build time, so the device list the in-kernel matcher reads cannot drift from
 the driver it binds.
 
 Beyond these, everything the FreeBSD-derived kernel supports natively still
 works; kexts are for drivers that are loadable rather than compiled in.
+
+## Audio
+
+HDA codecs and USB audio are handled by the FreeBSD-derived sound drivers.
+
+**Intel SOF with SoundWire codecs** is NextBSD's own work, amd64 only. On Intel
+laptops from Tiger Lake on, the speakers and microphones sit on a SoundWire bus
+behind the audio DSP instead of on an HDA codec, and the HDA driver finds the
+controller and no sound device. `IntelSOFAudio.kext` boots the DSP firmware,
+runs the SoundWire bus and drives the codecs, and the result is an ordinary
+`/dev/dsp`.
+
+| Machine | Hardware | State |
+|---|---|---|
+| Dell XPS 13 9320 (Alder Lake, `8086:51c8`) | Two Realtek RT1316 speaker amplifiers, a Realtek RT714 microphone codec | Speakers and microphones work |
+
+Other SoundWire machines (Tiger Lake, Raptor Lake), the mixer, HDMI audio
+through the DSP, and suspend and resume are not done yet.
 
 ## Bluetooth
 
 USB Bluetooth controllers are driven by `NgUbt.kext`, which IOKit matches like
 any other driver. Intel and Realtek controllers need firmware first;
 `bluetoothd` loads it for them from inside that kext, so there is nothing to
-install. Classic and LE keyboards and mice, and headphones (stereo playback,
-media keys and the microphone) are supported.
+install. The Raspberry Pi 5 family's onboard controller is on a UART instead:
+`bluetoothd` uploads Broadcom's firmware and speaks HCI to it over that line.
+
+Classic and LE keyboards, mice and trackpads, and headphones (stereo playback,
+media keys and the microphone) are supported. The LE connection handling and
+the SCO/eSCO links headsets use for the microphone are NextBSD's changes to the
+netgraph Bluetooth stack (`NgHCI`, `NgL2cap`, `NgBtsocket`). Each Bluetooth
+keyboard, mouse and trackpad becomes a HID device through
+`IOHIDUserDevice.kext`, so the same HID drivers attach as for USB.
 
 `bluetoothd` and `bluetooth(8)` are the only Bluetooth programs on the system,
 the same daemon-and-CLI split `wland` and `wlan(8)` use for wireless. See
 **[Bluetooth](bluetooth.md)** for pairing, audio and troubleshooting.
+
+## Cameras
+
+USB (UVC) webcams work through `camerad`, NextBSD's camera daemon: it matches
+cameras in the IORegistry, drives them over libusb and serves them to apps over
+Mach. Webcam, Video and the Browser use it.
+
+Built-in MIPI cameras on recent Intel laptops (Intel IPU6, as on the XPS 13
+9320) have no driver yet.
+
+## Input, storage and other devices
+
+Also shipped as kexts, and loaded when the device appears:
+
+| Kind | Kexts |
+|---|---|
+| Mice, media and system keys, trackpads | `Ums`, `Uhid`, `Hcons`, `Hsctrl`; Apple trackpads (`Wsp`, `Bcm5974`); USB multitouch (`Wmt`) |
+| Game controllers and security keys | `HIDGame`, `Ps4dshock`, `Xb360gp`, `U2f` |
+| USB serial and modems | `Ucom`, `Uftdi`, `Uplcom`, `Uslcom`, `Uchcom`, `Umodem`, `U3g` |
+| USB printers | `Ulpt` |
+| Card readers | `Rtsx` (Realtek PCI SD/MMC) |
+| Storage layers | `GeomEli`, `GeomMirror`, `GeomStripe`, `GeomConcat`, `GeomMultipath`; `AutoFS` |
+| Sensors and platform (amd64) | `AppleSMC`, `AmdTemp`, `AmdSMN`, `AmdSMU`, `PchTherm`, `ACPIWMI`, `Ichsmb`, `Intpm` |
+| Board devices (arm64) | I2C and SPI controllers, GPIO, real-time clocks, 1-Wire, PWM backlight and SAS controllers (`Mps`, `Mpr`, `Mpi3mr`) |
+| Virtual machines | `VirtioRandom`, `VirtioBalloon` (arm64), `VirtioConsole` (amd64), `Vmci` (amd64), `HvHID` |
+
+`kextstat` shows what loaded on your machine, and `ls /System/Library/Extensions`
+shows everything installed.
+
+## Raspberry Pi 5 family
+
+NextBSD runs on the Pi 5, Pi 500 and Pi 500+ (BCM2712) as a desktop machine:
+
+| Part | Driver |
+|---|---|
+| Display and 3D | `VideoCore6KMS.kext` and `V3D.kext`, at up to 4K |
+| Ethernet | The RP1's Ethernet, compiled into the Pi kernel |
+| WLAN | `BroadcomFMAC.kext` (BCM43455 on SDIO) |
+| Bluetooth | The onboard controller, over UART |
+| Storage | SD card, NVMe and USB |
+| USB | Through the RP1 |
+
+The drivers the Pi needs to reach its root disk are compiled into its own
+kernel (`NEXTBSD-RPI5`); the rest are kexts like everywhere else. The Pi image
+boots from an SD card or NVMe drive, not from a USB stick. See
+**[Raspberry Pi 5](raspberry-pi-5.md)**.
 
 ## How drivers load
 
@@ -144,9 +266,10 @@ it.
 
 The chain, from build to boot:
 
-1. Each kext carries **IOKitPersonalities** — the table of PCI device IDs it
-   claims. For the Intel drivers these are generated from the driver source at
-   build time rather than hand-written, so they cannot drift from the driver.
+1. Each kext carries **IOKitPersonalities** — the table of devices it claims:
+   PCI vendor, device and class, USB, ACPI `_HID`, device-tree names, HID usages,
+   virtio and VMBus. They are generated from the driver's own metadata at build
+   time rather than hand-written, so they cannot drift from the driver.
 2. `kextd(8)` starts from launchd and pushes those personalities into the
    **in-kernel IOKit catalogue**.
 3. On every push the kernel actively **rescans the live PCI tree** and requests
@@ -156,7 +279,7 @@ The chain, from build to boot:
 
 Step 3 matters more than it looks. An earlier design only re-checked devices
 that a `device_nomatch` event had queued at boot, which was unreliable on real
-chipsets — a laptop could boot with its Ethernet and Wi-Fi both present and
+chipsets — a laptop could boot with its Ethernet and WLAN both present and
 neither driver loaded, while qemu worked fine and CI stayed green. The present
 scan is authoritative: it looks at what is actually on the bus.
 
@@ -230,12 +353,17 @@ Worth knowing before you plan around any of this:
 - **The graphics kext series is explicitly experimental.** It builds and boot-tests
   in CI, and `BochsGraphics` is verified binding inside a booted VM, but it is
   young code under active development.
-- **arm64 gets virtual graphics, not much else.** It has the virtio-gpu stack
-  and the VMware SVGA driver; the Bochs and VBoxSVGA drivers and every
-  physical-GPU kext are amd64 only. That is the right shape for now — an arm64
-  NextBSD overwhelmingly runs under UTM, QEMU or VirtualBox.
-- **Coverage is narrow by BSD standards.** This is a young project — the driver
-  list above is the list, not a sample.
+- **arm64 physical graphics means the Raspberry Pi 5 family.** The Intel, AMD,
+  Radeon and NVIDIA kexts, and the Bochs and VBoxSVGA drivers, are amd64 only.
+  Other arm64 machines get the virtio-gpu and VMware SVGA drivers.
+- **SoundWire audio covers one machine**, the Dell XPS 13 9320, and does not
+  survive suspend yet.
+- **Built-in MIPI laptop cameras have no driver.** USB webcams work.
+- **`VMwareGraphics` is untested on VMware's own products**, and Hyper-V has no
+  video driver.
+- **A driver ships as a kext only if it can load by itself** on the hardware it
+  supports. FreeBSD drivers that cannot yet be matched are held back, so some
+  hardware FreeBSD supports has no kext here.
 - Kexts are built against the exact kernel config and source they will load into,
   so stock FreeBSD `kmod` packages will not load reliably.
 
@@ -243,4 +371,5 @@ Worth knowing before you plan around any of this:
 
 - **[Command Reference](command-reference.md)** — `kextstat`, `kextload`, `ioreg`
 - **[Filesystem Layout](filesystem-layout.md)** — why `/boot/kernel` is empty
-- **[Project Repositories](project-repositories.md)** — [nextbsd-kernel-extensions-graphics](https://github.com/nextbsd/nextbsd-kernel-extensions-graphics) and [nextbsd-kernel-extensions-nvidia](https://github.com/nextbsd/nextbsd-kernel-extensions-nvidia) build all of the above
+- **[Raspberry Pi 5](raspberry-pi-5.md)**, **[Wireless Networking](wireless-networking.md)** and **[Bluetooth](bluetooth.md)**
+- **[Project Repositories](project-repositories.md)** — [nextbsd-kernel-extensions](https://github.com/nextbsd/nextbsd-kernel-extensions), [nextbsd-kernel-extensions-graphics](https://github.com/nextbsd/nextbsd-kernel-extensions-graphics), [nextbsd-kernel-extensions-nvidia](https://github.com/nextbsd/nextbsd-kernel-extensions-nvidia) and [nextbsd-kernel-extensions-audio](https://github.com/nextbsd/nextbsd-kernel-extensions-audio) build all of the above

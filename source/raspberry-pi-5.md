@@ -8,7 +8,7 @@ On a 4K monitor the Pi drives the panel at its full 3840×2160 and draws the des
 
 ### Switch to 1920×1080 (and back)
 
-Use **Displays.app** (System Applications), or `wsctl` in Terminal as root:
+Use **Displays** (in the Preferences folder in `/System/Applications`), or `wsctl` in Terminal as root:
 
 ```sh
 # Which display is it, and what can it do?

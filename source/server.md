@@ -51,7 +51,7 @@ A jail is a separate **FreeBSD** system running on a NextBSD computer, with its 
 - **Create Jail asks only for a name.** It's refused if this computer already has that jail, or anything on the network already answers `name.local`.
 - **Each jail** has its own `/etc`, `/var`, `/root`, `/home`, `/tmp` and `/usr/local`. Its settings are ZFS properties on its dataset (`org.nextbsd.jail:*`); there's no `jail.conf`. It's bridged onto your network, gets its address from DHCP, and announces `name.local` with Bonjour. Inside it, `uname -s` says FreeBSD.
 - **Move or Clone** a jail to another computer with the button, or by dragging it onto the computer in the sidebar. A clone needs a new name and gets its own keys and address. Both computers' bases must be the same FreeBSD release.
-- **Wired Ethernet is required:** Wi-Fi can't be bridged.
+- **Wired Ethernet is required:** WLAN can't be bridged.
 
 The datasets are `<pool>/jails/base` and `<pool>/jails/containers/<name>`, mounted under `/usr/local/jails`. The `org.nextbsd.jails` launchd job starts jails at boot.
 

@@ -18,7 +18,7 @@ arrives. If you turn Bluetooth off, that choice is saved and applies to
 controllers that arrive later too, until you turn it back on.
 
 `bluetoothd` doesn't search for hardware. It waits to be told about it, the
-same way `wland` waits for Wi-Fi radios:
+same way `wland` waits for WLAN radios:
 
 1. When a USB Bluetooth controller is matched, its driver kext (`NgUbt.kext`)
    publishes an **`IOBluetoothHostController`** entry in the IOKit registry, and
@@ -331,7 +331,7 @@ A missing or corrupt file reads as empty; `bluetoothd` never fails to start
 because of it.
 
 > **Keys are stored in plaintext.** The keys file is root-owned and mode 0600,
-> but it is not a keychain — the same as Wi-Fi passphrases. It is a file of its
+> but it is not a keychain — the same as WLAN passphrases. It is a file of its
 > own so that a keychain can replace it later.
 
 ### Logs
@@ -457,7 +457,7 @@ Bluetooth is tracked in the
 
 ## See also
 
-- **[Wireless Networking](wireless-networking.md)** — the same daemon-and-CLI shape for Wi-Fi
+- **[Wireless Networking](wireless-networking.md)** — the same daemon-and-CLI shape for WLAN
 - **[Hardware Support](hardware-support.md)** — driver kexts and how they load
 - **[Service Management with launchd](service-management-with-launchd.md)** — `org.nextbsd.bluetoothd` and the other jobs
 - `bluetooth(8)`, `bluetoothd(8)`, `scutil(8)`, `ioreg(8)`, `virtual_oss(8)`

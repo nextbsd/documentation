@@ -98,4 +98,4 @@ Opening **NextBSD** (`/`) shows only NextBSD's own folders: **Local**, **Network
 
 ## Your Applications folder
 
-Every account's **Applications** folder (`~/Applications`) has **Software** and **Terminal** in it from the start. They're links to the apps in `/System/Applications`, so they work wherever your home is, on `/Local` or `/Network`. Workspace puts back either link if it's missing when you log in. Apps you install for yourself go in this folder too.
+Every account has an **Applications** folder (`~/Applications`), which starts empty. Apps you install for yourself go there. The apps that come with NextBSD, such as Software and Terminal, are in `/System/Applications` only, and the settings apps (Displays, Network, Sound and the rest) are in its **Preferences** folder.
