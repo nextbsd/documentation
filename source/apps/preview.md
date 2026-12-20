@@ -18,6 +18,14 @@ Open a picture from File Viewer, or with **File › Open**. The other pictures i
 
 **File › Get Info** shows the picture's size, format and colour, and, for a photo, when and with what camera it was taken. `⌘C` copies the picture.
 
+::::{only} html
+![Preview's Info panel for a picture: its size, format and colour](../images/preview-info-dark.png)
+::::
+
+::::{only} latex
+![Preview's Info panel for a picture: its size, format and colour](../images/preview-info-light.png)
+::::
+
 The **slideshow** `⇧⌘F` shows the folder's pictures full screen, one every few seconds. `←` and `→` go back and on, `Space` pauses, `Esc` ends it.
 
 **File › Print** `⌘P` prints the picture, or the PDF.
@@ -51,6 +59,14 @@ A PDF's pages are listed down the sidebar; click one to go to it. Pages stay sha
 
 To **search**, press `⌘F` or click the search field, and type. Every match is marked on the pages, and the status bar says how many there are. The arrows beside the field, or `⌘G` and `⇧⌘G`, go from one to the next.
 
+::::{only} html
+![A PDF in Preview with a word typed in the search field: the matches marked on the page and their number in the status bar](../images/preview-pdf-dark.png)
+::::
+
+::::{only} latex
+![A PDF in Preview with a word typed in the search field: the matches marked on the page and their number in the status bar](../images/preview-pdf-light.png)
+::::
+
 To **copy text**, drag across it, then press `⌘C`, or click it with the right button and choose **Copy**. **Search for** in the same menu looks for what you selected.
 
 **Rotate** turns the pages while you read; the PDF itself isn't changed. **File › Get Info** shows how many pages it has, their size, and its title, author and producer.
@@ -58,6 +74,14 @@ To **copy text**, drag across it, then press `⌘C`, or click it with the right 
 ## Saving a copy
 
 **File › Export** `⌘E` saves a copy as PNG, JPEG, TIFF or PDF, full size or half size. For JPEG, the **Quality** slider trades size for detail. The size the copy will be is shown before you save it.
+
+::::{only} html
+![Export: the copy's name, place, format, quality and size, with how large the file will be](../images/preview-export-dark.png)
+::::
+
+::::{only} latex
+![Export: the copy's name, place, format, quality and size, with how large the file will be](../images/preview-export-light.png)
+::::
 
 For a PDF, PNG, JPEG and TIFF save the page you are looking at as a picture; PDF saves the whole document.
 

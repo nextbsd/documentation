@@ -442,3 +442,21 @@ heading: Restarting after an update
 after: **Restart Now** asks you to confirm
 picture: update-restart
 alt: Restart required: the Later and Restart Now buttons
+
+page: preview
+heading: Looking at pictures
+after: **File › Get Info** shows the picture's size
+picture: preview-info
+alt: Preview's Info panel for a picture: its size, format and colour
+
+page: preview
+heading: Reading a PDF
+after: Every match is marked on the pages
+picture: preview-pdf
+alt: A PDF in Preview with a word typed in the search field: the matches marked on the page and their number in the status bar
+
+page: preview
+heading: Saving a copy
+after: saves a copy as PNG
+picture: preview-export
+alt: Export: the copy's name, place, format, quality and size, with how large the file will be
