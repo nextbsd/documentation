@@ -38,7 +38,7 @@ for the cases where that default is not what you want.
 | **DNS** | `/etc/resolv.conf` is rewritten from the primary service's DNS configuration. Do not edit it by hand. See [DNS](#dns). |
 | **Link down / cable pulled** | The address, route and published state are removed. They come back when the link returns. |
 | **USB or hot-plugged NIC** | Gets a default service the first time it appears, and is configured at once. When it is removed, its state is cleaned up. |
-| **WLAN** | DHCP waits until `wland` reports the port is authenticated. See [Wireless Networking](wireless-networking.md). |
+| **WLAN** | DHCP waits until `wland` reports the port is authenticated. See [WLAN Administration](wireless-networking.md). |
 
 ## Checking what you got
 
@@ -744,7 +744,7 @@ that an interface came, went or changed.
 | No IPv6 address | The service may have no `IPv6` dictionary. See [IPv6](#ipv6). |
 | No configuration at all on an interface | It may have no service in the current set, perhaps because its default service was deleted. See [Network services](#network-services). |
 | Wrong DNS servers | `/etc/resolv.conf` follows the **primary** interface. Check which one that is with `show State:/Network/Global/IPv4` in `scutil`. |
-| WLAN associated but no address | See [Wireless Networking](wireless-networking.md). DHCP waits until the port is authenticated. |
+| WLAN associated but no address | See [WLAN Administration](wireless-networking.md). DHCP waits until the port is authenticated. |
 
 The daemon's log is **`/var/log/ipconfigd.stderr`**.
 
@@ -761,6 +761,6 @@ The daemon's log is **`/var/log/ipconfigd.stderr`**.
 
 - **[Command Reference](command-reference.md)**: `ipconfig`, `scutil`
 - **[Setting the Hostname](setting-the-hostname.md)**: the other half of `preferences.plist`
-- **[Wireless Networking](wireless-networking.md)**: `wlan` and `wland`
+- **[WLAN Administration](wireless-networking.md)**: `wlan` and `wland`
 - **[Filesystem Layout](filesystem-layout.md)**: why the file is under `/Local/Library`
 - `scutil(8)`, `ipconfig(8)`, `configd(8)`

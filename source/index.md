@@ -20,25 +20,14 @@ documentation, and the same pages are available as a PDF.
 getting-nextbsd
 system-requirements
 getting-started
-apple-silicon-mac-utm-guide
 ```
 
 ```{toctree}
 :maxdepth: 1
-:caption: Installing
+:caption: Installing and updating
 
 installing-nextbsd
-raspberry-pi-5
-zfs
-```
-
-```{toctree}
-:maxdepth: 1
-:caption: Updating
-
 updates-and-boot-environments
-rewind
-installing-packages
 ```
 
 ```{toctree}
@@ -48,10 +37,25 @@ installing-packages
 apps/desktop-basics
 apps/workspace
 desktop-and-workspace
-wireless-networking
-bluetooth
-power-management
-boot-screen
+rewind
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Settings
+
+apps/bluetooth
+apps/date-and-time
+apps/displays
+apps/energy
+apps/keyboard
+apps/language-and-region
+apps/mouse
+apps/network
+apps/printers
+apps/sound
+apps/trackpad
+apps/users-and-login
 ```
 
 ```{toctree}
@@ -77,27 +81,11 @@ running-freebsd-applications
 
 ```{toctree}
 :maxdepth: 1
-:caption: Settings
-
-apps/bluetooth
-apps/date-and-time
-apps/displays
-apps/energy
-apps/keyboard
-apps/language-and-region
-apps/mouse
-apps/network
-apps/printers
-apps/sound
-apps/trackpad
-apps/users-and-login
-```
-
-```{toctree}
-:maxdepth: 1
-:caption: Hardware
+:caption: Hardware guides
 
 hardware-support
+apple-silicon-mac-utm-guide
+raspberry-pi-5
 ```
 
 ```{toctree}
@@ -109,10 +97,16 @@ serveradmin
 user-management
 directory-services
 network-configuration
+wireless-networking
+bluetooth
 setting-the-hostname
 advertising-services-with-bonjour
+power-management
+zfs
 disks-and-removable-media
+installing-packages
 service-management-with-launchd
+boot-screen
 memory-swap-and-crash-dumps
 filesystem-layout
 command-reference

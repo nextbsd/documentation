@@ -1,4 +1,8 @@
-# Bluetooth
+# Bluetooth Administration
+
+:::{tip}
+To pair a keyboard, mouse or headphones in a window, see [Bluetooth](apps/bluetooth.md) in Settings. This page is about how it works and the command line.
+:::
 
 Bluetooth on NextBSD is owned by **`bluetoothd(8)`**, a daemon launchd starts at
 boot. You drive it with **`bluetooth(8)`**, and you do not run `bluetoothd` by
@@ -491,7 +495,7 @@ Bluetooth is tracked in the
 
 ## See also
 
-- **[Wireless Networking](wireless-networking.md)** — the same daemon-and-CLI shape for WLAN
+- **[WLAN Administration](wireless-networking.md)** — the same daemon-and-CLI shape for WLAN
 - **[Hardware Support](hardware-support.md)** — driver kexts and how they load
 - **[Service Management with launchd](service-management-with-launchd.md)** — `org.nextbsd.bluetoothd` and the other jobs
 - `bluetooth(8)`, `bluetoothd(8)`, `scutil(8)`, `ioreg(8)`, `virtual_oss(8)`

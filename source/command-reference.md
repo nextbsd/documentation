@@ -169,7 +169,7 @@ pmset -g assertions            # who is keeping the machine awake
 sudo pmset sleepnow            # sleep now
 ```
 
-See **[Power Management](power-management.md)** for settings, schedules and the
+See **[Power Administration](power-management.md)** for settings, schedules and the
 power button.
 
 ### `dns-sd(1)` — Bonjour / DNS-SD
@@ -205,7 +205,7 @@ first interface `wland` owns. Omit the passphrase for an open network.
 If `wlan status` reports `associated` rather than `connected`, you have no IP
 **on purpose** — the port is not keyed yet and `ipconfigd` deliberately holds
 DHCP until the 4-way handshake finishes. See
-**[Wireless Networking](wireless-networking.md)** for that distinction and for
+**[WLAN Administration](wireless-networking.md)** for that distinction and for
 troubleshooting.
 
 ### `bluetooth(8)` — Bluetooth
@@ -223,7 +223,7 @@ bluetooth power off                  # and remember it
 ```
 
 Paired devices reconnect on their own, before login. See
-**[Bluetooth](bluetooth.md)** for pairing prompts, headphones and troubleshooting.
+**[Bluetooth Administration](bluetooth.md)** for pairing prompts, headphones and troubleshooting.
 
 ---
 

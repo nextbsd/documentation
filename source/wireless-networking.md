@@ -1,4 +1,8 @@
-# Wireless Networking
+# WLAN Administration
+
+:::{tip}
+To join a network in a window, see [Network](apps/network.md) in Settings. This page is about how it works and the command line.
+:::
 
 Wireless on NextBSD is owned by **`wland(8)`**, a daemon launchd starts at boot.
 You drive it with **`wlan(8)`**, and you do not run `wland` by hand.

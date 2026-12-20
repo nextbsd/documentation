@@ -41,7 +41,7 @@ Put your own services in `/Local/Library/LaunchDaemons/`. See
 | `com.apple.DiskArbitration.plist` | `diskarbitrationd` — mounts disks and removable media on `/Volumes`. See [Disks and Removable Media](disks-and-removable-media.md) |
 | `com.openssh.sshd.plist` | OpenSSH server |
 | `org.nextbsd.wland.plist` | Wireless daemon |
-| `org.nextbsd.bluetoothd.plist` | `bluetoothd` — Bluetooth. See [Bluetooth](bluetooth.md) |
+| `org.nextbsd.bluetoothd.plist` | `bluetoothd` — Bluetooth. See [Bluetooth Administration](bluetooth.md) |
 | `org.nextbsd.getty.plist` | The login prompt: on the serial console if the system booted with one, otherwise on `ttyv0` |
 
 These also ship, but are **disabled** (`Disabled` is true in the plist), so they

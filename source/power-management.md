@@ -1,4 +1,8 @@
-# Power Management
+# Power Administration
+
+:::{tip}
+To set when the display turns off and the computer sleeps, or to see the battery, use [Energy](apps/energy.md) in Settings. This page is about how it works and the command line.
+:::
 
 Power management on NextBSD works the way it does on a Mac. Two pieces do the
 work. The kernel's **`IOPMrootDomain`** runs every sleep and wake. **`powerd`**
@@ -434,8 +438,8 @@ The times of the last sleep and wake are `sysctl kern.sleeptime kern.waketime`.
   nothing goes idle.
 - **After `pmset displaysleepnow`, the display wakes only on input that comes
   after 30 seconds with none.** Input sooner than that doesn't wake it.
-- **No battery health.** There is no condition, calibration or adapter wattage
-  report.
+- **No battery calibration or adapter wattage report.** Energy shows the
+  battery's condition and maximum capacity.
 - **No display dimming or brightness control.**
 
 Power management is tracked in the

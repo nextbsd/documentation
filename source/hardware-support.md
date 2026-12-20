@@ -155,7 +155,7 @@ board NICs, which stay in the kernel.
 
 The net80211 stack is the `Wlan.kext` family kext. Each radio is published in
 the IORegistry as an `IO80211Controller` entry, which `wland` matches. See
-**[Wireless Networking](wireless-networking.md)**.
+**[WLAN Administration](wireless-networking.md)**.
 
 | Kext | Hardware | amd64 | arm64 |
 |---|---|:--:|:--:|
@@ -208,7 +208,7 @@ keyboard, mouse and trackpad becomes a HID device through
 
 `bluetoothd` and `bluetooth(8)` are the only Bluetooth programs on the system,
 the same daemon-and-CLI split `wland` and `wlan(8)` use for wireless. See
-**[Bluetooth](bluetooth.md)** for pairing, audio and troubleshooting.
+**[Bluetooth Administration](bluetooth.md)** for pairing, audio and troubleshooting.
 
 ## Cameras
 
@@ -379,5 +379,5 @@ Worth knowing before you plan around any of this:
 
 - **[Command Reference](command-reference.md)** — `kextstat`, `kextload`, `ioreg`
 - **[Filesystem Layout](filesystem-layout.md)** — why `/boot/kernel` is empty
-- **[Raspberry Pi 5](raspberry-pi-5.md)**, **[Wireless Networking](wireless-networking.md)** and **[Bluetooth](bluetooth.md)**
+- **[Raspberry Pi 5](raspberry-pi-5.md)**, **[WLAN Administration](wireless-networking.md)** and **[Bluetooth Administration](bluetooth.md)**
 - **[Project Repositories](project-repositories.md)** — [nextbsd-kernel-extensions](https://github.com/nextbsd/nextbsd-kernel-extensions), [nextbsd-kernel-extensions-graphics](https://github.com/nextbsd/nextbsd-kernel-extensions-graphics), [nextbsd-kernel-extensions-nvidia](https://github.com/nextbsd/nextbsd-kernel-extensions-nvidia) and [nextbsd-kernel-extensions-audio](https://github.com/nextbsd/nextbsd-kernel-extensions-audio) build all of the above

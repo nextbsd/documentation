@@ -4,6 +4,7 @@ The fastest way to see NextBSD is to boot an image in a virtual machine. Nothing
 is installed, and you can throw it away afterwards.
 
 - **On an Apple silicon Mac**, follow [Apple Silicon Mac (UTM)](apple-silicon-mac-utm-guide.md).
+- **On a Raspberry Pi 5 or 500**, follow [Raspberry Pi 5](raspberry-pi-5.md).
 - **On a real computer**, write the image to a USB stick or card first: [Getting NextBSD](getting-nextbsd.md).
 
 ## 1. Download an image
@@ -14,7 +15,7 @@ Get the `.iso` for your processor from [Getting NextBSD](getting-nextbsd.md#whic
 
 ### VirtualBox, VMware and others
 
-Create a 64-bit virtual machine with UEFI, 4 GB of memory, a 32 GB disk and the `.iso` as its CD. In VirtualBox, choose an Intel network card: the virtio one doesn't work yet.
+Create a 64-bit virtual machine with UEFI, 4 GB of memory, a 32 GB disk and the `.iso` as its CD. In VirtualBox, keep the default display adapter (VMSVGA); see [Virtual GPUs](hardware-support.md#virtual-gpus).
 
 ### amd64 under QEMU
 
