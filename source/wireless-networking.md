@@ -40,6 +40,32 @@ up without restarting anything.
 
 ## Joining a network
 
+### On the Desktop
+
+Open **Network** in the Preferences folder, choose **WLAN** at the left, then choose a network from **Network Name**. A lock means it asks for a password.
+
+::::{only} html
+![The Network window with WLAN selected and the Network Name list open: Home, Home Guest, Office, Library and Cafe, each with its signal, and a lock beside the secured ones](images/wlan-network-dark.png)
+::::
+
+::::{only} latex
+![The Network window with WLAN selected and the Network Name list open: Home, Home Guest, Office, Library and Cafe, each with its signal, and a lock beside the secured ones](images/wlan-network-light.png)
+::::
+
+The WLAN item in the Dock has the same networks in its menu:
+
+::::{only} html
+![The menu of the Dock's WLAN item: Disconnect from Home, the networks nearby with Home ticked, Scan Again and Open Network Settings](images/wlan-dock-dark.png)
+::::
+
+::::{only} latex
+![The menu of the Dock's WLAN item: Disconnect from Home, the networks nearby with Home ticked, Scan Again and Open Network Settings](images/wlan-dock-light.png)
+::::
+
+[Network](apps/network.md) covers the rest of the window. The Dock's menu doesn't join WPA-Enterprise (802.1X) networks; for those, see [WPA-Enterprise](#wpa-enterprise-8021x).
+
+### In Terminal or on the Server
+
 ```sh
 wlan scan
 wlan connect <ssid> <passphrase>
