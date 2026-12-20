@@ -36,6 +36,10 @@ latex_documents = [
 latex_elements = {
     "papersize": "a4paper",
     "pointsize": "10pt",
+    # Read on a screen, so a chapter starts on the next page, left or right.
+    "extraclassoptions": "openany,oneside",
+    # Sphinx would name the contents after the first group on the front page.
+    "tableofcontents": r"\renewcommand{\contentsname}{Contents}\sphinxtableofcontents",
     # The PDF's bold font has no Command key symbol; use the regular one.
     "preamble": r"""
 \usepackage{newunicodechar}
