@@ -285,6 +285,11 @@ See **[Setting the Hostname](setting-the-hostname.md)** for `HostName` and
 A keyboard-driven text-mode installer. Run it as root from a booted image to lay
 NextBSD onto a disk — see **[Installing NextBSD](installing-nextbsd.md)**.
 
+### `tzsetup`
+
+Sets the time zone from a list of regions and cities. Run it as root — see
+**[Setting the time zone on the Server](installing-nextbsd.md#setting-the-time-zone-on-the-server)**.
+
 ### `diskarbitrationd(8)`
 
 Darwin's disk-arbitration daemon, started by launchd. It hears about disks from

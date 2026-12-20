@@ -26,19 +26,23 @@ When it says **NextBSD is installed**, click **Shut Down**, remove the USB stick
 sudo nextbsd-installer
 ```
 
-It is driven from the keyboard: arrow keys to move, Enter to confirm. It steps through
-five screens:
+It is driven from the keyboard, and the keys each screen uses are listed along the bottom. There are four screens:
 
-| Screen | What it asks |
+| Screen | What it does |
 |---|---|
-| **Mode** | How to install. Press Enter for the default. |
-| **Disk** | Which disk to install to. Pick it, press Enter. |
-| **Account** | Root password and hostname. |
-| **Install** | Progress. Partitioning, the ZFS pool and datasets, the file copy, boot code. |
-| **Finish** | Reboot or shut down. |
+| **Install Mode** | Press Enter for **Install**. **Shell** goes back to the prompt. |
+| **Select Install Disk** | Choose the disk with the arrow keys. **Enter erases that disk and starts installing at once**; Esc goes back. |
+| **Installing NextBSD** | Progress. Partitioning, the ZFS pool and datasets, the file copy, boot code. |
+| **Installation Complete** | Reboot or shut down. |
 
-On the Finish screen, use the arrow keys to choose **Shut Down**, then eject the
-install media before powering back on — otherwise you boot the installer again.
+![The text installer, Select Install Disk: one 40 GB disk, vtbd0, is selected, and a line says Enter erases the disk and installs NextBSD onto it](images/server-installer-disk.png)
+
+![The text installer, Installing NextBSD: copying the system, 33% done](images/server-installer-progress.png)
+
+On the last screen, press Tab to choose **Shut Down**, then Enter. Remove the
+install media before you turn the computer on again; otherwise it starts from the media.
+
+It doesn't ask for a hostname, an account or a time zone. Set those afterwards; see [After installing](#after-installing).
 
 ## How it works
 
@@ -67,6 +71,9 @@ binary itself.
 ## After installing
 
 The Desktop opens, or the console logs you in, as `admin`, as on the live image.
+
+![The Server's console after its first start from the disk: Welcome to NextBSD!, the version and storage, and the admin prompt](images/server-first-start.png)
+
 Over SSH, if your network reaches the computer:
 
 ```sh
@@ -75,10 +82,24 @@ ssh admin@<hostname>
 
 Use `sudo` from there for anything that needs root.
 
-Substitute the hostname you set during install. If you have forgotten it, run
-`hostname` at the console.
+To see the hostname, run `hostname` at the console. To change it, see
+[Setting the Hostname](setting-the-hostname.md).
 
-Then:
+### Setting the time zone on the Server
+
+```sh
+sudo tzsetup
+```
+
+Choose a region, then a city in your time zone, and press Enter to apply it. Esc
+goes back a step. The clock itself is set from the network. On the Desktop, use
+[Date & Time](apps/date-and-time.md) instead.
+
+![tzsetup, the first step: a list of regions, with Europe selected](images/tzsetup-region.png)
+
+![tzsetup, the second step: the cities in Europe, each with its country](images/tzsetup-city.png)
+
+### What to do next
 
 - **[Updates and Boot Environments](updates-and-boot-environments.md)** — keep it up to date, and go back if an update goes wrong
 - **[Software](apps/software.md)** — find and install apps
