@@ -15,8 +15,8 @@ You can turn a Server into a Desktop later with `pkg install NextBSD-desktop`.
 
 ## Which file to download
 
-- [**Desktop images**](https://github.com/nextbsd/nextbsd/releases/tag/continuous-desktop)
-- [**Server images**](https://github.com/nextbsd/nextbsd/releases/tag/continuous-server)
+- [**Desktop images**](https://github.com/nextbsd/nextbsd/releases/tag/beta-desktop)
+- [**Server images**](https://github.com/nextbsd/nextbsd/releases/tag/beta-server)
 
 | Your computer | File |
 |---|---|
@@ -24,9 +24,18 @@ You can turn a Server into a Desktop later with `pkg install NextBSD-desktop`.
 | Virtual machine on an Apple silicon Mac or another 64-bit ARM computer | `NextBSD-Desktop-arm64-….iso` |
 | Raspberry Pi 5, 500 or 500+ | `NextBSD-Desktop-rpi5-….img.zip` |
 
-The Server files have `Server` in place of `Desktop`. The numbers at the end are the version and the build, for example `27.0.0-277`.
+The Server files have `Server` in place of `Desktop`. The numbers at the end are the version and the build, for example `27.0.0-290`.
 
 Check [System Requirements](system-requirements.md) if you aren't sure your computer is supported.
+
+## Public Beta or Continuous
+
+The images above are the **Public Beta**: tested builds, updated now and then. NextBSD also has **Continuous** builds, made as changes land. They're newer, and they may break.
+
+- [Continuous Desktop images](https://github.com/nextbsd/nextbsd/releases/tag/continuous-desktop)
+- [Continuous Server images](https://github.com/nextbsd/nextbsd/releases/tag/continuous-server)
+
+A computer keeps getting updates from the channel it was installed from. You can switch later: see [Channels](updates-and-boot-environments.md#channels).
 
 ## Check the download
 

@@ -90,6 +90,31 @@ NextBSD 27.0.0-193 is installed. Restart to start it.
 
 Update.app and `pkg upgrade` use the same engine, so they behave the same way. pkg's prompt, progress and package scripts run inside the new boot environment (`pkg -r <clone> upgrade`). Answering no, ^C, or a failure removes it again. To upgrade in place anyway, set `NEXTBSD_PKG_IN_PLACE=1`.
 
+## Channels
+
+A computer gets its updates from one channel:
+
+| Channel | What it is |
+|---|---|
+| **Beta** | The Public Beta: tested builds, updated now and then. |
+| **Continuous** | Every build, as changes land. Newer, and it may break. |
+
+A channel is listed once it has been published for your computer's architecture. NextBSD 27.0 has Beta and Continuous.
+
+To switch, choose the channel in Update.app, then check for updates and install as usual. On a server, or from Terminal:
+
+```sh
+serveradmin update channel        # the channels, and this computer's
+serveradmin update channel beta   # switch
+serveradmin update check
+serveradmin update install
+serveradmin update restart
+```
+
+Switching installs the other channel's build into a new boot environment, like any update. If that build is **earlier** than the one you're running, it's installed anyway. The version you left stays in Startup Manager, so you can go back to it.
+
+The choice is the link `/private/etc/pkg/NextBSD.conf`, pointing at one of the files in `/private/etc/pkg/channels/`. Updates never change it.
+
 ## What happens to your settings files
 
 **An update replaces the system's own files. It adds any other settings file only if it's missing, and never changes one that's there.**

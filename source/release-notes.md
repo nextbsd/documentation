@@ -23,6 +23,7 @@ Work on it began on 11 May 2026. After just over seven months, about 4,400 commi
 
 - Installs on ZFS. Each update goes in its own boot environment, so you can restart into an earlier version. See [Updates and Boot Environments](updates-and-boot-environments.md).
 - [Rewind](rewind.md), to get back earlier versions of your files.
+- Two update channels, the **Public Beta** and **Continuous**. A computer follows the one it was installed from, and you can switch in Update.app or with `serveradmin update channel`. See [Channels](updates-and-boot-environments.md#channels).
 
 **For administrators**
 
