@@ -22,9 +22,12 @@ NextBSD's own configuration lives in `/private/etc`, like the rest of the system
 configuration. NextBSD publishes only base packages (the core OS and the optional
 base packages below), and doesn't configure any other repository.
 
-The NextBSD repository points at the continuous release for the machine's
-architecture (`continuous-${MACHINE}`), so it tracks whatever was published most
-recently.
+`NextBSD.conf` is a link to one of the files in `/private/etc/pkg/channels/`:
+`continuous.conf`, `beta.conf` or `release.conf`, each pointing at that channel's
+packages for the machine's architecture. The link is the channel the computer
+follows, the one it was installed from unless you switched (see
+[Channels](updates-and-boot-environments.md#channels)). Updates replace the files in
+`channels/`, and never touch the link.
 
 ### How pkg works on NextBSD
 
@@ -122,8 +125,10 @@ pkg autoremove                    # drop orphaned dependencies
 
 ## Keeping a system current
 
-27.0 is a beta. `pkg upgrade` follows the **Continuous** channel: the latest packages,
-published as they are built.
+27.0 is a beta. `pkg upgrade` follows the computer's channel: the **Public Beta**
+if you installed from the Public Beta images, or **Continuous**, the latest packages,
+published as they are built. `serveradmin update channel` shows which one, and
+[Channels](updates-and-boot-environments.md#channels) explains how to switch.
 
 Check what you are running:
 
