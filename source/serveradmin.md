@@ -150,11 +150,11 @@ Every jail on a computer shares one FreeBSD base system. Set it up once, before 
 
 | Command | What it does |
 |---|---|
-| `jailbase status` | Shows the base system's version, and whether jails start with the computer |
+| `jailbase status` | Shows the base system's version, whether jails start with the computer, and, after an upgrade, the version Go Back returns to |
 | `jailbase check` | Looks for a newer version |
 | `jailbase setup` | Downloads and installs it, and turns on starting jails with the computer |
-| `jailbase upgrade` | Upgrades it for every jail. Running jails restart once |
-| `jailbase revert` | Goes back to the version before the last upgrade. Running jails restart once |
+| `jailbase upgrade` | Upgrades it for every jail, after a snapshot it can go back to. Running jails restart once |
+| `jailbase revert` | Goes back to the version before the last upgrade, then removes the snapshot, so there's nothing more to go back to until the next upgrade. Running jails restart once |
 | `jailbase remove` | Removes it, once every jail is deleted |
 
 ## jail

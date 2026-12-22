@@ -81,7 +81,7 @@ Users, Updates and Storage on one computer:
 
 A jail is a separate **FreeBSD** system running on a NextBSD computer, with its own name on your network. Install nginx in a jail named `nginx`, and http://nginx.local works from any computer on the network.
 
-- **One base system per computer.** It's FreeBSD's pkgbase set `FreeBSD-set-base-jail` at the release NextBSD is built from (15.1 for 27.0), and every jail shares it read-only. **Set Up Base System** installs it; **Upgrade** upgrades every jail at once, and **Go Back** returns to the version before.
+- **One base system per computer.** It's FreeBSD's pkgbase set `FreeBSD-set-base-jail` at the release NextBSD is built from (15.1 for 27.0), and every jail shares it read-only. **Set Up Base System** installs it; **Upgrade** upgrades every jail at once, and **Go Back** returns to the version before. Go Back appears after an upgrade, or after one that stopped partway, and names the version it returns to; once you've gone back it disappears until the next upgrade.
 - **Create Jail asks only for a name.** It's refused if this computer already has that jail, or anything on the network already answers `name.local`.
 - **Each jail** has its own `/etc`, `/var`, `/root`, `/home`, `/tmp` and `/usr/local`. Its settings are ZFS properties on its dataset (`org.nextbsd.jail:*`); there's no `jail.conf`. It's bridged onto your network, gets its address from DHCP, and announces `name.local` with Bonjour. Inside it, `uname -s` says FreeBSD.
 - **Move or Clone** a jail to another computer with the button, or by dragging it onto the computer in the sidebar. A clone needs a new name and gets its own keys and address. Both computers' bases must be the same FreeBSD release.
