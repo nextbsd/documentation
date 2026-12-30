@@ -1,0 +1,147 @@
+--- pci_fbuf.c
++++ pci_fbuf.c
+@@ -120 +120,137 @@
++/* Additional Bochs DISPI MMIO adapter for NextBSD's DRM driver.
++ * The second half of VM_FRAMEBUFFER is guest VRAM. Copy its active
++ * scanout into the first half for the existing bhyve RFB console. */
++static uint16_t dispi[11] = { [0] = 0xb0c5, [10] = FB_SIZE / 65536 };
++static uint64_t vram_addr;
++
++static void
++scanout(struct pci_fbuf_softc *sc)
++{
++	size_t w = dispi[1], h = dispi[2], pitch = dispi[6];
++	size_t offset = dispi[9] * pitch + dispi[8];
++	uint32_t *dst = (uint32_t *)sc->fb_base;
++	uint32_t *src = dst + FB_SIZE / 4;
++
++	if (!(dispi[4] & 1) || dispi[3] != 32 ||
++	    w < COLS_MIN || h < ROWS_MIN || w > GC_COLS_MAX ||
++	    h > GC_ROWS_MAX || pitch < w ||
++	    offset + (h - 1) * pitch + w > FB_SIZE / 4)
++		return;
++	sc->memregs.width = w;
++	sc->memregs.height = h;
++	for (size_t y = 0; y < h; y++)
++		memcpy(dst + y * w, src + offset + y * pitch, w * 4);
++}
++
++/* BAR 2 starts with a digital monitor's EDID. Give the guest the
++ * requested fbuf size as its preferred mode, including after installation. */
++static uint8_t panel_edid[128] = {
++	0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00,
++	0x38, 0x53, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x01, 0x24, 0x01, 0x04, 0x80, 0x00, 0x00, 0x78,
++	0x06, 0xee, 0x91, 0xa3, 0x54, 0x4c, 0x99, 0x26,
++	0x0f, 0x50, 0x54, 0x21, 0x08, 0x00,
++	[72 + 3] = 0xfc, [72 + 5] = 'N', 'e', 'x', 't', 'B', 'S', 'D',
++	' ', 'L', 'C', 'D', '\n', ' ',
++	[90 + 3] = 0x10, [108 + 3] = 0x10
++};
++
++static void
++panel_mode(unsigned w, unsigned h)
++{
++	uint8_t *d = panel_edid + 54;
++	/* About 60 Hz with 160 pixels and at least 460 us of blanking. */
++	unsigned blank = (h * 29 + 999) / 1000;
++	unsigned clock = ((w + 160) * (h + blank) * 60 + 5000) / 10000;
++
++	memset(panel_edid + 38, 1, 16); /* No standard timings. */
++	d[0] = clock;
++	d[1] = clock >> 8;
++	d[2] = w;
++	d[3] = 160;
++	d[4] = (w >> 8) << 4;
++	d[5] = h;
++	d[6] = blank;
++	d[7] = (h >> 8) << 4;
++	d[8] = 48;
++	d[9] = 32;
++	d[10] = 0x36;
++	d[17] = 0x1a;
++	panel_edid[127] = 0;
++	for (int i = 0; i < 127; i++)
++		panel_edid[127] -= panel_edid[i];
++}
++
++static uint64_t
++dispi_read(struct pci_devinst *pi __unused, int bar, uint64_t off, int size)
++{
++	uint16_t v = 0;
++
++	if (bar == 2 && size == 1 && off < sizeof(panel_edid))
++		return (panel_edid[off]);
++
++	if (bar == 2 && size == 2 && off >= 0x500 && off < 0x516 &&
++	    (off & 1) == 0) {
++		pthread_mutex_lock(&fbuf_sc->mtx);
++		v = dispi[(off - 0x500) / 2];
++		pthread_mutex_unlock(&fbuf_sc->mtx);
++	}
++	return (v);
++}
++
++static void
++dispi_write(struct pci_devinst *pi __unused, int bar, uint64_t off, int size,
++    uint64_t value)
++{
++	if (bar == 2 && size == 2 && off >= 0x502 && off < 0x514 &&
++	    (off & 1) == 0) {
++		pthread_mutex_lock(&fbuf_sc->mtx);
++		dispi[(off - 0x500) / 2] = value;
++		pthread_mutex_unlock(&fbuf_sc->mtx);
++	}
++}
++
++static void
++dispi_map(struct pci_devinst *pi, int bar, int enabled, uint64_t addr)
++{
++	if (bar != 0)
++		return;
++	if (!enabled) {
++		if (vram_addr && vm_munmap_memseg(pi->pi_vmctx, vram_addr,
++		    FB_SIZE) != 0) {
++			perror("Bochs VRAM unmap");
++			return;
++		}
++		vram_addr = 0;
++	} else if (vm_mmap_memseg(pi->pi_vmctx, addr, VM_FRAMEBUFFER,
++	    FB_SIZE, FB_SIZE, PROT_READ | PROT_WRITE) == 0)
++		vram_addr = addr;
++	else
++		perror("Bochs VRAM");
++}
++
++static int
++dispi_init(struct pci_devinst *pi, nvlist_t *nvl __unused)
++{
++	if (fbuf_sc == NULL)
++		return (-1);
++	pci_set_cfgdata16(pi, PCIR_VENDOR, 0x1234);
++	pci_set_cfgdata16(pi, PCIR_DEVICE, 0x1111);
++	pci_set_cfgdata8(pi, PCIR_CLASS, PCIC_DISPLAY);
++	pci_set_cfgdata8(pi, PCIR_SUBCLASS, PCIS_DISPLAY_VGA);
++	panel_mode(fbuf_sc->memregs.width, fbuf_sc->memregs.height);
++	pci_emul_alloc_bar(pi, 0, PCIBAR_MEM32, FB_SIZE);
++	pci_emul_alloc_bar(pi, 2, PCIBAR_MEM32, 4096);
++	return (0);
++}
++
++static const struct pci_devemu pci_dispi = {
++	.pe_emu = "bochs",
++	.pe_init = dispi_init,
++	.pe_barwrite = dispi_write,
++	.pe_barread = dispi_read,
++	.pe_baraddr = dispi_map,
++};
++PCI_EMUL_SET(pci_dispi);
++
+ #define	PCI_FBUF_MSI_MSGS	 4
+@@ -384 +520,2 @@
+-	width = sc->memregs.width;
++	scanout(sc);
++	width = sc->memregs.width;
+@@ -425 +562 @@
+-	    "framebuffer", FB_SIZE);
++	    "framebuffer", 2 * FB_SIZE);

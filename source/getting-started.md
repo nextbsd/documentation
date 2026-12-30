@@ -4,6 +4,7 @@ The fastest way to see NextBSD is to boot an image in a virtual machine. Nothing
 is installed, and you can throw it away afterwards.
 
 - **On an Apple silicon Mac**, follow [Apple Silicon Mac (UTM)](apple-silicon-mac-utm-guide.md).
+- **On FreeBSD/amd64**, see [FreeBSD (bhyve)](freebsd-bhyve.md).
 - **On a Raspberry Pi 5 or 500**, follow [Raspberry Pi 5](raspberry-pi-5.md).
 - **On a real computer**, write the image to a USB stick or card first: [Getting NextBSD](getting-nextbsd.md).
 

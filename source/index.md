@@ -92,6 +92,7 @@ running-freebsd-applications
 
 hardware-support
 apple-silicon-mac-utm-guide
+freebsd-bhyve
 raspberry-pi-5
 ```
 
